@@ -1,54 +1,48 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const INTERVAL = 4000;
+
   const carousel = document.getElementById("heroCarousel");
   const track = document.getElementById("heroTrack");
-  const slides = Array.from(track.querySelectorAll(".hero-slide"));
-  const dots = Array.from(document.querySelectorAll("#heroDots .dot"));
-  const captionTitle = document.getElementById("heroCaptionTitle");
-  const captionDesc = document.getElementById("heroCaptionDesc");
+  const slides = [...track.querySelectorAll(".hero-slide")];
+  const dots = [...document.querySelectorAll("#heroDots .dot")];
+  const titleEl = document.getElementById("heroCaptionTitle");
+  const descEl = document.getElementById("heroCaptionDesc");
 
-  let currentIndex = 0;
-  let autoSlideTimer = null;
-  const intervalMs = 4000;
+  let current = 0;
+  let timer = null;
 
-  function goToSlide(index) {
-    currentIndex = (index + slides.length) % slides.length;
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+  const showSlide = (index) => {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
 
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("active", i === currentIndex);
-    });
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === current));
 
-    const activeSlide = slides[currentIndex];
-    captionTitle.textContent = activeSlide.dataset.title;
-    captionDesc.textContent = activeSlide.dataset.desc;
-  }
+    const { title, desc } = slides[current].dataset;
+    titleEl.textContent = title;
+    descEl.textContent = desc;
+  };
 
-  function startAutoSlide() {
-    stopAutoSlide();
-    autoSlideTimer = setInterval(() => {
-      goToSlide(currentIndex + 1);
-    }, intervalMs);
-  }
+  const stopAuto = () => {
+    clearInterval(timer);
+    timer = null;
+  };
 
-  function stopAutoSlide() {
-    if (autoSlideTimer) {
-      clearInterval(autoSlideTimer);
-      autoSlideTimer = null;
-    }
-  }
+  const startAuto = () => {
+    stopAuto();
+    timer = setInterval(() => showSlide(current + 1), INTERVAL);
+  };
 
-  // Klik tombol titik indikator
+  // Klik dot indikator
   dots.forEach((dot) => {
     dot.addEventListener("click", () => {
-      const targetIndex = Number(dot.dataset.slide);
-      goToSlide(targetIndex);
-      startAutoSlide();
+      showSlide(Number(dot.dataset.slide));
+      startAuto();
     });
   });
 
-  // Jeda pergeseran otomatis saat kursor diarahkan ke bingkai foto
-  carousel.addEventListener("mouseenter", stopAutoSlide);
-  carousel.addEventListener("mouseleave", startAutoSlide);
+  // Jeda auto slide saat kursor di atas carousel
+  carousel.addEventListener("mouseenter", stopAuto);
+  carousel.addEventListener("mouseleave", startAuto);
 
-  startAutoSlide();
+  startAuto();
 });
