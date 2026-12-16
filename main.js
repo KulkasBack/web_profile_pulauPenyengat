@@ -284,206 +284,296 @@ if (heroImages.length > 1) {
 }
 
 // ==========================================
-// 6. GALERI PULAU PENYENGAT (FILTER + LIGHTBOX)
+// 6. GALERI PULAU PENYENGAT
+// Fitur: filter + jumlah foto, foto acak,
+//        lightbox, dan putar otomatis (slideshow).
 // Dibungkus fungsi agar variabelnya tidak bentrok
 // dengan kode di bagian lain.
 // ==========================================
 
 (function () {
 
+    // ---------- 1. AMBIL ELEMEN YANG DIBUTUHKAN ----------
+
     const galeri = document.getElementById("galeri");
     if (!galeri) return;
 
-    const filterButtons = galeri.querySelectorAll(".galeri-filter");
-    const items = Array.from(galeri.querySelectorAll(".galeri-item"));
+    const tombolFilter = galeri.querySelectorAll("[data-filter]");
+    const tombolAcak = document.getElementById("galeriAcak");
+    const teksStatus = document.getElementById("galeriStatus");
+    const semuaFoto = Array.from(galeri.querySelectorAll(".galeri-item"));
 
     const lightbox = document.getElementById("galeriLightbox");
-    const lbImg = document.getElementById("galeriLbImg");
-    const lbTitle = document.getElementById("galeriLbTitle");
-    const lbDesc = document.getElementById("galeriLbDesc");
-    const lbCount = document.getElementById("galeriLbCount");
-    const lbClose = document.getElementById("galeriLbClose");
-    const lbPrev = document.getElementById("galeriLbPrev");
-    const lbNext = document.getElementById("galeriLbNext");
+    const lbGambar = document.getElementById("galeriLbImg");
+    const lbJudul = document.getElementById("galeriLbTitle");
+    const lbDeskripsi = document.getElementById("galeriLbDesc");
+    const lbJumlah = document.getElementById("galeriLbCount");
+    const lbTutup = document.getElementById("galeriLbClose");
+    const lbSebelumnya = document.getElementById("galeriLbPrev");
+    const lbBerikutnya = document.getElementById("galeriLbNext");
+    const lbPutar = document.getElementById("galeriLbPlay");
 
-    let activeIndex = 0;       // posisi foto di daftar yang sedang tampil
-    let lastTrigger = null;    // tombol foto yang membuka lightbox
-    let touchStartX = 0;
-
-
-    // ---------- FILTER KATEGORI ----------
-
-    function visibleItems() {
-        return items.filter(function (item) {
-            return !item.hidden;
-        });
-    }
-
-    function applyFilter(category) {
-
-        items.forEach(function (item) {
-            item.hidden = !(
-                category === "semua" ||
-                item.dataset.category === category
-            );
-        });
-
-        filterButtons.forEach(function (button) {
-            const isActive = button.dataset.filter === category;
-            button.classList.toggle("is-active", isActive);
-            button.setAttribute("aria-pressed", isActive ? "true" : "false");
-        });
-
-    }
-
-    filterButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            applyFilter(button.dataset.filter);
-        });
-    });
+    let posisiAktif = 0;        // nomor foto yang sedang dibuka
+    let tombolPembuka = null;   // tombol yang membuka lightbox
+    let timerPutar = null;      // penyimpan timer slideshow
+    let sentuhAwalX = 0;
 
 
-    // Jika markup lightbox tidak ada, filter tetap jalan dan skrip berhenti di sini
-    if (!lightbox || !lbImg || !lbTitle || !lbDesc || !lbCount ||
-        !lbClose || !lbPrev || !lbNext) return;
+    // ---------- 2. FUNGSI BANTU ----------
 
-
-    // ---------- LIGHTBOX ----------
-
-    function isEnglish() {
+    function bahasaInggris() {
         return localStorage.getItem("selectedLanguage") === "en";
     }
 
-    function showPhoto(index) {
-
-        const list = visibleItems();
-        if (list.length === 0) return;
-
-        // Berputar: setelah foto terakhir kembali ke foto pertama
-        activeIndex = (index + list.length) % list.length;
-
-        const item = list[activeIndex];
-        const img = item.querySelector("img");
-        const title = item.querySelector(".galeri-info h4");
-        const desc = item.querySelector(".galeri-info p");
-
-        lbImg.src = img.getAttribute("src");
-        lbImg.alt = img.alt;
-
-        // Teks diambil dari kartu, jadi otomatis mengikuti bahasa yang aktif
-        lbTitle.textContent = title ? title.textContent : "";
-        lbDesc.textContent = desc ? desc.textContent : "";
-        lbCount.textContent = (activeIndex + 1) + " / " + list.length;
-
-        // Tombol navigasi disembunyikan jika hanya ada satu foto
-        const single = list.length < 2;
-        lbPrev.style.display = single ? "none" : "";
-        lbNext.style.display = single ? "none" : "";
-
+    // Foto yang sedang tampil (tidak disembunyikan filter)
+    function fotoTampil() {
+        return semuaFoto.filter(function (foto) {
+            return !foto.hidden;
+        });
     }
 
-    function openLightbox(item, trigger) {
 
-        lastTrigger = trigger;
+    // ---------- 3. FILTER KATEGORI ----------
 
-        lbClose.setAttribute("aria-label", isEnglish() ? "Close" : "Tutup");
-        lbPrev.setAttribute("aria-label", isEnglish() ? "Previous photo" : "Foto sebelumnya");
-        lbNext.setAttribute("aria-label", isEnglish() ? "Next photo" : "Foto berikutnya");
+    // Mengisi angka jumlah foto di tiap tombol filter
+    function hitungJumlah() {
+        tombolFilter.forEach(function (tombol) {
+            const kategori = tombol.dataset.filter;
 
-        showPhoto(visibleItems().indexOf(item));
+            const jumlah = semuaFoto.filter(function (foto) {
+                return kategori === "semua" || foto.dataset.category === kategori;
+            }).length;
+
+            tombol.querySelector(".galeri-jumlah").textContent = jumlah;
+        });
+    }
+
+    // Menulis "Menampilkan 7 dari 19 foto"
+    function perbaruiStatus() {
+        const tampil = fotoTampil().length;
+        const total = semuaFoto.length;
+
+        teksStatus.textContent = bahasaInggris()
+            ? "Showing " + tampil + " of " + total + " photos"
+            : "Menampilkan " + tampil + " dari " + total + " foto";
+    }
+
+    function pilihKategori(kategori) {
+
+        // Sembunyikan foto yang bukan kategorinya
+        semuaFoto.forEach(function (foto) {
+            foto.hidden = !(kategori === "semua" || foto.dataset.category === kategori);
+        });
+
+        // Foto yang tampil muncul bergantian (jeda 40 milidetik)
+        fotoTampil().forEach(function (foto, nomor) {
+            foto.style.animationDelay = (nomor * 40) + "ms";
+        });
+
+        // Tandai tombol yang sedang aktif
+        tombolFilter.forEach(function (tombol) {
+            const aktif = tombol.dataset.filter === kategori;
+            tombol.classList.toggle("is-active", aktif);
+            tombol.setAttribute("aria-pressed", aktif ? "true" : "false");
+        });
+
+        perbaruiStatus();
+    }
+
+    tombolFilter.forEach(function (tombol) {
+        tombol.addEventListener("click", function () {
+            pilihKategori(tombol.dataset.filter);
+        });
+    });
+
+    // Jalankan sekali saat halaman dibuka
+    hitungJumlah();
+    perbaruiStatus();
+
+    // Kalimat status ikut berganti saat bahasa website diganti
+    document.querySelectorAll(".language-option").forEach(function (tombol) {
+        tombol.addEventListener("click", perbaruiStatus);
+    });
+
+    // Jika markup lightbox tidak ada, filter tetap jalan dan skrip berhenti di sini
+    if (!lightbox || !lbGambar || !lbJudul || !lbDeskripsi || !lbJumlah ||
+        !lbTutup || !lbSebelumnya || !lbBerikutnya || !lbPutar) return;
+
+
+    // ---------- 4. LIGHTBOX ----------
+
+    function tampilkanFoto(nomor) {
+
+        const daftar = fotoTampil();
+        if (daftar.length === 0) return;
+
+        // Berputar: setelah foto terakhir kembali ke foto pertama
+        posisiAktif = (nomor + daftar.length) % daftar.length;
+
+        const foto = daftar[posisiAktif];
+        const gambar = foto.querySelector("img");
+        const judul = foto.querySelector(".galeri-info h4");
+        const deskripsi = foto.querySelector(".galeri-info p");
+
+        lbGambar.src = gambar.getAttribute("src");
+        lbGambar.alt = gambar.alt;
+
+        // Teks diambil dari kartu, jadi otomatis mengikuti bahasa yang aktif
+        lbJudul.textContent = judul ? judul.textContent : "";
+        lbDeskripsi.textContent = deskripsi ? deskripsi.textContent : "";
+        lbJumlah.textContent = (posisiAktif + 1) + " / " + daftar.length;
+
+        // Tombol panah disembunyikan jika hanya ada satu foto
+        const sendiri = daftar.length < 2;
+        lbSebelumnya.style.display = sendiri ? "none" : "";
+        lbBerikutnya.style.display = sendiri ? "none" : "";
+        lbPutar.style.display = sendiri ? "none" : "";
+    }
+
+    function bukaLightbox(foto, pembuka) {
+
+        tombolPembuka = pembuka;
+
+        const inggris = bahasaInggris();
+        lbTutup.setAttribute("aria-label", inggris ? "Close" : "Tutup");
+        lbSebelumnya.setAttribute("aria-label", inggris ? "Previous photo" : "Foto sebelumnya");
+        lbBerikutnya.setAttribute("aria-label", inggris ? "Next photo" : "Foto berikutnya");
+        lbPutar.setAttribute("aria-label", inggris ? "Play slideshow" : "Putar otomatis");
+
+        tampilkanFoto(fotoTampil().indexOf(foto));
 
         lightbox.classList.add("is-open");
         lightbox.setAttribute("aria-hidden", "false");
         document.documentElement.classList.add("galeri-lock");
 
-        lbClose.focus();
-
+        lbTutup.focus();
     }
 
-    function closeLightbox() {
+    function tutupLightbox() {
 
         if (!lightbox.classList.contains("is-open")) return;
+
+        hentikanPutar();
 
         lightbox.classList.remove("is-open");
         lightbox.setAttribute("aria-hidden", "true");
         document.documentElement.classList.remove("galeri-lock");
-        lbImg.removeAttribute("src");
+        lbGambar.removeAttribute("src");
 
-        if (lastTrigger) lastTrigger.focus();
-
+        if (tombolPembuka) tombolPembuka.focus();
     }
 
-    // Klik foto pada grid membuka lightbox
-    items.forEach(function (item) {
-        const trigger = item.querySelector(".galeri-foto");
-        if (!trigger) return;
 
-        trigger.addEventListener("click", function () {
-            openLightbox(item, trigger);
+    // ---------- 5. PUTAR OTOMATIS (SLIDESHOW) ----------
+
+    function hentikanPutar() {
+        clearInterval(timerPutar);
+        timerPutar = null;
+        lbPutar.classList.remove("is-playing");
+        lbPutar.innerHTML = "&#9654;&#xFE0E;";      // simbol ▶
+    }
+
+    function mulaiPutar() {
+        // Pindah ke foto berikutnya setiap 3,5 detik
+        timerPutar = setInterval(function () {
+            tampilkanFoto(posisiAktif + 1);
+        }, 3500);
+
+        lbPutar.classList.add("is-playing");
+        lbPutar.innerHTML = "&#10074;&#10074;";     // simbol jeda
+    }
+
+    lbPutar.addEventListener("click", function () {
+        if (timerPutar) {
+            hentikanPutar();
+        } else {
+            mulaiPutar();
+        }
+    });
+
+
+    // ---------- 6. PEMICU (KLIK, TOMBOL, KEYBOARD, GESER) ----------
+
+    // Klik foto pada grid membuka lightbox
+    semuaFoto.forEach(function (foto) {
+        const tombolFoto = foto.querySelector(".galeri-foto");
+        if (!tombolFoto) return;
+
+        tombolFoto.addEventListener("click", function () {
+            bukaLightbox(foto, tombolFoto);
         });
     });
 
-    lbClose.addEventListener("click", closeLightbox);
-    lbPrev.addEventListener("click", function () { showPhoto(activeIndex - 1); });
-    lbNext.addEventListener("click", function () { showPhoto(activeIndex + 1); });
+    // Tombol "Foto Acak": buka satu foto secara acak dari yang tampil
+    if (tombolAcak) {
+        tombolAcak.addEventListener("click", function () {
+            const daftar = fotoTampil();
+            if (daftar.length === 0) return;
+
+            const acak = daftar[Math.floor(Math.random() * daftar.length)];
+            bukaLightbox(acak, tombolAcak);
+        });
+    }
+
+    lbTutup.addEventListener("click", tutupLightbox);
+    lbSebelumnya.addEventListener("click", function () { tampilkanFoto(posisiAktif - 1); });
+    lbBerikutnya.addEventListener("click", function () { tampilkanFoto(posisiAktif + 1); });
 
     // Klik area gelap di luar foto menutup lightbox
     lightbox.addEventListener("click", function (event) {
         if (!event.target.closest("img, figcaption, button")) {
-            closeLightbox();
+            tutupLightbox();
         }
     });
 
-    // Keyboard: Escape = tutup, panah = pindah foto, Tab tetap di dalam lightbox
+    // Keyboard: Esc = tutup, panah = pindah foto,
+    // Tab tetap berputar di dalam lightbox
     document.addEventListener("keydown", function (event) {
 
         if (!lightbox.classList.contains("is-open")) return;
 
         if (event.key === "Escape") {
-            closeLightbox();
+            tutupLightbox();
 
         } else if (event.key === "ArrowLeft") {
-            showPhoto(activeIndex - 1);
+            tampilkanFoto(posisiAktif - 1);
 
         } else if (event.key === "ArrowRight") {
-            showPhoto(activeIndex + 1);
+            tampilkanFoto(posisiAktif + 1);
 
         } else if (event.key === "Tab") {
 
-            const focusable = Array.from(
+            const bisaDifokus = Array.from(
                 lightbox.querySelectorAll("button")
-            ).filter(function (button) {
-                return button.style.display !== "none";
+            ).filter(function (tombol) {
+                return tombol.style.display !== "none";
             });
 
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
+            const pertama = bisaDifokus[0];
+            const terakhir = bisaDifokus[bisaDifokus.length - 1];
 
-            if (event.shiftKey && document.activeElement === first) {
+            if (event.shiftKey && document.activeElement === pertama) {
                 event.preventDefault();
-                last.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
+                terakhir.focus();
+            } else if (!event.shiftKey && document.activeElement === terakhir) {
                 event.preventDefault();
-                first.focus();
+                pertama.focus();
             }
-
         }
-
     });
 
     // Geser jari ke kiri / kanan di HP untuk pindah foto
     lightbox.addEventListener("touchstart", function (event) {
-        touchStartX = event.changedTouches[0].clientX;
+        sentuhAwalX = event.changedTouches[0].clientX;
     }, { passive: true });
 
     lightbox.addEventListener("touchend", function (event) {
 
-        const distance = event.changedTouches[0].clientX - touchStartX;
+        const jarak = event.changedTouches[0].clientX - sentuhAwalX;
 
-        if (Math.abs(distance) > 50) {
-            showPhoto(distance > 0 ? activeIndex - 1 : activeIndex + 1);
+        if (Math.abs(jarak) > 50) {
+            tampilkanFoto(jarak > 0 ? posisiAktif - 1 : posisiAktif + 1);
         }
-
     }, { passive: true });
 
 })();

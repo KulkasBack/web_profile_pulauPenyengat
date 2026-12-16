@@ -503,7 +503,7 @@
             </div>
         </section>
 
-       <!-- 7. GALERI -->
+     <!-- 7. GALERI -->
         <section id="galeri" class="galeri-section">
 
             <!-- A. BANNER GALERI -->
@@ -543,17 +543,31 @@
                    data-en="This gallery contains documentation of historic places, buildings, scenery, and cultural heritage of Penyengat Island. Choose a category to filter the photos, then click a photo to view it larger.">Galeri ini berisi dokumentasi tempat bersejarah, bangunan, pemandangan, dan peninggalan budaya Pulau Penyengat. Pilih kategori untuk menyaring foto, lalu klik foto untuk melihatnya lebih besar.</p>
             </div>
 
-            <!-- C. FILTER KATEGORI -->
+            <!-- C. FILTER KATEGORI (angka jumlah foto diisi otomatis oleh JS) -->
             <div class="galeri-filter-bar" role="group" aria-label="Filter kategori galeri">
-                <button type="button" class="galeri-filter is-active" data-filter="semua" aria-pressed="true"
-                        data-id="Semua" data-en="All">Semua</button>
-                <button type="button" class="galeri-filter" data-filter="bangunan" aria-pressed="false"
-                        data-id="Bangunan Bersejarah" data-en="Historic Buildings">Bangunan Bersejarah</button>
-                <button type="button" class="galeri-filter" data-filter="wisata" aria-pressed="false"
-                        data-id="Wisata dan Pemandangan" data-en="Tourism and Scenery">Wisata dan Pemandangan</button>
-                <button type="button" class="galeri-filter" data-filter="budaya" aria-pressed="false"
-                        data-id="Budaya dan Warisan" data-en="Culture and Heritage">Budaya dan Warisan</button>
+                <button type="button" class="galeri-filter is-active" data-filter="semua" aria-pressed="true">
+                    <span data-id="Semua" data-en="All">Semua</span>
+                    <b class="galeri-jumlah"></b>
+                </button>
+                <button type="button" class="galeri-filter" data-filter="bangunan" aria-pressed="false">
+                    <span data-id="Bangunan Bersejarah" data-en="Historic Buildings">Bangunan Bersejarah</span>
+                    <b class="galeri-jumlah"></b>
+                </button>
+                <button type="button" class="galeri-filter" data-filter="wisata" aria-pressed="false">
+                    <span data-id="Wisata dan Pemandangan" data-en="Tourism and Scenery">Wisata dan Pemandangan</span>
+                    <b class="galeri-jumlah"></b>
+                </button>
+                <button type="button" class="galeri-filter" data-filter="budaya" aria-pressed="false">
+                    <span data-id="Budaya dan Warisan" data-en="Culture and Heritage">Budaya dan Warisan</span>
+                    <b class="galeri-jumlah"></b>
+                </button>
+                <button type="button" class="galeri-filter galeri-acak" id="galeriAcak">
+                    <span data-id="Foto Acak" data-en="Random Photo">Foto Acak</span>
+                </button>
             </div>
+
+            <!-- Keterangan jumlah foto yang sedang tampil -->
+            <p class="galeri-status" id="galeriStatus" aria-live="polite"></p>
 
             <!-- D & E. GRID FOTO DAN INFORMASI FOTO -->
             <div class="galeri-grid" id="galeriGrid">
@@ -776,6 +790,9 @@
         <!-- LIGHTBOX GALERI (pratinjau foto besar) -->
         <div class="galeri-lightbox" id="galeriLightbox"
              role="dialog" aria-modal="true" aria-label="Pratinjau foto" aria-hidden="true">
+
+            <button type="button" class="galeri-lb-btn galeri-lb-play" id="galeriLbPlay"
+                    aria-label="Putar otomatis">&#9654;&#xFE0E;</button>
 
             <button type="button" class="galeri-lb-btn galeri-lb-close" id="galeriLbClose"
                     aria-label="Tutup">&times;</button>

@@ -279,12 +279,24 @@ header {
 }
 
 /* ==========================================================
-   GALERI PULAU PENYENGAT
-   Semua class diawali "galeri-" agar tidak bentrok dengan
-   komponen lain di website.
+   GALERI PULAU PENYENGAT  ("Album Kenangan Penyengat")
+   Semua class diawali "galeri-" supaya tidak bentrok dengan
+   bagian lain di website.
+
+   Isi file ini:
+   1. Warna dan latar
+   2. Banner
+   3. Judul dan pengantar
+   4. Filter kategori
+   5. Grid foto (masonry + bingkai foto)
+   6. Lightbox (foto besar)
+   7. Responsive HP
    ========================================================== */
 
+
+/* ---------- 1. WARNA DAN LATAR ---------- */
 .galeri-section {
+    /* Warna utama */
     --galeri-hijau: #174536;
     --galeri-hijau-tua: #102f25;
     --galeri-emas: #b58a35;
@@ -294,12 +306,27 @@ header {
     --galeri-teks: #26352f;
     --galeri-teks-lembut: #5b6a62;
 
-    background-color: var(--galeri-ivory);
+    /* Warna penanda tiap kategori */
+    --galeri-bangunan: #174536;
+    --galeri-wisata: #2f7f86;
+    --galeri-budaya: #b4572f;
+
     color: var(--galeri-teks);
     padding-bottom: 80px;
+    background-color: var(--galeri-ivory);
+
+    /* Motif belah ketupat tipis di latar */
+    background-image:
+        linear-gradient(45deg, rgba(181, 138, 53, 0.07) 25%, transparent 25%,
+                        transparent 75%, rgba(181, 138, 53, 0.07) 75%),
+        linear-gradient(45deg, rgba(181, 138, 53, 0.07) 25%, transparent 25%,
+                        transparent 75%, rgba(181, 138, 53, 0.07) 75%);
+    background-size: 44px 44px;
+    background-position: 0 0, 22px 22px;
 }
 
-/* ---------- A. BANNER ---------- */
+
+/* ---------- 2. BANNER ---------- */
 .galeri-banner {
     position: relative;
     display: flex;
@@ -319,6 +346,7 @@ header {
     object-position: center 30%;
 }
 
+/* Lapisan gelap supaya tulisan terbaca */
 .galeri-banner::after {
     content: "";
     position: absolute;
@@ -329,6 +357,21 @@ header {
         rgba(16, 47, 37, 0.76) 45%,
         rgba(16, 47, 37, 0.06) 80%
     );
+}
+
+/* Tepi bawah bermotif segitiga (terinspirasi pucuk rebung Melayu) */
+.galeri-banner::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 2;
+    height: 14px;
+    background:
+        linear-gradient(135deg, var(--galeri-ivory) 25%, transparent 25%) -14px 0,
+        linear-gradient(225deg, var(--galeri-ivory) 25%, transparent 25%) -14px 0;
+    background-size: 28px 28px;
 }
 
 .galeri-banner-content {
@@ -366,21 +409,6 @@ header {
     font-weight: bold;
 }
 
-/* Tepi bawah banner bermotif segitiga (terinspirasi pucuk rebung Melayu) */
-.galeri-banner::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    z-index: 2;
-    height: 14px;
-    background:
-        linear-gradient(135deg, var(--galeri-ivory) 25%, transparent 25%) -14px 0,
-        linear-gradient(225deg, var(--galeri-ivory) 25%, transparent 25%) -14px 0;
-    background-size: 28px 28px;
-}
-
 .galeri-eyebrow {
     display: inline-block;
     margin-bottom: 14px;
@@ -411,7 +439,8 @@ header {
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 
-/* ---------- B. JUDUL DAN PENGANTAR ---------- */
+
+/* ---------- 3. JUDUL DAN PENGANTAR ---------- */
 .galeri-intro {
     max-width: 700px;
     margin: 0 auto;
@@ -426,6 +455,7 @@ header {
     line-height: 1.2;
 }
 
+/* Garis hias dengan belah ketupat emas di tengah */
 .galeri-divider {
     position: relative;
     display: block;
@@ -454,19 +484,23 @@ header {
     line-height: 1.75;
 }
 
-/* ---------- C. FILTER KATEGORI ---------- */
+
+/* ---------- 4. FILTER KATEGORI ---------- */
 .galeri-filter-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    max-width: 800px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 8px 24px 36px;
+    padding: 8px 24px 18px;
 }
 
 .galeri-filter {
-    padding: 9px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px 8px 16px;
     border: 1px solid var(--galeri-garis);
     border-radius: 999px;
     background-color: #ffffff;
@@ -477,12 +511,38 @@ header {
     line-height: 1.3;
     cursor: pointer;
     transition: background-color 0.25s ease, color 0.25s ease,
-                border-color 0.25s ease, box-shadow 0.25s ease;
+                border-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Titik warna kategori di depan tulisan filter */
+.galeri-filter::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--galeri-emas);
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+.galeri-filter[data-filter="bangunan"]::before { background-color: var(--galeri-bangunan); }
+.galeri-filter[data-filter="wisata"]::before   { background-color: var(--galeri-wisata); }
+.galeri-filter[data-filter="budaya"]::before   { background-color: var(--galeri-budaya); }
+
+/* Angka jumlah foto */
+.galeri-jumlah {
+    min-width: 24px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background-color: #f1ecda;
+    color: var(--galeri-hijau);
+    font-size: 12px;
+    text-align: center;
 }
 
 .galeri-filter:hover {
     border-color: var(--galeri-emas);
     color: var(--galeri-emas);
+    transform: translateY(-2px);
 }
 
 .galeri-filter.is-active,
@@ -493,102 +553,157 @@ header {
     box-shadow: 0 0 0 3px rgba(181, 138, 53, 0.35);
 }
 
+.galeri-filter.is-active .galeri-jumlah {
+    background-color: var(--galeri-emas);
+    color: #ffffff;
+}
+
+/* Tombol "Foto Acak" */
+.galeri-acak {
+    border: 1px dashed var(--galeri-emas);
+    padding-right: 18px;
+}
+
+.galeri-acak::before {
+    content: "\2726";            /* bintang kecil */
+    width: auto;
+    height: auto;
+    background: none;
+    box-shadow: none;
+    color: var(--galeri-emas);
+    font-size: 14px;
+}
+
+/* Tulisan "Menampilkan ... foto" */
+.galeri-status {
+    margin: 0 0 34px;
+    padding: 0 24px;
+    color: var(--galeri-teks-lembut);
+    font-size: 14px;
+    text-align: center;
+}
+
 .galeri-filter:focus-visible,
 .galeri-lb-btn:focus-visible {
     outline: 3px solid var(--galeri-emas);
     outline-offset: 2px;
 }
 
-/* Outline foto digeser ke dalam supaya tidak terpotong oleh sudut kartu */
 .galeri-foto:focus-visible {
     outline: 3px solid var(--galeri-emas);
-    outline-offset: -5px;
+    outline-offset: 2px;
 }
 
-/* ---------- D & E. GRID FOTO ----------
-   Semua kartu berukuran sama (rasio 4:3), foto dipotong rapi
-   dengan object-fit. Foto utuh tetap bisa dilihat di lightbox.
-   Jumlah kolom diatur lewat --galeri-kolom (3 di desktop, 2 di tablet dan HP). */
-.galeri-grid {
-    --galeri-gap: 20px;
-    --galeri-kolom: 3;
 
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;   /* baris terakhir yang tidak penuh tetap di tengah */
-    gap: var(--galeri-gap);
+/* ---------- 5. GRID FOTO (MASONRY + BINGKAI FOTO) ----------
+   Masonry dibuat dengan "column-count": foto otomatis tersusun
+   ke dalam kolom, tinggi tiap foto mengikuti ukuran aslinya. */
+.galeri-grid {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 14px 24px 0;
+    column-count: 3;
+    column-gap: 28px;
 }
 
+/* Satu kartu = satu bingkai foto */
 .galeri-item {
+    --sudut: 0deg;                 /* kemiringan bingkai */
+    --warna-kategori: var(--galeri-emas);
+
     position: relative;
     display: block;
-    flex: 0 0 calc(
-        (100% - (var(--galeri-kolom) - 1) * var(--galeri-gap)) / var(--galeri-kolom)
-    );
-    margin: 0;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    background-color: #e9e4d3;
-    box-shadow: 0 2px 10px rgba(16, 47, 37, 0.08);
-    transition: box-shadow 0.35s ease;
-    animation: galeriMuncul 0.45s ease both;
+    margin: 0 0 32px;
+    padding: 10px 10px 2px;
+    border: 1px solid var(--galeri-garis);
+    border-radius: 6px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(16, 47, 37, 0.10);
+    break-inside: avoid;
+    transform: rotate(var(--sudut));
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: galeriMuncul 0.5s ease backwards;
+}
+
+/* Kemiringan dibuat bergantian supaya terlihat seperti tempelan album */
+.galeri-item:nth-child(3n + 1) { --sudut: -1.2deg; }
+.galeri-item:nth-child(3n + 2) { --sudut: 0.9deg; }
+.galeri-item:nth-child(3n + 3) { --sudut: -0.4deg; }
+
+/* Warna penanda tiap kategori */
+.galeri-item[data-category="bangunan"] { --warna-kategori: var(--galeri-bangunan); }
+.galeri-item[data-category="wisata"]   { --warna-kategori: var(--galeri-wisata); }
+.galeri-item[data-category="budaya"]   { --warna-kategori: var(--galeri-budaya); }
+
+/* Selotip emas di atas bingkai */
+.galeri-item::before {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    z-index: 2;
+    width: 74px;
+    height: 22px;
+    background-color: rgba(232, 198, 106, 0.65);
+    border-left: 2px dotted rgba(255, 255, 255, 0.6);
+    border-right: 2px dotted rgba(255, 255, 255, 0.6);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    transform: translateX(-50%) rotate(calc(var(--sudut) * -2));
 }
 
 .galeri-item[hidden] {
     display: none;
 }
 
+/* Saat disentuh kursor: bingkai lurus, naik, dan membesar sedikit */
 .galeri-item:hover {
-    box-shadow: 0 14px 32px rgba(16, 47, 37, 0.22);
+    z-index: 3;
+    transform: translateY(-8px) rotate(0deg) scale(1.02);
+    box-shadow: 0 18px 36px rgba(16, 47, 37, 0.25);
 }
 
+/* Tombol foto (yang diklik untuk membuka lightbox) */
 .galeri-foto {
     position: relative;
     display: block;
     width: 100%;
-    height: 100%;
     padding: 0;
     overflow: hidden;
     border: 0;
-    background: none;
+    border-radius: 3px;
+    background-color: #e9e4d3;
     cursor: zoom-in;
 }
 
 .galeri-foto img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
+    height: auto;
     transition: transform 0.7s ease;
 }
 
 .galeri-item:hover .galeri-foto img {
-    transform: scale(1.05);
+    transform: scale(1.07);
 }
 
-/* Ikon perbesar */
+/* Ikon "+" di pojok foto */
 .galeri-foto::after {
     content: "+";
     position: absolute;
-    top: 14px;
-    right: 14px;
+    top: 10px;
+    right: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background-color: rgba(255, 255, 255, 0.92);
     color: var(--galeri-hijau);
     font-size: 22px;
     line-height: 1;
     opacity: 0;
-    transform: scale(0.8);
+    transform: scale(0.7);
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -598,108 +713,56 @@ header {
     transform: scale(1);
 }
 
-/* Judul dan deskripsi: muncul di atas foto saat hover */
+/* Keterangan di bawah foto (seperti tulisan di polaroid) */
 .galeri-info {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 56px 20px 18px;
-    background: linear-gradient(
-        0deg,
-        rgba(16, 47, 37, 0.92) 0%,
-        rgba(16, 47, 37, 0.60) 55%,
-        rgba(16, 47, 37, 0) 100%
-    );
-    color: #ffffff;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
-    pointer-events: none;
-}
-
-.galeri-item:hover .galeri-info,
-.galeri-item:focus-within .galeri-info {
-    opacity: 1;
-    transform: translateY(0);
+    padding: 12px 4px 12px;
+    text-align: center;
 }
 
 .galeri-info h4 {
-    position: relative;
-    margin-bottom: 4px;
-    padding-top: 10px;
-    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--galeri-hijau);
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
+    font-size: 16px;
     line-height: 1.3;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 }
 
+/* Belah ketupat kecil berwarna sesuai kategori */
 .galeri-info h4::before {
     content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 30px;
-    height: 2px;
-    background-color: var(--galeri-emas-terang);
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    background-color: var(--warna-kategori);
+    transform: rotate(45deg);
 }
 
+/* Deskripsi panjang hanya muncul di lightbox */
 .galeri-info p {
-    display: -webkit-box;
-    overflow: hidden;
-    color: #ece8d9;
-    font-size: 13px;
-    line-height: 1.5;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
+    display: none;
 }
 
-/* Layar sentuh (tanpa hover): judul selalu terlihat, deskripsi ada di lightbox */
+/* Layar sentuh tidak punya hover, jadi ikon "+" selalu terlihat */
 @media (hover: none) {
     .galeri-foto::after {
         opacity: 0.9;
         transform: none;
     }
-
-    .galeri-info {
-        padding: 30px 12px 10px;
-        background: linear-gradient(
-            0deg,
-            rgba(16, 47, 37, 0.85) 0%,
-            rgba(16, 47, 37, 0.40) 60%,
-            rgba(16, 47, 37, 0) 100%
-        );
-        opacity: 1;
-        transform: none;
-    }
-
-    .galeri-info h4 {
-        margin-bottom: 0;
-        padding-top: 7px;
-        font-size: 13px;
-    }
-
-    .galeri-info h4::before {
-        width: 20px;
-    }
-
-    .galeri-info p {
-        display: none;
-    }
 }
 
+/* Animasi muncul saat filter diganti (foto naik pelan-pelan) */
 @keyframes galeriMuncul {
     from {
         opacity: 0;
-    }
-    to {
-        opacity: 1;
+        transform: translateY(26px) rotate(var(--sudut));
     }
 }
 
-/* ---------- F. LIGHTBOX ---------- */
+
+/* ---------- 6. LIGHTBOX (FOTO BESAR) ---------- */
 .galeri-lightbox {
     position: fixed;
     inset: 0;
@@ -715,6 +778,7 @@ header {
     display: flex;
 }
 
+/* Mengunci scroll halaman saat lightbox terbuka */
 html.galeri-lock {
     overflow: hidden;
 }
@@ -733,7 +797,8 @@ html.galeri-lock {
     max-height: calc(100vh - 230px);
     max-height: calc(100dvh - 230px);
     object-fit: contain;
-    border-radius: 8px;
+    border: 6px solid #ffffff;
+    border-radius: 4px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -765,6 +830,7 @@ html.galeri-lock {
     letter-spacing: 2px;
 }
 
+/* Semua tombol bulat di lightbox */
 .galeri-lb-btn {
     position: absolute;
     display: flex;
@@ -787,9 +853,18 @@ html.galeri-lock {
     background-color: rgba(255, 255, 255, 0.28);
 }
 
-.galeri-lb-close {
+.galeri-lb-close { top: 14px; right: 14px; }
+
+.galeri-lb-play {
     top: 14px;
-    right: 14px;
+    left: 14px;
+    font-size: 16px;
+}
+
+/* Tombol putar menyala emas saat slideshow berjalan */
+.galeri-lb-play.is-playing {
+    background-color: var(--galeri-emas);
+    border-color: var(--galeri-emas-terang);
 }
 
 .galeri-lb-nav {
@@ -797,19 +872,15 @@ html.galeri-lock {
     margin-top: -22px;
 }
 
-.galeri-lb-prev {
-    left: 14px;
-}
+.galeri-lb-prev { left: 14px; }
+.galeri-lb-next { right: 14px; }
 
-.galeri-lb-next {
-    right: 14px;
-}
 
-/* ---------- RESPONSIVE GALERI ---------- */
+/* ---------- 7. RESPONSIVE ---------- */
 @media (max-width: 900px) {
     .galeri-grid {
-        --galeri-kolom: 2;
-        --galeri-gap: 16px;
+        column-count: 2;
+        column-gap: 22px;
     }
 }
 
@@ -823,15 +894,6 @@ html.galeri-lock {
         padding: 0 20px 44px;
     }
 
-    .galeri-banner::after {
-        background: linear-gradient(
-            0deg,
-            rgba(16, 47, 37, 0.92) 0%,
-            rgba(16, 47, 37, 0.70) 50%,
-            rgba(16, 47, 37, 0.08) 85%
-        );
-    }
-
     .galeri-banner-text {
         font-size: 15px;
     }
@@ -842,30 +904,37 @@ html.galeri-lock {
 
     .galeri-filter-bar {
         gap: 8px;
-        padding: 8px 16px 28px;
+        padding: 8px 14px 16px;
     }
 
     .galeri-filter {
-        padding: 8px 14px;
+        padding: 7px 10px 7px 12px;
         font-size: 13px;
     }
 
     .galeri-grid {
-        --galeri-gap: 10px;
-        padding: 0 12px;
+        column-gap: 14px;
+        padding: 14px 14px 0;
     }
 
     .galeri-item {
-        aspect-ratio: 1 / 1;
-        border-radius: 12px;
+        margin-bottom: 22px;
+        padding: 6px 6px 0;
+        transform: rotate(calc(var(--sudut) * 0.6));
     }
 
-    .galeri-foto::after {
-        top: 8px;
-        right: 8px;
-        width: 28px;
-        height: 28px;
-        font-size: 18px;
+    .galeri-item::before {
+        top: -9px;
+        width: 54px;
+        height: 18px;
+    }
+
+    .galeri-info {
+        padding: 8px 2px 9px;
+    }
+
+    .galeri-info h4 {
+        font-size: 13px;
     }
 
     .galeri-lightbox {
@@ -877,29 +946,26 @@ html.galeri-lock {
         max-height: calc(100dvh - 290px);
     }
 
+    /* Tombol panah pindah ke bawah agar tidak menutupi foto */
     .galeri-lb-nav {
         top: auto;
         bottom: 14px;
         margin-top: 0;
     }
 
-    .galeri-lb-prev {
-        left: 16px;
-    }
-
-    .galeri-lb-next {
-        right: 16px;
-    }
+    .galeri-lb-prev { left: 16px; }
+    .galeri-lb-next { right: 16px; }
 }
 
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
 @media (prefers-reduced-motion: reduce) {
     .galeri-item,
     .galeri-foto img,
     .galeri-foto::after,
-    .galeri-info,
     .galeri-filter {
         animation: none;
         transition: none;
+        transform: none;
     }
 }
 /* PANDUAN */
