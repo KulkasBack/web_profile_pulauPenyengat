@@ -282,3 +282,236 @@ if (heroImages.length > 1) {
     }, 5000);
 
 }
+
+// ==========================================
+// 6. GALERI PULAU PENYENGAT
+// Filter kategori dan pratinjau foto
+// ==========================================
+
+(function () {
+
+    const gallery = document.getElementById("galeri");
+
+    if (!gallery) return;
+
+    const galleryFilters =
+        gallery.querySelectorAll(".gallery-filter");
+
+    const galleryItems =
+        gallery.querySelectorAll("[data-gallery-item]");
+
+    const galleryTotal =
+        gallery.querySelector("#galleryTotal");
+
+    const galleryLightbox =
+        document.getElementById("galleryLightbox");
+
+    const galleryLightboxImage =
+        document.getElementById("galleryLightboxImage");
+
+    const galleryLightboxTitle =
+        document.getElementById("galleryLightboxTitle");
+
+    const galleryLightboxCategory =
+        document.getElementById("galleryLightboxCategory");
+
+    let lastGalleryTrigger = null;
+
+
+    // ======================================
+    // FILTER FOTO
+    // ======================================
+
+    function updateGalleryTotal(total) {
+
+        const language =
+            localStorage.getItem("selectedLanguage") || "id";
+
+        if (galleryTotal) {
+
+            galleryTotal.textContent =
+                language === "en"
+                    ? total + " photos"
+                    : total + " foto";
+
+        }
+
+    }
+
+
+    galleryFilters.forEach(function (filterButton) {
+
+        filterButton.addEventListener("click", function () {
+
+            const selectedCategory = this.dataset.filter;
+            let visibleCount = 0;
+
+
+            // Mengatur tombol yang aktif
+            galleryFilters.forEach(function (button) {
+
+                const isActive = button === filterButton;
+
+                button.classList.toggle("is-active", isActive);
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(isActive)
+                );
+
+            });
+
+
+            // Menampilkan foto sesuai kategori
+            galleryItems.forEach(function (item) {
+
+                const shouldShow =
+                    selectedCategory === "all" ||
+                    item.dataset.category === selectedCategory;
+
+                item.hidden = !shouldShow;
+
+                if (shouldShow) {
+                    visibleCount++;
+                }
+
+            });
+
+
+            updateGalleryTotal(visibleCount);
+
+        });
+
+    });
+
+
+    // Jumlah foto awal
+    updateGalleryTotal(galleryItems.length);
+
+
+
+    // ======================================
+    // MEMBUKA FOTO BESAR
+    // ======================================
+
+    if (galleryLightbox && galleryLightboxImage) {
+
+        gallery.querySelectorAll("[data-gallery-open]").forEach(
+            function (trigger) {
+
+                trigger.addEventListener("click", function () {
+
+                    const thumbnail = this.querySelector("img");
+
+                    if (!thumbnail) return;
+
+                    const language =
+                        localStorage.getItem("selectedLanguage") || "id";
+
+                    const titleKey =
+                        language === "en" ? "captionEn" : "captionId";
+
+                    const categoryKey =
+                        language === "en" ? "categoryEn" : "categoryId";
+
+
+                    lastGalleryTrigger = this;
+
+                    galleryLightboxImage.src =
+                        thumbnail.currentSrc || thumbnail.src;
+
+                    galleryLightboxImage.alt = thumbnail.alt;
+
+
+                    if (galleryLightboxTitle) {
+                        galleryLightboxTitle.textContent =
+                            this.dataset[titleKey] || thumbnail.alt;
+                    }
+
+                    if (galleryLightboxCategory) {
+                        galleryLightboxCategory.textContent =
+                            this.dataset[categoryKey] || "";
+                    }
+
+
+                    galleryLightbox.classList.add("is-open");
+
+                    galleryLightbox.setAttribute(
+                        "aria-hidden",
+                        "false"
+                    );
+
+                    document.body.classList.add("gallery-modal-open");
+
+
+                    const closeButton =
+                        galleryLightbox.querySelector(
+                            ".gallery-lightbox-close"
+                        );
+
+                    if (closeButton) {
+                        closeButton.focus();
+                    }
+
+                });
+
+            }
+        );
+
+
+        // ==================================
+        // MENUTUP FOTO
+        // ==================================
+
+        galleryLightbox.querySelectorAll("[data-gallery-close]").forEach(
+            function (closeButton) {
+
+                closeButton.addEventListener(
+                    "click",
+                    closeGalleryLightbox
+                );
+
+            }
+        );
+
+
+        // Tutup menggunakan tombol Escape
+        document.addEventListener("keydown", function (event) {
+
+            if (
+                event.key === "Escape" &&
+                galleryLightbox.classList.contains("is-open")
+            ) {
+                closeGalleryLightbox();
+            }
+
+        });
+
+    }
+
+
+    // ======================================
+    // FUNGSI TUTUP LIGHTBOX
+    // ======================================
+
+    function closeGalleryLightbox() {
+
+        if (!galleryLightbox) return;
+
+        galleryLightbox.classList.remove("is-open");
+
+        galleryLightbox.setAttribute(
+            "aria-hidden",
+            "true"
+        );
+
+        document.body.classList.remove("gallery-modal-open");
+
+
+        if (lastGalleryTrigger) {
+            lastGalleryTrigger.focus();
+        }
+
+    }
+
+})();
