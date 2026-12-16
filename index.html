@@ -767,6 +767,35 @@
                     </figcaption>
                 </figure>
 
+            </div>
+            <!-- /galeri-grid -->
+
+        </section>
+        <!-- /galeri -->
+
+        <!-- LIGHTBOX GALERI (pratinjau foto besar) -->
+        <div class="galeri-lightbox" id="galeriLightbox"
+             role="dialog" aria-modal="true" aria-label="Pratinjau foto" aria-hidden="true">
+
+            <button type="button" class="galeri-lb-btn galeri-lb-close" id="galeriLbClose"
+                    aria-label="Tutup">&times;</button>
+
+            <button type="button" class="galeri-lb-btn galeri-lb-nav galeri-lb-prev" id="galeriLbPrev"
+                    aria-label="Foto sebelumnya">&#8249;</button>
+
+            <figure class="galeri-lb-figure">
+                <img class="galeri-lb-img" id="galeriLbImg" alt="">
+                <figcaption class="galeri-lb-caption">
+                    <h4 id="galeriLbTitle"></h4>
+                    <p id="galeriLbDesc"></p>
+                    <span class="galeri-lb-count" id="galeriLbCount"></span>
+                </figcaption>
+            </figure>
+
+            <button type="button" class="galeri-lb-btn galeri-lb-nav galeri-lb-next" id="galeriLbNext"
+                    aria-label="Foto berikutnya">&#8250;</button>
+        </div>
+
         <!-- 8. PANDUAN WISATA -->
         <section id="panduan" class="section">
 

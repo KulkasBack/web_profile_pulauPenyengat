@@ -343,6 +343,11 @@ if (heroImages.length > 1) {
     });
 
 
+    // Jika markup lightbox tidak ada, filter tetap jalan dan skrip berhenti di sini
+    if (!lightbox || !lbImg || !lbTitle || !lbDesc || !lbCount ||
+        !lbClose || !lbPrev || !lbNext) return;
+
+
     // ---------- LIGHTBOX ----------
 
     function isEnglish() {
