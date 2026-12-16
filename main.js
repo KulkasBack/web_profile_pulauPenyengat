@@ -1,179 +1,284 @@
 
-// ===================================
-// 1. NAVBAR
-// ===================================
+// ==========================================
+// 1. MENU HAMBURGER
+// ==========================================
 
-// Mengambil tombol menu dan daftar navigasi
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+const menuToggle = document.querySelector(
+    "#menuToggle, .menu-toggle, .hamburger"
+);
 
-// Membuka dan menutup menu Navbar
-menuToggle.addEventListener("click", function() {
-    navMenu.classList.toggle("active");
-});
+const navLinks = document.querySelector(".nav-menu");
 
-// Menutup menu setelah link dipilih
-const navLinks = document.querySelectorAll(".nav-menu a");
-
-navLinks.forEach(function(link) {
-
-    link.addEventListener("click", function() {
-        navMenu.classList.remove("active");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("active");
+        menuToggle.classList.toggle("active");
     });
 
-});
+    // Tutup menu setelah link diklik
+    navLinks.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+        });
+    });
+}
 
 
-// ===================================
-// 2. PILIH BAHASA
-// ===================================
+// ==========================================
+// 2. DROPDOWN BAHASA
+// ==========================================
 
-// Mengambil elemen pilihan bahasa
 const languageButton = document.getElementById("languageButton");
 const languageMenu = document.getElementById("languageMenu");
 const currentFlag = document.getElementById("currentFlag");
+
 const languageOptions = document.querySelectorAll(".language-option");
 
+
 // Membuka dan menutup dropdown bahasa
-languageButton.addEventListener("click", function() {
-    languageMenu.classList.toggle("show");
+if (languageButton && languageMenu) {
+    languageButton.addEventListener("click", function (event) {
+        event.stopPropagation();
+        languageMenu.classList.toggle("show");
+    });
+}
+
+
+// Menutup dropdown jika klik di luar
+document.addEventListener("click", function (event) {
+    if (
+        languageMenu &&
+        languageButton &&
+        !languageMenu.contains(event.target) &&
+        !languageButton.contains(event.target)
+    ) {
+        languageMenu.classList.remove("show");
+    }
 });
 
-// Mengatur bahasa website
-languageOptions.forEach(function(option) {
 
-    option.addEventListener("click", function() {
+// ==========================================
+// 3. FUNGSI MENGGANTI BAHASA WEBSITE
+// ==========================================
 
-        // Mengambil bahasa yang dipilih
-        const selectedLanguage = option.getAttribute("data-language");
+function changeLanguage(language) {
 
-        // Mengganti bendera sesuai bahasa
-        if (selectedLanguage === "en") {
+    // Mengambil semua elemen yang memiliki data-id
+    const elements = document.querySelectorAll("[data-id]");
 
-            currentFlag.src = "gambar/Flag_of_UK.jpg";
-            currentFlag.alt = "Bendera Inggris";
+    elements.forEach(function (element) {
 
-        } else {
+        const translatedText = element.getAttribute(
+            "data-" + language
+        );
 
-            currentFlag.src = "gambar/Flag_of_indonesia.png";
-            currentFlag.alt = "Bendera Indonesia";
-
+        // Mengubah teks jika terjemahan tersedia
+        if (translatedText !== null) {
+            element.textContent = translatedText;
         }
 
-        // Mengganti seluruh teks yang memiliki data-id
-        const translatedElements = document.querySelectorAll("[data-id]");
+    });
 
-        translatedElements.forEach(function(element) {
 
-            element.textContent = element.getAttribute("data-" + selectedLanguage);
+    // Mengganti placeholder input
+    const placeholders = document.querySelectorAll(
+        "[data-id-placeholder], [data-en-placeholder]"
+    );
 
-        });
+    placeholders.forEach(function (element) {
 
-        // Menutup dropdown setelah bahasa dipilih
+        const translatedPlaceholder = element.getAttribute(
+            "data-" + language + "-placeholder"
+        );
+
+        if (translatedPlaceholder !== null) {
+            element.placeholder = translatedPlaceholder;
+        }
+
+    });
+
+
+    // Mengganti atribut title
+    const titleElements = document.querySelectorAll(
+        "[data-id-title], [data-en-title]"
+    );
+
+    titleElements.forEach(function (element) {
+
+        const translatedTitle = element.getAttribute(
+            "data-" + language + "-title"
+        );
+
+        if (translatedTitle !== null) {
+            element.title = translatedTitle;
+        }
+
+    });
+
+
+    // Mengganti bendera sesuai bahasa
+    if (currentFlag) {
+
+        if (language === "en") {
+            currentFlag.src = "gambar/Flag_of_UK.jpg";
+            currentFlag.alt = "United Kingdom Flag";
+
+        } else {
+            currentFlag.src = "gambar/Flag_of_Indonesia.png";
+            currentFlag.alt = "Indonesian Flag";
+        }
+
+    }
+
+
+    // Menyimpan bahasa yang dipilih
+    localStorage.setItem("selectedLanguage", language);
+
+
+    // Menutup dropdown
+    if (languageMenu) {
         languageMenu.classList.remove("show");
+    }
+
+}
+
+
+// Mengaktifkan pilihan bahasa
+languageOptions.forEach(function (option) {
+
+    option.addEventListener("click", function () {
+
+        const selectedLanguage = this.dataset.language;
+
+        if (selectedLanguage === "id" || selectedLanguage === "en") {
+            changeLanguage(selectedLanguage);
+        }
 
     });
 
 });
 
 
-// ===================================
-// 3. SEARCH
-// ===================================
+// Menggunakan bahasa yang tersimpan ketika halaman dibuka
+const savedLanguage = localStorage.getItem("selectedLanguage") || "id";
 
-// Mengambil elemen pencarian
+changeLanguage(savedLanguage);
+
+
+// ==========================================
+// 4. FITUR SEARCH / PENCARIAN
+// ==========================================
+
 const searchButton = document.getElementById("searchButton");
 const searchBox = document.getElementById("searchBox");
 const searchInput = document.getElementById("searchInput");
 const searchSubmit = document.getElementById("searchSubmit");
 
-// Membuka dan menutup kolom pencarian
-searchButton.addEventListener("click", function() {
 
-    searchBox.classList.toggle("show");
+// Membuka dan menutup kotak pencarian
+if (searchButton && searchBox) {
 
-    // Langsung fokus ke kolom pencarian
-    if (searchBox.classList.contains("show")) {
-        searchInput.focus();
-    }
+    searchButton.addEventListener("click", function () {
+        searchBox.classList.toggle("show");
 
-});
-
-// Fungsi pencarian informasi
-function searchWebsite() {
-
-    // Mengambil kata yang diketik pengguna
-    const keyword = searchInput.value.toLowerCase().trim();
-
-    // Mengambil semua section website
-    const sections = document.querySelectorAll("main section");
-
-    // Memeriksa apakah kolom pencarian kosong
-    if (keyword === "") {
-        alert("Silakan masukkan kata yang ingin dicari!");
-        return;
-    }
-
-    // Mencari kata di dalam setiap section
-    for (let section of sections) {
-
-        const content = section.textContent.toLowerCase();
-
-        if (content.includes(keyword)) {
-
-            // Mengarahkan pengguna ke section yang ditemukan
-            section.scrollIntoView({
-                behavior: "smooth"
-            });
-
-            searchBox.classList.remove("show");
-
-            return;
+        if (searchBox.classList.contains("show") && searchInput) {
+            searchInput.focus();
         }
-
-    }
-
-    // Jika informasi tidak ditemukan
-    alert("Informasi tidak ditemukan!");
+    });
 
 }
 
-// Menjalankan pencarian ketika tombol Cari diklik
-searchSubmit.addEventListener("click", searchWebsite);
 
-// Menjalankan pencarian ketika tombol Enter ditekan
-searchInput.addEventListener("keydown", function(event) {
+// Fungsi pencarian website
+function searchWebsite() {
 
-    if (event.key === "Enter") {
-        searchWebsite();
+    if (!searchInput) return;
+
+    const keyword = searchInput.value.trim().toLowerCase();
+
+    if (keyword === "") return;
+
+    const sections = document.querySelectorAll("main section, body > section");
+
+    let found = false;
+
+    sections.forEach(function (section) {
+
+        const sectionText = section.textContent.toLowerCase();
+
+        if (!found && sectionText.includes(keyword)) {
+
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+            found = true;
+
+        }
+
+    });
+
+    if (!found) {
+       alert(
+        localStorage.getItem("selectedLanguage") === "en"
+        ? "Information not found."
+        : "Informasi tidak ditemukan."
+);
     }
 
-});
+}
 
 
-// HERO AUTOMATIC SLIDER
+// Menjalankan pencarian melalui tombol
+if (searchSubmit) {
+    searchSubmit.addEventListener("click", searchWebsite);
+}
+
+
+// Menjalankan pencarian melalui tombol Enter
+if (searchInput) {
+
+    searchInput.addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            searchWebsite();
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// 5. HERO IMAGE SLIDER OTOMATIS
+// ==========================================
 
 const heroImages = document.querySelectorAll(".hero-image");
 
 let currentSlide = 0;
 
-function changeSlide() {
 
-    // Menyembunyikan gambar sebelumnya
-    heroImages[currentSlide].classList.remove("active");
+// Menjalankan slider jika gambar tersedia
+if (heroImages.length > 1) {
 
-    // Berpindah ke gambar berikutnya
-    currentSlide++;
+    setInterval(function () {
 
-    // Kembali ke gambar pertama jika sudah di akhir
-    if (currentSlide >= heroImages.length) {
-        currentSlide = 0;
-    }
+        // Menghilangkan gambar aktif sebelumnya
+        heroImages[currentSlide].classList.remove("active");
 
-    // Menampilkan gambar berikutnya
-    heroImages[currentSlide].classList.add("active");
+        // Berpindah ke gambar berikutnya
+        currentSlide++;
+
+        // Kembali ke gambar pertama jika sudah di akhir
+        if (currentSlide >= heroImages.length) {
+            currentSlide = 0;
+        }
+
+        // Mengaktifkan gambar berikutnya
+        heroImages[currentSlide].classList.add("active");
+
+    }, 5000);
 
 }
-
-// Mengganti gambar setiap 5 detik
-setInterval(changeSlide, 5000);
