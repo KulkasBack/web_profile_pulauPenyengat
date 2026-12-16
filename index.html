@@ -503,49 +503,269 @@
             </div>
         </section>
 
-        <!-- 7. GALERI -->
-        <section id="galeri" class="section soft-background">
+       <!-- 7. GALERI -->
+        <section id="galeri" class="galeri-section">
 
-            <div class="section-title">
+            <!-- A. BANNER GALERI -->
+            <div class="galeri-banner">
+                <img src="gambar/gambar_masjid.jpg"
+                     class="galeri-banner-img"
+                     alt="Masjid Raya Sultan Riau di Pulau Penyengat">
 
-                <p class="eyebrow"
-                   data-id="DOKUMENTASI"
-                   data-en="GALLERY">
-                    DOKUMENTASI
-                </p>
+                <div class="galeri-banner-content">
+                    <nav class="galeri-breadcrumb" aria-label="Breadcrumb">
+                        <a href="#beranda" data-id="Beranda" data-en="Home">Beranda</a>
+                        <span aria-hidden="true">/</span>
+                        <span data-id="Galeri" data-en="Gallery">Galeri</span>
+                    </nav>
 
-                <h2 data-id="Galeri Pulau Penyengat"
-                    data-en="Penyengat Island Gallery">
-                    Galeri Pulau Penyengat
-                </h2>
+                    <p class="galeri-eyebrow"
+                       data-id="DOKUMENTASI"
+                       data-en="GALLERY">DOKUMENTASI</p>
 
-                <p data-id="Kumpulan foto suasana, bangunan, dan kegiatan di Pulau Penyengat."
-                   data-en="A collection of photos featuring the island's scenery, buildings, and activities.">
-                    Kumpulan foto suasana, bangunan,
-                    dan kegiatan di Pulau Penyengat.
-                </p>
+                    <h2 data-id="Galeri Pulau Penyengat"
+                        data-en="Penyengat Island Gallery">Galeri Pulau Penyengat</h2>
 
+                    <p class="galeri-banner-text"
+                       data-id="Jelajahi dokumentasi sejarah, budaya, arsitektur, dan keindahan Pulau Penyengat melalui kumpulan foto pilihan."
+                       data-en="Explore the history, culture, architecture, and beauty of Penyengat Island through a curated collection of photos.">Jelajahi dokumentasi sejarah, budaya, arsitektur, dan keindahan Pulau Penyengat melalui kumpulan foto pilihan.</p>
+                </div>
             </div>
 
-            <div class="gallery">
-                <div class="photo-placeholder"
-                     data-id="Foto 1"
-                     data-en="Photo 1">Foto 1</div>
+            <!-- B. JUDUL DAN PENGANTAR -->
+            <div class="galeri-intro">
+                <h3 data-id="Daftar Galeri"
+                    data-en="Gallery List">Daftar Galeri</h3>
 
-                <div class="photo-placeholder"
-                     data-id="Foto 2"
-                     data-en="Photo 2">Foto 2</div>
+                <span class="galeri-divider" aria-hidden="true"></span>
 
-                <div class="photo-placeholder"
-                     data-id="Foto 3"
-                     data-en="Photo 3">Foto 3</div>
-
-                <div class="photo-placeholder"
-                     data-id="Foto 4"
-                     data-en="Photo 4">Foto 4</div>
+                <p data-id="Galeri ini berisi dokumentasi tempat bersejarah, bangunan, pemandangan, dan peninggalan budaya Pulau Penyengat. Pilih kategori untuk menyaring foto, lalu klik foto untuk melihatnya lebih besar."
+                   data-en="This gallery contains documentation of historic places, buildings, scenery, and cultural heritage of Penyengat Island. Choose a category to filter the photos, then click a photo to view it larger.">Galeri ini berisi dokumentasi tempat bersejarah, bangunan, pemandangan, dan peninggalan budaya Pulau Penyengat. Pilih kategori untuk menyaring foto, lalu klik foto untuk melihatnya lebih besar.</p>
             </div>
 
-        </section>
+            <!-- C. FILTER KATEGORI -->
+            <div class="galeri-filter-bar" role="group" aria-label="Filter kategori galeri">
+                <button type="button" class="galeri-filter is-active" data-filter="semua" aria-pressed="true"
+                        data-id="Semua" data-en="All">Semua</button>
+                <button type="button" class="galeri-filter" data-filter="bangunan" aria-pressed="false"
+                        data-id="Bangunan Bersejarah" data-en="Historic Buildings">Bangunan Bersejarah</button>
+                <button type="button" class="galeri-filter" data-filter="wisata" aria-pressed="false"
+                        data-id="Wisata dan Pemandangan" data-en="Tourism and Scenery">Wisata dan Pemandangan</button>
+                <button type="button" class="galeri-filter" data-filter="budaya" aria-pressed="false"
+                        data-id="Budaya dan Warisan" data-en="Culture and Heritage">Budaya dan Warisan</button>
+            </div>
+
+            <!-- D & E. GRID FOTO DAN INFORMASI FOTO -->
+            <div class="galeri-grid" id="galeriGrid">
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/masjid penyengat.jpg" alt="Pemandangan udara kompleks Masjid Raya Sultan Riau" width="1092" height="768" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Masjid Raya dari Udara" data-en="The Grand Mosque from Above">Masjid Raya dari Udara</h4>
+                        <p data-id="Kompleks masjid dengan kubah, menara, dan halaman yang dikelilingi pepohonan hijau."
+                           data-en="The mosque complex with its domes, minarets, and courtyard surrounded by greenery.">Kompleks masjid dengan kubah, menara, dan halaman yang dikelilingi pepohonan hijau.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="wisata">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/pemandangan.jpg" alt="Matahari terbenam di tepi laut" width="1001" height="1334" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Senja di Tepi Laut" data-en="Sunset by the Sea">Senja di Tepi Laut</h4>
+                        <p data-id="Matahari terbenam di cakrawala dengan siluet pulau kecil dan awan keemasan."
+                           data-en="The sun setting on the horizon with the silhouettes of small islands and golden clouds.">Matahari terbenam di cakrawala dengan siluet pulau kecil dan awan keemasan.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/Akhir Kesultanan.webp" alt="Foto arsip bangunan bermenara di tepi perairan" width="1201" height="677" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Masa Akhir Kesultanan" data-en="The Final Years of the Sultanate">Masa Akhir Kesultanan</h4>
+                        <p data-id="Foto lama bernuansa sepia: bangunan bermenara runcing di tepi perairan."
+                           data-en="An old sepia photo of a building with pointed towers beside the water.">Foto lama bernuansa sepia: bangunan bermenara runcing di tepi perairan.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/kantor.jpg" alt="Istana Kantor dilihat dari sisi lain" width="516" height="387" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Istana Kantor dari Sisi Lain" data-en="Another View of Istana Kantor">Istana Kantor dari Sisi Lain</h4>
+                        <p data-id="Dinding bangunan tampak termakan usia di tengah rimbunnya pepohonan kelapa."
+                           data-en="The building's walls show the marks of age amid dense coconut palms.">Dinding bangunan tampak termakan usia di tengah rimbunnya pepohonan kelapa.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/komplek makam.jpg" alt="Gerbang Komplek Makam dengan papan nama tokoh" width="547" height="365" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Kompleks Makam" data-en="Tomb Complex">Kompleks Makam</h4>
+                        <p data-id="Pintu masuk makam dengan papan nama tokoh Riau-Lingga, termasuk Raja Ali Haji."
+                           data-en="The tomb entrance with a signboard of Riau-Lingga figures, including Raja Ali Haji.">Pintu masuk makam dengan papan nama tokoh Riau-Lingga, termasuk Raja Ali Haji.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/gurindam 12.jpg" alt="Papan bait Gurindam Dua Belas karya Raja Ali Haji" width="768" height="576" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Gurindam Dua Belas" data-en="Gurindam Dua Belas">Gurindam Dua Belas</h4>
+                        <p data-id="Papan bait Gurindam Dua Belas karya Raja Ali Haji, berisi nasihat dan nilai kehidupan."
+                           data-en="A board displaying verses of Gurindam Dua Belas by Raja Ali Haji, filled with advice and life values.">Papan bait Gurindam Dua Belas karya Raja Ali Haji, berisi nasihat dan nilai kehidupan.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/balai adat.webp" alt="Bangunan Balai Adat bergaya Melayu" width="1000" height="666" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Balai Adat" data-en="Traditional Malay Hall">Balai Adat</h4>
+                        <p data-id="Bangunan bergaya Melayu dengan atap bertingkat dan ukiran di bagian depan."
+                           data-en="A Malay-style building with a tiered roof and carvings on its facade.">Bangunan bergaya Melayu dengan atap bertingkat dan ukiran di bagian depan.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/istana kantor.webp" alt="Bangunan Istana Kantor berwarna kuning" width="1200" height="800" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Istana Kantor" data-en="Istana Kantor Palace">Istana Kantor</h4>
+                        <p data-id="Bangunan kuning dua lantai dengan balkon melengkung dan jendela bulat."
+                           data-en="A two-storey yellow building with curved balconies and round windows.">Bangunan kuning dua lantai dengan balkon melengkung dan jendela bulat.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/engku putri.JPG" alt="Makam Engku Putri dengan tirai kuning keemasan" width="1600" height="1067" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Makam Engku Putri" data-en="Tomb of Engku Putri">Makam Engku Putri</h4>
+                        <p data-id="Ruang makam berhias tirai kuning keemasan dengan dinding putih dan jendela bulat."
+                           data-en="A tomb chamber adorned with golden-yellow curtains, white walls, and round windows.">Ruang makam berhias tirai kuning keemasan dengan dinding putih dan jendela bulat.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/Raja_Ali_Haji.jpg" alt="Potret hitam putih Raja Ali Haji" width="500" height="667" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4>Raja Ali Haji</h4>
+                        <p data-id="Potret hitam putih tokoh penting dalam perkembangan bahasa dan sastra Melayu."
+                           data-en="A black-and-white portrait of an important figure in the development of the Malay language and literature.">Potret hitam putih tokoh penting dalam perkembangan bahasa dan sastra Melayu.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/meriam.jpg" alt="Sepasang meriam besi tua di lahan berbukit" width="1024" height="768" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Meriam Kuno" data-en="Ancient Cannons">Meriam Kuno</h4>
+                        <p data-id="Sepasang meriam besi tua di lahan berbukit dengan pemandangan laut di kejauhan."
+                           data-en="A pair of old iron cannons on hilly ground with the sea in the distance.">Sepasang meriam besi tua di lahan berbukit dengan pemandangan laut di kejauhan.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/raja ali kelana.jpg" alt="Foto lama Raja Ali Kelana" width="556" height="422" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4>Raja Ali Kelana</h4>
+                        <p data-id="Foto lama hitam putih seorang tokoh berpakaian resmi dengan hiasan tali di bagian dada."
+                           data-en="An old black-and-white photo of a figure in formal dress with braided decoration on the chest.">Foto lama hitam putih seorang tokoh berpakaian resmi dengan hiasan tali di bagian dada.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="wisata">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/mas kawin 2.jpg" alt="Panorama Pulau Penyengat dari ketinggian" width="1080" height="1350" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Panorama dari Ketinggian" data-en="Panorama from Above">Panorama dari Ketinggian</h4>
+                        <p data-id="Pulau rimbun dengan deretan rumah di pesisir dan dermaga yang menjorok ke laut."
+                           data-en="A lush island with houses along the coast and a pier reaching out to sea.">Pulau rimbun dengan deretan rumah di pesisir dan dermaga yang menjorok ke laut.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="wisata">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/alat transportasi.jpeg" alt="Kendaraan roda tiga berwarna hijau, kuning, dan merah" width="4080" height="2304" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Kendaraan Roda Tiga" data-en="Three-Wheeled Vehicle">Kendaraan Roda Tiga</h4>
+                        <p data-id="Kendaraan hijau, kuning, dan merah yang menjadi salah satu alat transportasi di pulau."
+                           data-en="A green, yellow, and red vehicle that serves as one of the island's means of transport.">Kendaraan hijau, kuning, dan merah yang menjadi salah satu alat transportasi di pulau.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="wisata">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/mas kawin 1.jpg" alt="Pulau Penyengat dilihat dari udara" width="553" height="311" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Pulau Penyengat dari Udara" data-en="Penyengat Island from Above">Pulau Penyengat dari Udara</h4>
+                        <p data-id="Pulau kecil yang hijau dengan permukiman di tepi pantai dan laut biru di sekelilingnya."
+                           data-en="A small green island with coastal settlements and blue sea all around.">Pulau kecil yang hijau dengan permukiman di tepi pantai dan laut biru di sekelilingnya.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/gambar_masjid.jpg" alt="Masjid Raya Sultan Riau tampak depan" width="1024" height="576" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Masjid Raya Sultan Riau" data-en="Sultan Riau Grand Mosque">Masjid Raya Sultan Riau</h4>
+                        <p data-id="Tampak depan masjid kuning dengan menara dan tangga hijau, ikon wisata religi Penyengat."
+                           data-en="Front view of the yellow mosque with its minarets and green stairs, a religious landmark of Penyengat.">Tampak depan masjid kuning dengan menara dan tangga hijau, ikon wisata religi Penyengat.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="bangunan">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/situs.JPG" alt="Bangunan kuning berkubah hijau di antara pepohonan" width="320" height="213" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Situs Bersejarah" data-en="Historic Site">Situs Bersejarah</h4>
+                        <p data-id="Bangunan kuning berkubah hijau dengan jendela bulat di antara pepohonan."
+                           data-en="A yellow building with green domes and round windows among the trees.">Bangunan kuning berkubah hijau dengan jendela bulat di antara pepohonan.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="wisata">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/demaga-penyengat.png" alt="Dermaga Pulau Penyengat di tepi laut" width="843" height="500" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4 data-id="Dermaga Pulau Penyengat" data-en="Penyengat Island Pier">Dermaga Pulau Penyengat</h4>
+                        <p data-id="Dermaga berwarna cerah dengan atap berhias menara kecil, tempat pengunjung tiba di pulau."
+                           data-en="A brightly colored pier with small tower-shaped roof ornaments, where visitors arrive on the island.">Dermaga berwarna cerah dengan atap berhias menara kecil, tempat pengunjung tiba di pulau.</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="galeri-item" data-category="budaya">
+                    <button type="button" class="galeri-foto">
+                        <img src="gambar/raja haji.jpg" alt="Potret Raja Haji Fisabilillah" width="469" height="589" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption class="galeri-info">
+                        <h4>Raja Haji Fisabilillah</h4>
+                        <p data-id="Potret tokoh yang berperan dalam pertahanan kawasan Riau pada masa Perang Riau."
+                           data-en="A portrait of a figure who played a role in defending the Riau region during the Riau War.">Potret tokoh yang berperan dalam pertahanan kawasan Riau pada masa Perang Riau.</p>
+                    </figcaption>
+                </figure>
 
         <!-- 8. PANDUAN WISATA -->
         <section id="panduan" class="section">
