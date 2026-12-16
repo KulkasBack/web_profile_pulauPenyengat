@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulau Penyengat - Wisata Sejarah dan Budaya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+
+<!-- NAVBAR -->
+<header class="header">
+    <nav class="navbar">
+
+        <a href="#beranda" class="logo">
+            <span>PENYENGAT</span>
+            <small>HISTORICAL ISLAND</small>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#destinasi" data-id="Destinasi" data-en="Destinations">Destinasi</a></li>
+            <li><a href="#sejarah" data-id="Sejarah" data-en="History">Sejarah</a></li>
+            <li><a href="#budaya" data-id="Budaya" data-en="Culture">Budaya</a></li>
+            <li><a href="#galeri" data-id="Galeri" data-en="Gallery">Galeri</a></li>
+            <li><a href="#panduan" data-id="Panduan Wisata" data-en="Travel Guide">Panduan Wisata</a></li>
+        </ul>
+
+        <!-- BAGIAN KANAN NAVBAR -->
+        <div class="nav-actions">
+
+            <!-- SEARCH -->
+            <button class="search-button" id="searchButton" aria-label="Search">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="16" y1="16" x2="21" y2="21"></line>
+                </svg>
+            </button>
+
+            <!-- PILIH BAHASA -->
+           
+            <div class="language-dropdown">
+
+              <button class="language-button" id="languageButton">
+                <img src="gambar/Flag_of_Indonesia.png" id="currentFlag" alt="Bendera Indonesia">
+                <span class="arrow">⌄</span>
+              </button>
+
+              <div class="language-menu" id="languageMenu">
+
+              <button class="language-option" data-language="en">
+                <img src="gambar/Flag_of_UK.jpg" alt="Bendera Inggris">
+                <span>English</span>
+              </button>
+
+              <button class="language-option" data-language="id">
+                <img src="gambar/Flag_of_Indonesia.png" alt="Bendera Indonesia">
+                <span>Indonesian</span>
+              </button>
+
+              </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- KOLOM PENCARIAN -->
+    <div class="search-box" id="searchBox">
+        <input type="text" id="searchInput"
+               placeholder="Cari informasi...">
+        <button id="searchSubmit">Cari</button>
+    </div>
+
+</header>
+
+
+<main>
+
+   
+<!-- HERO SECTION -->
+
+<!-- HERO SECTION -->
+<section id="beranda" class="hero">
+
+    <div class="hero-slider">
+
+        <img src="gambar/hero1.jpg"
+             class="hero-image active"
+             alt="Masjid Raya Sultan Riau">
+
+        <img src="gambar/hero2.jpg"
+             class="hero-image"
+             alt="Pulau Penyengat">
+
+        <img src="gambar/hero3.jpg"
+             class="hero-image"
+             alt="Pemandangan Pulau Penyengat">
+
+    </div>
+
+    <div class="hero-overlay"></div>
+
+</section>
+
+
+
+      <!-- BAGIAN DESTINASI DAN SECTION LAINNYA LANJUTKAN DI SINI -->
+
+        <!-- 2. JELAJAH DESTINASI -->
+        <section id="destinasi" class="section">
+            <div class="section-title">
+                <p class="eyebrow">JELAJAHI PULAU</p>
+                <h2>Destinasi Bersejarah</h2>
+                <p>
+                    Temukan berbagai tempat bersejarah yang menjadi
+                    identitas Pulau Penyengat.
+                </p>
+            </div>
+
+            <div class="card-container">
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto Masjid Raya Sultan Riau
+                    </div>
+                    <div class="card-content">
+                        <h3>Masjid Raya Sultan Riau</h3>
+                        <p>
+                            Salah satu ikon bersejarah dan wisata religi
+                            di Pulau Penyengat.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto Istana Kantor
+                    </div>
+                    <div class="card-content">
+                        <h3>Istana Kantor</h3>
+                        <p>
+                            Bangunan peninggalan yang berkaitan dengan
+                            pemerintahan Yang Dipertuan Muda.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto Balai Adat
+                    </div>
+                    <div class="card-content">
+                        <h3>Balai Adat</h3>
+                        <p>
+                            Tempat untuk mengenal arsitektur dan adat Melayu.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto Kompleks Makam
+                    </div>
+                    <div class="card-content">
+                        <h3>Kompleks Makam</h3>
+                        <p>
+                            Situs pemakaman tokoh-tokoh penting
+                            dalam sejarah Melayu.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 3. PROFIL PULAU -->
+        <section class="section about">
+
+            <div class="photo-placeholder">
+                Foto suasana Pulau Penyengat
+            </div>
+
+            <div>
+                <p class="eyebrow">MENGENAL PENYENGAT</p>
+
+                <h2>Pulau Kecil dengan Warisan Besar</h2>
+
+                <p>
+                    Pulau Penyengat merupakan kawasan bersejarah
+                    di Kota Tanjungpinang, Kepulauan Riau. Pulau ini
+                    memiliki hubungan erat dengan Kesultanan Riau-Lingga
+                    serta perkembangan bahasa dan kebudayaan Melayu.
+                </p>
+
+                <a href="#sejarah" class="text-link">
+                    Kenali sejarahnya →
+                </a>
+            </div>
+
+        </section>
+
+        <!-- 4. SEJARAH -->
+        <section id="sejarah" class="section">
+
+            <div class="section-title">
+                <p class="eyebrow">JEJAK MASA LALU</p>
+                <h2>Sejarah Pulau Penyengat</h2>
+                <p>
+                    Beberapa peristiwa penting dalam perjalanan
+                    sejarah Pulau Penyengat.
+                </p>
+            </div>
+
+            <div class="timeline">
+
+                <article class="timeline-item">
+                    <span>1782–1784</span>
+                    <h3>Masa Pertahanan Perang Riau</h3>
+                    <p>
+                        Pulau Penyengat memiliki peran dalam pertahanan
+                        kawasan Riau pada masa Raja Haji Fisabilillah.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <span>1803</span>
+                    <h3>Mas Kawin Sultan Mahmud Syah III</h3>
+                    <p>
+                        Pulau Penyengat diserahkan sebagai mas kawin
+                        kepada Engku Putri Raja Hamidah.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <span>1824–1857</span>
+                    <h3>Pusat Pemerintahan dan Keilmuan</h3>
+                    <p>
+                        Pulau Penyengat berkembang sebagai pusat
+                        pemerintahan Yang Dipertuan Muda dan kegiatan
+                        keilmuan Melayu.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. BUDAYA DAN TOKOH -->
+        <section id="budaya" class="section soft-background">
+
+            <div class="section-title">
+                <p class="eyebrow">IDENTITAS MELAYU</p>
+                <h2>Budaya dan Tokoh Penting</h2>
+                <p>
+                    Warisan budaya dan tokoh yang memiliki peran
+                    dalam sejarah Pulau Penyengat.
+                </p>
+            </div>
+
+            <div class="card-container">
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto Raja Ali Haji
+                    </div>
+                    <div class="card-content">
+                        <h3>Raja Ali Haji</h3>
+                        <p>
+                            Tokoh penting dalam perkembangan bahasa
+                            dan sastra Melayu.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto Gurindam Dua Belas
+                    </div>
+                    <div class="card-content">
+                        <h3>Gurindam Dua Belas</h3>
+                        <p>
+                            Karya sastra terkenal yang berisi nasihat
+                            dan nilai kehidupan.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="photo-placeholder">
+                        Foto tradisi Melayu
+                    </div>
+                    <div class="card-content">
+                        <h3>Tradisi Melayu</h3>
+                        <p>
+                            Adat, kesenian, dan tradisi masyarakat Melayu
+                            yang menjadi kekayaan budaya.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 6. PENGALAMAN WISATA -->
+        <section class="section">
+
+            <div class="section-title">
+                <p class="eyebrow">PENGALAMAN</p>
+                <h2>Hal yang Bisa Dilakukan</h2>
+            </div>
+
+            <div class="card-container">
+
+                <article class="simple-card">
+                    <h3>Wisata Sejarah</h3>
+                    <p>
+                        Mengunjungi bangunan dan situs peninggalan
+                        Kesultanan Riau-Lingga.
+                    </p>
+                </article>
+
+                <article class="simple-card">
+                    <h3>Wisata Religi</h3>
+                    <p>
+                        Mengenal Masjid Raya Sultan Riau dan sejarahnya.
+                    </p>
+                </article>
+
+                <article class="simple-card">
+                    <h3>Wisata Budaya</h3>
+                    <p>
+                        Mempelajari karya sastra, adat,
+                        dan kebudayaan Melayu.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 7. GALERI -->
+        <section id="galeri" class="section soft-background">
+
+            <div class="section-title">
+                <p class="eyebrow">DOKUMENTASI</p>
+                <h2>Galeri Pulau Penyengat</h2>
+                <p>
+                    Kumpulan foto suasana, bangunan,
+                    dan kegiatan di Pulau Penyengat.
+                </p>
+            </div>
+
+            <div class="gallery">
+                <div class="photo-placeholder">Foto 1</div>
+                <div class="photo-placeholder">Foto 2</div>
+                <div class="photo-placeholder">Foto 3</div>
+                <div class="photo-placeholder">Foto 4</div>
+            </div>
+
+        </section>
+
+        <!-- 8. PANDUAN WISATA -->
+        <section id="panduan" class="section">
+
+            <div class="section-title">
+                <p class="eyebrow">RENCANAKAN KUNJUNGAN</p>
+                <h2>Panduan Wisata</h2>
+                <p>
+                    Informasi singkat untuk membantu pengunjung
+                    merencanakan perjalanan.
+                </p>
+            </div>
+
+            <div class="guide-container">
+
+                <article class="simple-card">
+                    <h3>Lokasi</h3>
+                    <p>
+                        Pulau Penyengat, Kota Tanjungpinang,
+                        Kepulauan Riau.
+                    </p>
+                </article>
+
+                <article class="simple-card">
+                    <h3>Akses</h3>
+                    <p>
+                        Pengunjung dapat menuju Pulau Penyengat
+                        melalui transportasi laut dari Tanjungpinang.
+                    </p>
+                </article>
+
+                <article class="simple-card">
+                    <h3>Tips Berkunjung</h3>
+                    <p>
+                        Gunakan pakaian yang nyaman dan tetap menjaga
+                        kebersihan serta kelestarian situs bersejarah.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 9. AJAKAN -->
+        <section class="visit-banner">
+
+            <p class="eyebrow">SAMPAI JUMPA DI PENYENGAT</p>
+
+            <h2>Jelajahi Jejak Sejarah dan Budaya Melayu</h2>
+
+            <a href="#destinasi" class="button">
+                Jelajahi Destinasi
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h3>Pulau Penyengat</h3>
+
+        <p>
+            Website informasi sejarah, budaya,
+            dan pariwisata Pulau Penyengat.
+        </p>
+
+        <p class="copyright">
+            © 2026 Pulau Penyengat. Semua hak dilindungi.
+        </p>
+
+    </footer>
+
+    <script src="main.js"></script>
+
+</body>
+</html>
