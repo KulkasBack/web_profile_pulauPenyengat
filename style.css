@@ -968,9 +968,205 @@ html.galeri-lock {
         transform: none;
     }
 }
-/* PANDUAN */
-.guide-container {
-    grid-template-columns: repeat(3, 1fr);
+/* ==========================================
+   PANDUAN WISATA - REDESAIN KHUSUS SECTION
+   ========================================== */
+.guide-section {
+    max-width: none;
+    padding: 82px max(24px, calc((100% - 1100px) / 2));
+    background: #f7f2e9;
+    color: #493722;
+}
+
+.guide-heading {
+    max-width: 720px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.guide-heading .eyebrow,
+.guide-kicker {
+    color: #ad813c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.guide-heading h2 {
+    margin: 8px 0 12px;
+    color: #493722;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+}
+
+.guide-heading > p:last-child,
+.guide-block-heading > p:last-child,
+.guide-route-intro > p:last-child,
+.guide-tips-heading > p:last-child {
+    color: #756653;
+}
+
+.guide-access,
+.guide-block,
+.guide-route,
+.guide-tips {
+    margin: 0 auto 25px;
+    border: 1px solid #e8dcc9;
+    border-radius: 18px;
+    background: rgba(255, 253, 248, .82);
+    box-shadow: 0 8px 24px rgba(83, 58, 29, .045);
+}
+
+.guide-access {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: center;
+    padding: 20px;
+}
+
+.guide-access-image {
+    height: 270px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e9dfcf;
+}
+
+.guide-access-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.guide-access-content { padding: 12px 18px 12px 0; }
+.guide-access-content h3,
+.guide-block-heading h3,
+.guide-route-intro h3,
+.guide-tips-heading h3 {
+    margin: 7px 0 12px;
+    color: #493722;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 27px;
+    line-height: 1.25;
+}
+
+.guide-access-content > p:not(.guide-kicker):not(.guide-note) {
+    color: #695b49;
+}
+
+.guide-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.guide-fact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #f2e7d5;
+    color: #59452e;
+    font-size: 13px;
+}
+
+.guide-fact-icon { color: #a77b35; font-size: 19px; }
+.guide-note { margin-top: 14px; color: #8b795f; font-size: 12px; }
+
+.guide-block { padding: 28px; }
+.guide-block-heading { max-width: 620px; margin-bottom: 22px; }
+.guide-block-heading h3,
+.guide-route-intro h3,
+.guide-tips-heading h3 { margin-bottom: 8px; }
+
+.guide-transport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.guide-transport-card {
+    min-height: 175px;
+    padding: 23px 20px;
+    border: 1px solid #eee2d0;
+    border-radius: 13px;
+    background: #fbf7ef;
+}
+
+.guide-transport-symbol {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    place-items: center;
+    border-radius: 50%;
+    background: #efe0c7;
+    color: #9d7131;
+    font-size: 23px;
+}
+
+.guide-transport-card h4 { margin-bottom: 6px; color: #513c25; font-size: 16px; }
+.guide-transport-card p { color: #796b58; font-size: 13px; }
+
+.guide-route {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 35px;
+    padding: 30px;
+    align-items: center;
+}
+
+.guide-route-intro > p:last-child { max-width: 390px; }
+.guide-route-list { list-style: none; display: grid; gap: 12px; }
+.guide-route-list li { display: flex; align-items: center; gap: 14px; }
+.guide-route-list li > span {
+    display: grid;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    background: #b58a45;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+.guide-route-list strong { display: block; color: #513c25; font-size: 15px; }
+.guide-route-list small { display: block; color: #8a7a65; font-size: 12px; }
+
+.guide-tips { padding: 30px; }
+.guide-tips-heading { max-width: 650px; margin-bottom: 22px; }
+.guide-tip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.guide-tip {
+    padding: 19px 15px;
+    border-radius: 12px;
+    background: #f3e8d7;
+}
+.guide-tip > span { display: block; margin-bottom: 10px; color: #a77b35; font-size: 24px; }
+.guide-tip strong { display: block; margin-bottom: 6px; color: #513c25; font-size: 14px; }
+.guide-tip p { color: #796b58; font-size: 12px; line-height: 1.55; }
+
+@media (max-width: 768px) {
+    .guide-section { padding: 60px 20px; }
+    .guide-access, .guide-route { grid-template-columns: 1fr; gap: 20px; }
+    .guide-access-image { height: 230px; }
+    .guide-access-content { padding: 4px; }
+    .guide-transport-grid { grid-template-columns: 1fr; }
+    .guide-transport-card { min-height: 0; }
+    .guide-tip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .guide-section { padding: 48px 15px; }
+    .guide-heading { margin-bottom: 28px; }
+    .guide-access, .guide-block, .guide-route, .guide-tips { padding: 18px; border-radius: 14px; }
+    .guide-access-content h3, .guide-block-heading h3, .guide-route-intro h3, .guide-tips-heading h3 { font-size: 23px; }
+    .guide-facts { display: grid; }
+    .guide-tip-grid { grid-template-columns: 1fr; }
 }
 
 /* AJAKAN */
