@@ -1,5 +1,5 @@
 /* PENGATURAN DASAR */
-* {
+- {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -283,13 +283,13 @@ header {
    bagian lain di website.
 
    Isi file ini:
-   1. Warna dan latar
-   2. Banner
-   3. Judul dan pengantar
-   4. Filter kategori
-   5. Grid foto (masonry + bingkai foto)
-   6. Lightbox (foto besar)
-   7. Responsive HP
+1. Warna dan latar
+2. Banner
+3. Judul dan pengantar
+4. Filter kategori
+5. Grid foto (masonry + bingkai foto)
+6. Lightbox (foto besar)
+7. Responsive HP
    ========================================================== */
 
 
@@ -1725,7 +1725,7 @@ html.galeri-lock {
 }
 
 
-/* bagian dinda */
+//* bagian dinda */
 /* ---------- DESTINASI SEJARAH ---------- */
 
 #destinasi.section {
@@ -1739,7 +1739,7 @@ html.galeri-lock {
     gap: 16px;
 }
 
-/* Kartu vertikal membulat dengan foto penuh */
+/* ---- KONDISI AWAL: hanya foto + nama tempat ---- */
 .dest-card {
     position: relative;
     aspect-ratio: 3 / 4.3;
@@ -1760,80 +1760,37 @@ html.galeri-lock {
     height: 100%;
     object-fit: cover;
     object-position: center;
-    z-index: -2;
+    z-index: -3;
     transition: transform 0.7s ease;
 }
 
-/* Gradasi gelap agar judul terbaca di atas foto */
+/* Gradasi tipis di bawah supaya nama tetap terbaca */
+.dest-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: linear-gradient(
+        to top,
+        rgba(16, 47, 37, 0.88) 0%,
+        rgba(16, 47, 37, 0.35) 32%,
+        rgba(16, 47, 37, 0) 55%
+    );
+}
+
+/* Lapisan hijau (tersembunyi dulu, muncul saat hover/fokus) */
 .dest-card::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     background: linear-gradient(
-        to top,
-        rgba(10, 30, 22, 0.9) 0%,
-        rgba(10, 30, 22, 0.4) 40%,
-        rgba(10, 30, 22, 0) 68%
+        160deg,
+        rgba(23, 69, 54, 0.95) 0%,
+        rgba(16, 47, 37, 0.97) 100%
     );
-}
-
-.dest-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 16px 30px rgba(16, 47, 37, 0.24);
-}
-
-.dest-card:hover img {
-    transform: scale(1.06);
-}
-
-.dest-card:focus-visible {
-    outline: 3px solid #b58a35;
-    outline-offset: 3px;
-}
-
-/* Label kategori */
-.dest-tag {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    max-width: calc(100% - 66px);
-    padding: 6px 12px;
-    border-radius: 999px;
-    background-color: rgba(255, 255, 255, 0.94);
-    color: #174536;
-    font-size: 12px;
-    font-weight: bold;
-    line-height: 1.3;
-}
-
-/* Ikon panah: penanda kartu bisa diklik */
-.dest-open {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    background-color: rgba(255, 255, 255, 0.22);
-    backdrop-filter: blur(6px);
-    transition: background-color 0.3s ease;
-}
-
-.dest-open svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: #ffffff;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.dest-card:hover .dest-open {
-    background-color: #b58a35;
+    opacity: 0;
+    transition: opacity 0.4s ease;
 }
 
 .dest-card-body {
@@ -1841,24 +1798,99 @@ html.galeri-lock {
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 18px;
+    padding: 20px 18px;
 }
 
 .dest-card-body h3 {
     font-size: 19px;
     line-height: 1.25;
-    margin-bottom: 6px;
     color: #ffffff;
+    margin: 0;
 }
 
-.dest-card-body p {
-    font-size: 13px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.86);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+/* Keterangan ringkas + tombol: tersembunyi di kondisi awal */
+.dest-reveal {
+    max-height: 0;
+    opacity: 0;
     overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s ease;
+}
+
+.dest-reveal p {
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.dest-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #174536;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.25s ease, gap 0.25s ease;
+}
+
+.dest-more svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dest-more:hover {
+    background-color: #e2c47f;
+    gap: 11px;
+}
+
+/* ---- SAAT FOKUS KEYBOARD (:focus-visible) ---- */
+.dest-card:focus-visible {
+    outline: 3px solid #b58a35;
+    outline-offset: 3px;
+}
+
+.dest-card:focus-visible::after {
+    opacity: 1;
+}
+
+.dest-card:focus-visible img {
+    transform: scale(1.06);
+}
+
+.dest-card:focus-visible .dest-reveal {
+    max-height: 260px;
+    opacity: 1;
+}
+
+/* ---- SAAT KURSOR MENGARAH (:hover), hanya di perangkat yang punya kursor ---- */
+@media (hover: hover) {
+
+    .dest-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 30px rgba(16, 47, 37, 0.28);
+    }
+
+    .dest-card:hover::after {
+        opacity: 1;
+    }
+
+    .dest-card:hover img {
+        transform: scale(1.06);
+    }
+
+    .dest-card:hover .dest-reveal {
+        max-height: 260px;
+        opacity: 1;
+    }
 }
 
 /* ---------- POP-UP / MODAL ---------- */
@@ -1880,7 +1912,7 @@ html.galeri-lock {
 .dest-modal-backdrop {
     position: absolute;
     inset: 0;
-    background-color: rgba(8, 24, 18, 0.74);
+    background-color: rgba(16, 47, 37, 0.78);
     backdrop-filter: blur(3px);
     animation: destFade 0.25s ease;
 }
@@ -1952,13 +1984,14 @@ html.galeri-lock {
     overflow-y: auto;
 }
 
+/* Label kategori: hijau utama */
 .dest-modal-tag {
     display: inline-block;
-    padding: 5px 12px;
+    padding: 5px 13px;
     margin-bottom: 12px;
     border-radius: 999px;
-    background-color: #f4ecd9;
-    color: #8a6a24;
+    background-color: #174536;
+    color: #ffffff;
     font-size: 12px;
     font-weight: bold;
 }
@@ -1989,7 +2022,7 @@ html.galeri-lock {
     grid-template-columns: 110px 1fr;
     gap: 12px;
     padding: 9px 0;
-    border-bottom: 1px solid #e8ece8;
+    border-bottom: 1px solid #e3e9e5;
     font-size: 14px;
 }
 
@@ -1998,16 +2031,16 @@ html.galeri-lock {
 }
 
 .dest-fact strong {
-    color: #26352f;
+    color: #102f25;
     font-weight: 600;
 }
 
 .dest-modal-tip {
     margin-top: 18px;
     padding: 14px 16px;
-    border-left: 4px solid #b58a35;
+    border-left: 4px solid #174536;
     border-radius: 0 12px 12px 0;
-    background-color: #f4f6f2;
+    background-color: #eef3ef;
 }
 
 .dest-modal-tip strong {
@@ -2049,7 +2082,7 @@ html.galeri-lock {
 }
 
 .dest-modal-close:hover {
-    background-color: #f4ecd9;
+    background-color: #e3ece6;
 }
 
 .dest-modal-close:focus-visible,
@@ -2141,6 +2174,8 @@ html.galeri-lock {
 
     .dest-card,
     .dest-card img,
+    .dest-card::after,
+    .dest-reveal,
     .dest-modal-dialog,
     .dest-modal-backdrop {
         transition: none;
@@ -2148,7 +2183,8 @@ html.galeri-lock {
     }
 
     .dest-card:hover,
-    .dest-card:hover img {
+    .dest-card:hover img,
+    .dest-card:focus-visible img {
         transform: none;
     }
 }
