@@ -1,4 +1,3 @@
-
 /* PENGATURAN DASAR */
 * {
     margin: 0;
@@ -849,3 +848,486 @@ header {
     );
     pointer-events: none;
 }
+
+
+/* bagian dinda */
+/* ---------- DESTINASI SEJARAH ---------- */
+
+#destinasi.section {
+    max-width: 1240px;
+}
+
+/* Grid kartu: 5 kolom di desktop */
+.dest-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+/* Kartu vertikal membulat dengan foto penuh */
+.dest-card {
+    position: relative;
+    aspect-ratio: 3 / 4.3;
+    border-radius: 22px;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    color: #ffffff;
+    background-color: #174536;
+    box-shadow: 0 6px 18px rgba(16, 47, 37, 0.14);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.dest-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+    transition: transform 0.7s ease;
+}
+
+/* Gradasi gelap agar judul terbaca di atas foto */
+.dest-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        to top,
+        rgba(10, 30, 22, 0.9) 0%,
+        rgba(10, 30, 22, 0.4) 40%,
+        rgba(10, 30, 22, 0) 68%
+    );
+}
+
+.dest-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 30px rgba(16, 47, 37, 0.24);
+}
+
+.dest-card:hover img {
+    transform: scale(1.06);
+}
+
+.dest-card:focus-visible {
+    outline: 3px solid #b58a35;
+    outline-offset: 3px;
+}
+
+/* Label kategori */
+.dest-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    max-width: calc(100% - 66px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #174536;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+/* Ikon panah: penanda kartu bisa diklik */
+.dest-open {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background-color: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+    transition: background-color 0.3s ease;
+}
+
+.dest-open svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dest-card:hover .dest-open {
+    background-color: #b58a35;
+}
+
+.dest-card-body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 18px;
+}
+
+.dest-card-body h3 {
+    font-size: 19px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.dest-card-body p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ---------- POP-UP / MODAL ---------- */
+
+.dest-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.dest-modal.open {
+    display: flex;
+}
+
+.dest-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(8, 24, 18, 0.74);
+    backdrop-filter: blur(3px);
+    animation: destFade 0.25s ease;
+}
+
+.dest-modal-dialog {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    width: min(980px, 100%);
+    background-color: #ffffff;
+    border-radius: 26px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+    animation: destPop 0.3s ease;
+}
+
+.dest-modal-media {
+    position: relative;
+    min-height: 440px;
+    background-color: #102f25;
+}
+
+.dest-modal-media > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dest-modal-thumbs {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: flex;
+    gap: 8px;
+}
+
+.dest-thumb {
+    width: 58px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    border-radius: 10px;
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.dest-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dest-thumb.active,
+.dest-thumb:hover {
+    opacity: 1;
+    border-color: #ffffff;
+}
+
+.dest-modal-body {
+    padding: 34px 32px 28px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.dest-modal-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    background-color: #f4ecd9;
+    color: #8a6a24;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dest-modal-body h3 {
+    font-size: 28px;
+    line-height: 1.2;
+    color: #174536;
+    margin-bottom: 14px;
+    padding-right: 36px;
+}
+
+.dest-modal-desc p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #3b4a43;
+    margin-bottom: 12px;
+}
+
+.dest-modal-body h4 {
+    margin: 20px 0 8px;
+    font-size: 15px;
+    color: #174536;
+}
+
+.dest-fact {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e8ece8;
+    font-size: 14px;
+}
+
+.dest-fact span {
+    color: #6b7a72;
+}
+
+.dest-fact strong {
+    color: #26352f;
+    font-weight: 600;
+}
+
+.dest-modal-tip {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-left: 4px solid #b58a35;
+    border-radius: 0 12px 12px 0;
+    background-color: #f4f6f2;
+}
+
+.dest-modal-tip strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #174536;
+}
+
+.dest-modal-tip p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dest-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 50%;
+    background-color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.2s ease;
+}
+
+.dest-modal-close svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #174536;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+}
+
+.dest-modal-close:hover {
+    background-color: #f4ecd9;
+}
+
+.dest-modal-close:focus-visible,
+.dest-thumb:focus-visible {
+    outline: 3px solid #b58a35;
+    outline-offset: 2px;
+}
+
+@keyframes destFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes destPop {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Tablet: 3 kartu di baris pertama, 2 kartu di tengah baris kedua */
+@media (max-width: 1100px) {
+
+    .dest-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .dest-card {
+        grid-column: span 2;
+        aspect-ratio: 3 / 4;
+    }
+
+    .dest-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .dest-card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+}
+
+/* HP */
+@media (max-width: 760px) {
+
+    .dest-modal {
+        padding: 12px;
+    }
+
+    .dest-modal-dialog {
+        grid-template-columns: 1fr;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        border-radius: 20px;
+    }
+
+    .dest-modal-media {
+        min-height: 230px;
+        height: 230px;
+    }
+
+    .dest-modal-body {
+        max-height: none;
+        overflow: visible;
+        padding: 24px 20px 22px;
+    }
+
+    .dest-modal-body h3 {
+        font-size: 23px;
+    }
+
+    .dest-fact {
+        grid-template-columns: 95px 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .dest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dest-card,
+    .dest-card:nth-child(4),
+    .dest-card:nth-child(5) {
+        grid-column: auto;
+        aspect-ratio: 4 / 4.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dest-card,
+    .dest-card img,
+    .dest-modal-dialog,
+    .dest-modal-backdrop {
+        transition: none;
+        animation: none;
+    }
+
+    .dest-card:hover,
+    .dest-card:hover img {
+        transform: none;
+    }
+}
+
+/* akhir bagian dinda - destinasi */
+
+
+/* bagian dinda */
+/* ---------- ABOUT / PENGENALAN PULAU ---------- */
+
+.about .about-media {
+    position: relative;
+    flex: 1;
+    padding-bottom: 30px;
+}
+
+.about .about-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 24px;
+    box-shadow: 0 14px 34px rgba(16, 47, 37, 0.18);
+}
+
+/* Foto kecil yang menumpuk di sudut foto utama */
+.about .about-inset {
+    position: absolute;
+    right: 18px;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 5px solid #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(16, 47, 37, 0.22);
+}
+
+@media (max-width: 768px) {
+
+    .about .about-media {
+        width: 100%;
+        flex: none;
+    }
+
+    .about .about-photo {
+        aspect-ratio: 4 / 3.4;
+    }
+
+    .about .about-inset {
+        right: 12px;
+        width: 44%;
+    }
+}
+
+/* akhir bagian dinda - about */
