@@ -220,11 +220,11 @@ function searchWebsite() {
     });
 
     if (!found) {
-       alert(
-        localStorage.getItem("selectedLanguage") === "en"
-        ? "Information not found."
-        : "Informasi tidak ditemukan."
-);
+        alert(
+            localStorage.getItem("selectedLanguage") === "en"
+                ? "Information not found."
+                : "Informasi tidak ditemukan."
+        );
     }
 
 }
@@ -283,7 +283,6 @@ if (heroImages.length > 1) {
 }
 
 
-// bagian dinda
 // ==========================================
 // 6. POP-UP DETAIL DESTINASI BERSEJARAH
 // ==========================================
@@ -449,18 +448,18 @@ if (heroImages.length > 1) {
 
 
     // ---------- ELEMEN ----------
-    const modal      = document.getElementById("destModal");
+    const modal       = document.getElementById("destModal");
     if (!modal) return;
 
-    const modalImg   = document.getElementById("destModalImg");
+    const modalImg    = document.getElementById("destModalImg");
     const modalThumbs = document.getElementById("destModalThumbs");
-    const modalTag   = document.getElementById("destModalTag");
-    const modalTitle = document.getElementById("destModalTitle");
-    const modalDesc  = document.getElementById("destModalDesc");
-    const modalFacts = document.getElementById("destModalFacts");
-    const modalTip   = document.getElementById("destModalTip");
-    const closeBtn   = document.getElementById("destModalClose");
-    const cards      = document.querySelectorAll(".dest-card");
+    const modalTag    = document.getElementById("destModalTag");
+    const modalTitle  = document.getElementById("destModalTitle");
+    const modalDesc   = document.getElementById("destModalDesc");
+    const modalFacts  = document.getElementById("destModalFacts");
+    const modalTip    = document.getElementById("destModalTip");
+    const closeBtn    = document.getElementById("destModalClose");
+    const cards       = document.querySelectorAll(".dest-card");
 
     let lastTrigger = null;
 
@@ -633,3 +632,51 @@ if (heroImages.length > 1) {
     });
 
 })();
+
+
+// ==========================================
+// 7. GALERI PULAU PENYENGAT
+// Fitur: filter + jumlah foto, foto acak,
+//        lightbox, dan putar otomatis (slideshow).
+// Dibungkus fungsi agar variabelnya tidak bentrok
+// dengan kode di bagian lain.
+// ==========================================
+
+(function () {
+
+    // ---------- 1. AMBIL ELEMEN YANG DIBUTUHKAN ----------
+
+    const galeri = document.getElementById("galeri");
+    if (!galeri) return;
+
+    const tombolFilter = galeri.querySelectorAll("[data-filter]");
+    const tombolAcak   = document.getElementById("galeriAcak");
+    const teksStatus   = document.getElementById("galeriStatus");
+    const semuaFoto    = Array.from(galeri.querySelectorAll(".galeri-item"));
+
+    const lightbox     = document.getElementById("galeriLightbox");
+    const lbGambar     = document.getElementById("galeriLbImg");
+    const lbJudul      = document.getElementById("galeriLbTitle");
+    const lbDeskripsi  = document.getElementById("galeriLbDesc");
+    const lbJumlah     = document.getElementById("galeriLbCount");
+    const lbTutup      = document.getElementById("galeriLbClose");
+    const lbSebelumnya = document.getElementById("galeriLbPrev");
+    const lbBerikutnya = document.getElementById("galeriLbNext");
+    const lbPutar      = document.getElementById("galeriLbPlay");
+
+    let posisiAktif = 0;        // nomor foto yang sedang dibuka
+    let tombolPembuka = null;   // tombol yang membuka lightbox
+    let timerPutar = null;      // penyimpan timer slideshow
+    let sentuhAwalX = 0;
+
+
+    // ---------- 2. FUNGSI BANTU ----------
+
+    function bahasaInggris() {
+        return localStorage.getItem("selectedLanguage") === "en";
+    }
+
+    // Foto yang sedang tampil (tidak disembunyikan filter)
+    function fotoTampil() {
+        return semuaFoto.filter(function (foto) {
+            return !foto.hidden;
