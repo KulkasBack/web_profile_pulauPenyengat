@@ -1,1045 +1,708 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-id="Pulau Penyengat - Wisata Sejarah dan Budaya"
-           data-en="Penyengat Island - Historical and Cultural Tourism">
-        Pulau Penyengat - Wisata Sejarah dan Budaya
-    </title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulau Penyengat - Wisata Sejarah dan Budaya</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- NAVBAR -->
-    <header class="header">
-        <nav class="navbar">
+  <!-- NAVBAR -->
+  <header class="header">
+    <nav class="navbar">
 
-            <a href="#beranda" class="logo">
-                <span>PENYENGAT</span>
-                <small>HISTORICAL ISLAND</small>
-            </a>
+      <a href="#beranda" class="logo">
+        <span>PENYENGAT</span>
+        <small>HISTORICAL ISLAND</small>
+      </a>
 
-            <button class="menu-toggle" id="menuToggle">☰</button>
+      <button class="menu-toggle" id="menuToggle">☰</button>
 
-            <ul class="nav-menu" id="navMenu">
-                <li>
-                    <a href="#destinasi"
-                       data-id="Destinasi"
-                       data-en="Destinations">Destinasi</a>
-                </li>
-                <li>
-                    <a href="#sejarah"
-                       data-id="Sejarah"
-                       data-en="History">Sejarah</a>
-                </li>
-                <li>
-                    <a href="#budaya"
-                       data-id="Budaya"
-                       data-en="Culture">Budaya</a>
-                </li>
-                <li>
-                    <a href="#galeri"
-                       data-id="Galeri"
-                       data-en="Gallery">Galeri</a>
-                </li>
-                <li>
-                    <a href="#panduan"
-                       data-id="Panduan Wisata"
-                       data-en="Travel Guide">Panduan Wisata</a>
-                </li>
-            </ul>
+      <ul class="nav-menu">
 
-            <!-- BAGIAN KANAN NAVBAR -->
-            <div class="nav-actions">
+        <li>
+          <a href="#destinasi" data-id="Destinasi" data-en="Destinations">Destinasi</a>
+        </li>
 
-                <!-- SEARCH -->
-                <button class="search-button" id="searchButton" aria-label="Search">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="16" y1="16" x2="21" y2="21"></line>
-                    </svg>
-                </button>
+        <li class="nav-dropdown">
+          <a href="#tentang" class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+            <span data-id="Tentang" data-en="About">Tentang</span>
+            <span class="dropdown-arrow">⌄</span>
+          </a>
 
-                <!-- PILIH BAHASA -->
-                <div class="language-dropdown">
+          <ul class="dropdown-menu">
+            <li><a href="#sejarah" data-id="Sejarah" data-en="History">Sejarah</a></li>
+            <li><a href="#budaya" data-id="Budaya" data-en="Culture">Budaya</a></li>
+            <li><a href="#gurindam" data-id="Gurindam 12" data-en="Gurindam 12">Gurindam 12</a></li>
+          </ul>
+        </li>
 
-                    <button class="language-button" id="languageButton">
-                        <img src="gambar/Flag_of_Indonesia.png"
-                             id="currentFlag"
-                             alt="Bendera Indonesia">
-                        <span class="arrow">⌄</span>
-                    </button>
+        <li>
+          <a href="#galeri" data-id="Galeri" data-en="Gallery">Galeri</a>
+        </li>
 
-                    <div class="language-menu" id="languageMenu">
+        <li>
+          <a href="#event" data-id="Event & Berita" data-en="Event & News">Event & Berita</a>
+        </li>
 
-                        <button class="language-option" data-language="en">
-                            <img src="gambar/Flag_of_UK.jpg" alt="Bendera Inggris">
-                            <span>English</span>
-                        </button>
+        <li>
+          <a href="#panduan" data-id="Panduan" data-en="Guide">Panduan</a>
+        </li>
 
-                        <button class="language-option" data-language="id">
-                            <img src="gambar/Flag_of_Indonesia.png" alt="Bendera Indonesia">
-                            <span>Indonesian</span>
-                        </button>
+      </ul>
 
-                    </div>
-                </div>
+      <div class="nav-actions">
 
-            </div>
-        </nav>
+        <button class="search-button" id="searchButton">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16" y1="16" x2="21" y2="21"></line>
+          </svg>
+        </button>
 
-        <!-- KOLOM PENCARIAN -->
-        <div class="search-box" id="searchBox">
-            <input type="text"
-                   id="searchInput"
-                   data-id-placeholder="Cari informasi..."
-                   data-en-placeholder="Search for information..."
-                   placeholder="Cari informasi...">
+        <div class="language-dropdown">
 
-            <button id="searchSubmit"
-                    data-id="Cari"
-                    data-en="Search">Cari</button>
-        </div>
+          <button class="language-button" id="languageButton">
+            <img src="gambar/Flag_of_Indonesia.png" alt="Indonesia" id="currentFlag">
+            <span class="arrow">⌄</span>
+          </button>
 
-    </header>
+          <div class="language-menu" id="languageMenu">
 
-    <main>
-
-        <!-- 1. HERO SECTION -->
-        <section id="beranda" class="hero">
-
-            <div class="hero-slider">
-
-                <img src="gambar/hero1.jpg"
-                     class="hero-image active"
-                     alt="Masjid Raya Sultan Riau">
-
-                <img src="gambar/hero2.jpg"
-                     class="hero-image"
-                     alt="Pulau Penyengat">
-
-                <img src="gambar/hero3.jpg"
-                     class="hero-image"
-                     alt="Pemandangan Pulau Penyengat">
-
-            </div>
-
-            <div class="hero-overlay"></div>
-
-        </section>
-
-<!-- bagian dinda -->
-<!-- 2. JELAJAH DESTINASI -->
-<section id="destinasi" class="section">
-
-    <div class="section-title">
-
-        <p class="eyebrow"
-           data-id="JELAJAHI PULAU"
-           data-en="EXPLORE THE ISLAND">
-            JELAJAHI PULAU
-        </p>
-
-        <h2 data-id="Destinasi Bersejarah"
-            data-en="Historical Destinations">
-            Destinasi Bersejarah
-        </h2>
-
-        <p data-id="Temukan berbagai tempat bersejarah yang menjadi identitas Pulau Penyengat."
-           data-en="Discover historic places that define the identity of Penyengat Island.">
-            Temukan berbagai tempat bersejarah yang menjadi
-            identitas Pulau Penyengat.
-        </p>
-
-    </div>
-
-    <div class="dest-grid">
-
-        <!-- 1. Masjid Raya Sultan Riau -->
-        <article class="dest-card" role="button" tabindex="0"
-                 data-site="masjid" aria-haspopup="dialog">
-            <img src="gambar/masjid%20penyengat.jpg"
-                 alt="Masjid Raya Sultan Riau" loading="lazy">
-            <div class="dest-card-body">
-                <h3 data-id="Masjid Raya Sultan Riau"
-                    data-en="Sultan Riau Grand Mosque">Masjid Raya Sultan Riau</h3>
-                <div class="dest-reveal">
-                    <p data-id="Salah satu ikon bersejarah dan wisata religi di Pulau Penyengat."
-                       data-en="One of the island's historic landmarks and religious tourism attractions.">
-                        Salah satu ikon bersejarah dan wisata religi di Pulau Penyengat.
-                    </p>
-                    <span class="dest-more" aria-hidden="true">
-                        <span data-id="Selengkapnya"
-                              data-en="Learn More">Selengkapnya</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </span>
-                </div>
-            </div>
-        </article>
-
-        <!-- 2. Benteng Bukit Kursi -->
-        <article class="dest-card" role="button" tabindex="0"
-                 data-site="benteng" aria-haspopup="dialog">
-            <img src="gambar/meriam.jpg"
-                 alt="Meriam di Benteng Bukit Kursi" loading="lazy">
-            <div class="dest-card-body">
-                <h3 data-id="Benteng Bukit Kursi"
-                    data-en="Bukit Kursi Fort">Benteng Bukit Kursi</h3>
-                <div class="dest-reveal">
-                    <p data-id="Benteng di atas bukit dengan meriam peninggalan masa perlawanan."
-                       data-en="A hilltop fort with cannons left from the era of resistance.">
-                        Benteng di atas bukit dengan meriam peninggalan masa perlawanan.
-                    </p>
-                    <span class="dest-more" aria-hidden="true">
-                        <span data-id="Selengkapnya"
-                              data-en="Learn More">Selengkapnya</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </span>
-                </div>
-            </div>
-        </article>
-
-        <!-- 3. Istana Kantor -->
-        <article class="dest-card" role="button" tabindex="0"
-                 data-site="istana" aria-haspopup="dialog">
-            <img src="gambar/istana-kantor.jpg"
-                 alt="Istana Kantor" loading="lazy">
-            <div class="dest-card-body">
-                <h3 data-id="Istana Kantor"
-                    data-en="Istana Kantor Palace">Istana Kantor</h3>
-                <div class="dest-reveal">
-                    <p data-id="Bangunan peninggalan yang berkaitan dengan pemerintahan Yang Dipertuan Muda."
-                       data-en="A historic building associated with the administration of the Yang Dipertuan Muda.">
-                        Bangunan peninggalan yang berkaitan dengan pemerintahan Yang Dipertuan Muda.
-                    </p>
-                    <span class="dest-more" aria-hidden="true">
-                        <span data-id="Selengkapnya"
-                              data-en="Learn More">Selengkapnya</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </span>
-                </div>
-            </div>
-        </article>
-
-        <!-- 4. Balai Adat -->
-        <article class="dest-card" role="button" tabindex="0"
-                 data-site="balai" aria-haspopup="dialog">
-            <img src="gambar/balai%20adat.webp"
-                 alt="Balai Adat Pulau Penyengat" loading="lazy">
-            <div class="dest-card-body">
-                <h3 data-id="Balai Adat"
-                    data-en="Traditional Malay Hall">Balai Adat</h3>
-                <div class="dest-reveal">
-                    <p data-id="Tempat untuk mengenal arsitektur dan adat Melayu."
-                       data-en="A place to discover traditional Malay architecture and customs.">
-                        Tempat untuk mengenal arsitektur dan adat Melayu.
-                    </p>
-                    <span class="dest-more" aria-hidden="true">
-                        <span data-id="Selengkapnya"
-                              data-en="Learn More">Selengkapnya</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </span>
-                </div>
-            </div>
-        </article>
-
-        <!-- 5. Kompleks Makam Engku Putri -->
-        <article class="dest-card" role="button" tabindex="0"
-                 data-site="makam" aria-haspopup="dialog">
-            <img src="gambar/engku%20putri.JPG"
-                 alt="Makam Engku Putri Raja Hamidah" loading="lazy">
-            <div class="dest-card-body">
-                <h3 data-id="Kompleks Makam Engku Putri"
-                    data-en="Engku Putri Tomb Complex">Kompleks Makam Engku Putri</h3>
-                <div class="dest-reveal">
-                    <p data-id="Situs pemakaman tokoh-tokoh penting dalam sejarah Melayu."
-                       data-en="A burial site of important figures in Malay history.">
-                        Situs pemakaman tokoh-tokoh penting dalam sejarah Melayu.
-                    </p>
-                    <span class="dest-more" aria-hidden="true">
-                        <span data-id="Selengkapnya"
-                              data-en="Learn More">Selengkapnya</span>
-                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                    </span>
-                </div>
-            </div>
-        </article>
-
-    </div>
-
-    <!-- POP-UP / MODAL DETAIL DESTINASI -->
-    <div class="dest-modal" id="destModal" aria-hidden="true">
-        <div class="dest-modal-backdrop" data-close></div>
-
-        <div class="dest-modal-dialog"
-             role="dialog"
-             aria-modal="true"
-             aria-labelledby="destModalTitle">
-
-            <button type="button" class="dest-modal-close"
-                    id="destModalClose" aria-label="Tutup" data-close>
-                <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            <button class="language-option" data-language="id">
+              <img src="gambar/Flag_of_Indonesia.png" alt="Indonesia">
+              <span>Indonesia</span>
             </button>
 
-            <div class="dest-modal-media">
-                <img id="destModalImg" src="" alt="">
-                <div class="dest-modal-thumbs" id="destModalThumbs"></div>
-            </div>
+            <button class="language-option" data-language="en">
+              <img src="gambar/Flag_of_UK.jpg" alt="English">
+              <span>English</span>
+            </button>
 
-            <div class="dest-modal-body">
-                <span class="dest-modal-tag" id="destModalTag"></span>
-                <h3 id="destModalTitle"></h3>
-                <div class="dest-modal-desc" id="destModalDesc"></div>
-
-                <h4 data-id="Fakta Singkat"
-                    data-en="Quick Facts">Fakta Singkat</h4>
-                <div class="dest-facts" id="destModalFacts"></div>
-
-                <div class="dest-modal-tip">
-                    <strong data-id="Tips Berkunjung"
-                            data-en="Visitor Tips">Tips Berkunjung</strong>
-                    <p id="destModalTip"></p>
-                </div>
-            </div>
+          </div>
 
         </div>
+
+      </div>
+
+    </nav>
+
+    <div class="search-box" id="searchBox">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari informasi..."
+        data-id-placeholder="Cari informasi..."
+        data-en-placeholder="Search information..."
+      >
+
+      <button id="searchSubmit" data-id="Cari" data-en="Search">Cari</button>
+
     </div>
 
-    <!-- akhir bagian dinda - destinasi -->
-</section>
-        </section>
+  </header>
 
-        <!-- bagian dinda kedua -->
-        <!-- 3. PROFIL PULAU -->
-        <section class="section about">
 
-            <div class="about-media">
-                <img class="about-photo"
-                     src="gambar/pemandangan.jpg"
-                     alt="Matahari terbenam di Pulau Penyengat">
-                <img class="about-inset"
-                     src="gambar/demaga-penyengat.png"
-                     alt="Dermaga Pulau Penyengat">
-            </div>
+  <main>
 
-            <div>
-                <p class="eyebrow"
-                   data-id="MENGENAL PENYENGAT"
-                   data-en="DISCOVER PENYENGAT">
-                    MENGENAL PENYENGAT
-                </p>
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
 
-                <h2 data-id="Pulau Kecil dengan Warisan Besar"
-                    data-en="A Small Island with a Rich Heritage">
-                    Pulau Kecil dengan Warisan Besar
-                </h2>
+ 
 
-                <p data-id="Pulau Penyengat merupakan kawasan bersejarah di Kota Tanjungpinang, Kepulauan Riau. Pulau ini memiliki hubungan erat dengan Kesultanan Riau-Lingga serta perkembangan bahasa dan kebudayaan Melayu."
-                   data-en="Penyengat Island is a historic area in Tanjungpinang City, Riau Islands. The island has strong ties to the Riau-Lingga Sultanate and the development of the Malay language and culture.">
-                    Pulau Penyengat merupakan kawasan bersejarah
-                    di Kota Tanjungpinang, Kepulauan Riau. Pulau ini
-                    memiliki hubungan erat dengan Kesultanan Riau-Lingga
-                    serta perkembangan bahasa dan kebudayaan Melayu.
-                </p>
+      <div class="hero-overlay"></div>
 
-                <a href="#sejarah"
-                   class="text-link"
-                   data-id="Kenali sejarahnya →"
-                   data-en="Discover its history →">
-                    Kenali sejarahnya →
-                </a>
-            </div>
+    </section>
 
-            <!-- akhir bagian dinda - about -->
-        </section>
 
-        <!-- 4. SEJARAH -->
-        <section id="sejarah" class="section">
+    <!-- DESTINASI SEJARAH -->
+    <section class="section destination-section" id="destinasi">
 
-            <div class="section-title">
+      <div class="section-title">
 
-                <p class="eyebrow"
-                   data-id="JEJAK MASA LALU"
-                   data-en="TRACES OF THE PAST">
-                    JEJAK MASA LALU
-                </p>
+        <p class="eyebrow">JELAJAHI PULAU</p>
 
-                <h2 data-id="Sejarah Pulau Penyengat"
-                    data-en="History of Penyengat Island">
-                    Sejarah Pulau Penyengat
-                </h2>
+        <h2>Jelajahi Destinasi Kami</h2>
 
-                <p data-id="Beberapa peristiwa penting dalam perjalanan sejarah Pulau Penyengat."
-                   data-en="Key events in the history of Penyengat Island.">
-                    Beberapa peristiwa penting dalam perjalanan
-                    sejarah Pulau Penyengat.
-                </p>
+        <p>
+          Temukan tempat-tempat bersejarah yang menyimpan
+          cerita dan keindahan Pulau Penyengat.
+        </p>
 
-            </div>
+      </div>
 
-            <div class="timeline">
+      <div class="destination-container">
 
-                <article class="timeline-item">
-                    <span>1782–1784</span>
+        <div class="destination-card">
+          <div class="destination-image"></div>
 
-                    <h3 data-id="Masa Pertahanan Perang Riau"
-                        data-en="The Riau War Defense Period">
-                        Masa Pertahanan Perang Riau
-                    </h3>
+          <div class="destination-info">
+            <h3>Masjid Raya Sultan Riau</h3>
+            <p>Masjid bersejarah yang menjadi salah satu ikon utama Pulau Penyengat.</p>
 
-                    <p data-id="Pulau Penyengat memiliki peran dalam pertahanan kawasan Riau pada masa Raja Haji Fisabilillah."
-                       data-en="Penyengat Island played a role in the defense of the Riau region during the time of Raja Haji Fisabilillah.">
-                        Pulau Penyengat memiliki peran dalam pertahanan
-                        kawasan Riau pada masa Raja Haji Fisabilillah.
-                    </p>
-                </article>
+            <button
+              class="detail-button"
+              data-title="Masjid Raya Sultan Riau"
+              data-description="Masjid Raya Sultan Riau merupakan salah satu bangunan bersejarah yang menjadi ikon Pulau Penyengat. Masjid ini dikenal dengan nilai sejarah dan arsitektur khasnya."
+            >
+              Selengkapnya
+            </button>
+          </div>
 
-                <article class="timeline-item">
-                    <span>1803</span>
-
-                    <h3 data-id="Mas Kawin Sultan Mahmud Syah III"
-                        data-en="The Dowry of Sultan Mahmud Syah III">
-                        Mas Kawin Sultan Mahmud Syah III
-                    </h3>
-
-                    <p data-id="Pulau Penyengat diserahkan sebagai mas kawin kepada Engku Putri Raja Hamidah."
-                       data-en="Penyengat Island was given as a dowry to Engku Putri Raja Hamidah.">
-                        Pulau Penyengat diserahkan sebagai mas kawin
-                        kepada Engku Putri Raja Hamidah.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <span>1824–1857</span>
-
-                    <h3 data-id="Pusat Pemerintahan dan Keilmuan"
-                        data-en="A Center of Government and Scholarship">
-                        Pusat Pemerintahan dan Keilmuan
-                    </h3>
-
-                    <p data-id="Pulau Penyengat berkembang sebagai pusat pemerintahan Yang Dipertuan Muda dan kegiatan keilmuan Melayu."
-                       data-en="Penyengat Island developed into a center of Yang Dipertuan Muda's administration and Malay scholarship.">
-                        Pulau Penyengat berkembang sebagai pusat
-                        pemerintahan Yang Dipertuan Muda dan kegiatan
-                        keilmuan Melayu.
-                    </p>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- 5. BUDAYA DAN TOKOH -->
-        <section id="budaya" class="section soft-background">
-
-            <div class="section-title">
-
-                <p class="eyebrow"
-                   data-id="IDENTITAS MELAYU"
-                   data-en="MALAY IDENTITY">
-                    IDENTITAS MELAYU
-                </p>
-
-                <h2 data-id="Budaya dan Tokoh Penting"
-                    data-en="Culture and Important Figures">
-                    Budaya dan Tokoh Penting
-                </h2>
-
-                <p data-id="Warisan budaya dan tokoh yang memiliki peran dalam sejarah Pulau Penyengat."
-                   data-en="Cultural heritage and figures who played important roles in the history of Penyengat Island.">
-                    Warisan budaya dan tokoh yang memiliki peran
-                    dalam sejarah Pulau Penyengat.
-                </p>
-
-            </div>
-
-            <div class="card-container">
-
-                <article class="card">
-                    <div class="photo-placeholder"
-                         data-id="Foto Raja Ali Haji"
-                         data-en="Photo of Raja Ali Haji">
-                        Foto Raja Ali Haji
-                    </div>
-
-                    <div class="card-content">
-                        <h3>Raja Ali Haji</h3>
-
-                        <p data-id="Tokoh penting dalam perkembangan bahasa dan sastra Melayu."
-                           data-en="An important figure in the development of the Malay language and literature.">
-                            Tokoh penting dalam perkembangan bahasa
-                            dan sastra Melayu.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div class="photo-placeholder"
-                         data-id="Foto Gurindam Dua Belas"
-                         data-en="Photo of Gurindam Dua Belas">
-                        Foto Gurindam Dua Belas
-                    </div>
-
-                    <div class="card-content">
-                        <h3>Gurindam Dua Belas</h3>
-
-                        <p data-id="Karya sastra terkenal yang berisi nasihat dan nilai kehidupan."
-                           data-en="A renowned literary work containing advice and values for life.">
-                            Karya sastra terkenal yang berisi nasihat
-                            dan nilai kehidupan.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <div class="photo-placeholder"
-                         data-id="Foto tradisi Melayu"
-                         data-en="Photo of Malay traditions">
-                        Foto tradisi Melayu
-                    </div>
-
-                    <div class="card-content">
-                        <h3 data-id="Tradisi Melayu"
-                            data-en="Malay Traditions">
-                            Tradisi Melayu
-                        </h3>
-
-                        <p data-id="Adat, kesenian, dan tradisi masyarakat Melayu yang menjadi kekayaan budaya."
-                           data-en="The customs, arts, and traditions of the Malay community are a valuable part of its cultural heritage.">
-                            Adat, kesenian, dan tradisi masyarakat Melayu
-                            yang menjadi kekayaan budaya.
-                        </p>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- 6. PENGALAMAN WISATA -->
-        <section class="section">
-
-            <div class="section-title">
-
-                <p class="eyebrow"
-                   data-id="PENGALAMAN"
-                   data-en="EXPERIENCES">
-                    PENGALAMAN
-                </p>
-
-                <h2 data-id="Hal yang Bisa Dilakukan"
-                    data-en="Things to Do">
-                    Hal yang Bisa Dilakukan
-                </h2>
-
-            </div>
-
-            <div class="card-container">
-
-                <article class="simple-card">
-                    <h3 data-id="Wisata Sejarah"
-                        data-en="Historical Tourism">
-                        Wisata Sejarah
-                    </h3>
-
-                    <p data-id="Mengunjungi bangunan dan situs peninggalan Kesultanan Riau-Lingga."
-                       data-en="Visit historic buildings and heritage sites of the Riau-Lingga Sultanate.">
-                        Mengunjungi bangunan dan situs peninggalan
-                        Kesultanan Riau-Lingga.
-                    </p>
-                </article>
-
-                <article class="simple-card">
-                    <h3 data-id="Wisata Religi"
-                        data-en="Religious Tourism">
-                        Wisata Religi
-                    </h3>
-
-                    <p data-id="Mengenal Masjid Raya Sultan Riau dan sejarahnya."
-                       data-en="Discover the Sultan Riau Grand Mosque and its history.">
-                        Mengenal Masjid Raya Sultan Riau dan sejarahnya.
-                    </p>
-                </article>
-
-                <article class="simple-card">
-                    <h3 data-id="Wisata Budaya"
-                        data-en="Cultural Tourism">
-                        Wisata Budaya
-                    </h3>
-
-                    <p data-id="Mempelajari karya sastra, adat, dan kebudayaan Melayu."
-                       data-en="Learn about Malay literature, customs, and culture.">
-                        Mempelajari karya sastra, adat,
-                        dan kebudayaan Melayu.
-                    </p>
-                </article>
-
-            </div>
-        </section>
-
-     <!-- 7. GALERI -->
-        <section id="galeri" class="galeri-section">
-
-            <!-- A. BANNER GALERI -->
-            <div class="galeri-banner">
-                <img src="gambar/gambar_masjid.jpg"
-                     class="galeri-banner-img"
-                     alt="Masjid Raya Sultan Riau di Pulau Penyengat">
-
-                <div class="galeri-banner-content">
-                    <nav class="galeri-breadcrumb" aria-label="Breadcrumb">
-                        <a href="#beranda" data-id="Beranda" data-en="Home">Beranda</a>
-                        <span aria-hidden="true">/</span>
-                        <span data-id="Galeri" data-en="Gallery">Galeri</span>
-                    </nav>
-
-                    <p class="galeri-eyebrow"
-                       data-id="DOKUMENTASI"
-                       data-en="GALLERY">DOKUMENTASI</p>
-
-                    <h2 data-id="Galeri Pulau Penyengat"
-                        data-en="Penyengat Island Gallery">Galeri Pulau Penyengat</h2>
-
-                    <p class="galeri-banner-text"
-                       data-id="Jelajahi dokumentasi sejarah, budaya, arsitektur, dan keindahan Pulau Penyengat melalui kumpulan foto pilihan."
-                       data-en="Explore the history, culture, architecture, and beauty of Penyengat Island through a curated collection of photos.">Jelajahi dokumentasi sejarah, budaya, arsitektur, dan keindahan Pulau Penyengat melalui kumpulan foto pilihan.</p>
-                </div>
-            </div>
-
-            <!-- B. JUDUL DAN PENGANTAR -->
-            <div class="galeri-intro">
-                <h3 data-id="Daftar Galeri"
-                    data-en="Gallery List">Daftar Galeri</h3>
-
-                <span class="galeri-divider" aria-hidden="true"></span>
-
-                <p data-id="Galeri ini berisi dokumentasi tempat bersejarah, bangunan, pemandangan, dan peninggalan budaya Pulau Penyengat. Pilih kategori untuk menyaring foto, lalu klik foto untuk melihatnya lebih besar."
-                   data-en="This gallery contains documentation of historic places, buildings, scenery, and cultural heritage of Penyengat Island. Choose a category to filter the photos, then click a photo to view it larger.">Galeri ini berisi dokumentasi tempat bersejarah, bangunan, pemandangan, dan peninggalan budaya Pulau Penyengat. Pilih kategori untuk menyaring foto, lalu klik foto untuk melihatnya lebih besar.</p>
-            </div>
-
-            <!-- C. FILTER KATEGORI (angka jumlah foto diisi otomatis oleh JS) -->
-            <div class="galeri-filter-bar" role="group" aria-label="Filter kategori galeri">
-                <button type="button" class="galeri-filter is-active" data-filter="semua" aria-pressed="true">
-                    <span data-id="Semua" data-en="All">Semua</span>
-                    <b class="galeri-jumlah"></b>
-                </button>
-                <button type="button" class="galeri-filter" data-filter="bangunan" aria-pressed="false">
-                    <span data-id="Bangunan Bersejarah" data-en="Historic Buildings">Bangunan Bersejarah</span>
-                    <b class="galeri-jumlah"></b>
-                </button>
-                <button type="button" class="galeri-filter" data-filter="wisata" aria-pressed="false">
-                    <span data-id="Wisata dan Pemandangan" data-en="Tourism and Scenery">Wisata dan Pemandangan</span>
-                    <b class="galeri-jumlah"></b>
-                </button>
-                <button type="button" class="galeri-filter" data-filter="budaya" aria-pressed="false">
-                    <span data-id="Budaya dan Warisan" data-en="Culture and Heritage">Budaya dan Warisan</span>
-                    <b class="galeri-jumlah"></b>
-                </button>
-                <button type="button" class="galeri-filter galeri-acak" id="galeriAcak">
-                    <span data-id="Foto Acak" data-en="Random Photo">Foto Acak</span>
-                </button>
-            </div>
-
-            <!-- Keterangan jumlah foto yang sedang tampil -->
-            <p class="galeri-status" id="galeriStatus" aria-live="polite"></p>
-
-            <!-- D & E. GRID FOTO DAN INFORMASI FOTO -->
-            <div class="galeri-grid" id="galeriGrid">
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/masjid penyengat.jpg" alt="Pemandangan udara kompleks Masjid Raya Sultan Riau" width="1092" height="768" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Masjid Raya dari Udara" data-en="The Grand Mosque from Above">Masjid Raya dari Udara</h4>
-                        <p data-id="Kompleks masjid dengan kubah, menara, dan halaman yang dikelilingi pepohonan hijau."
-                           data-en="The mosque complex with its domes, minarets, and courtyard surrounded by greenery.">Kompleks masjid dengan kubah, menara, dan halaman yang dikelilingi pepohonan hijau.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="wisata">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/pemandangan.jpg" alt="Matahari terbenam di tepi laut" width="1001" height="1334" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Senja di Tepi Laut" data-en="Sunset by the Sea">Senja di Tepi Laut</h4>
-                        <p data-id="Matahari terbenam di cakrawala dengan siluet pulau kecil dan awan keemasan."
-                           data-en="The sun setting on the horizon with the silhouettes of small islands and golden clouds.">Matahari terbenam di cakrawala dengan siluet pulau kecil dan awan keemasan.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/Akhir Kesultanan.webp" alt="Foto arsip bangunan bermenara di tepi perairan" width="1201" height="677" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Masa Akhir Kesultanan" data-en="The Final Years of the Sultanate">Masa Akhir Kesultanan</h4>
-                        <p data-id="Foto lama bernuansa sepia: bangunan bermenara runcing di tepi perairan."
-                           data-en="An old sepia photo of a building with pointed towers beside the water.">Foto lama bernuansa sepia: bangunan bermenara runcing di tepi perairan.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/kantor.jpg" alt="Istana Kantor dilihat dari sisi lain" width="516" height="387" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Istana Kantor dari Sisi Lain" data-en="Another View of Istana Kantor">Istana Kantor dari Sisi Lain</h4>
-                        <p data-id="Dinding bangunan tampak termakan usia di tengah rimbunnya pepohonan kelapa."
-                           data-en="The building's walls show the marks of age amid dense coconut palms.">Dinding bangunan tampak termakan usia di tengah rimbunnya pepohonan kelapa.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/komplek makam.jpg" alt="Gerbang Komplek Makam dengan papan nama tokoh" width="547" height="365" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Kompleks Makam" data-en="Tomb Complex">Kompleks Makam</h4>
-                        <p data-id="Pintu masuk makam dengan papan nama tokoh Riau-Lingga, termasuk Raja Ali Haji."
-                           data-en="The tomb entrance with a signboard of Riau-Lingga figures, including Raja Ali Haji.">Pintu masuk makam dengan papan nama tokoh Riau-Lingga, termasuk Raja Ali Haji.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/gurindam 12.jpg" alt="Papan bait Gurindam Dua Belas karya Raja Ali Haji" width="768" height="576" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Gurindam Dua Belas" data-en="Gurindam Dua Belas">Gurindam Dua Belas</h4>
-                        <p data-id="Papan bait Gurindam Dua Belas karya Raja Ali Haji, berisi nasihat dan nilai kehidupan."
-                           data-en="A board displaying verses of Gurindam Dua Belas by Raja Ali Haji, filled with advice and life values.">Papan bait Gurindam Dua Belas karya Raja Ali Haji, berisi nasihat dan nilai kehidupan.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/balai adat.webp" alt="Bangunan Balai Adat bergaya Melayu" width="1000" height="666" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Balai Adat" data-en="Traditional Malay Hall">Balai Adat</h4>
-                        <p data-id="Bangunan bergaya Melayu dengan atap bertingkat dan ukiran di bagian depan."
-                           data-en="A Malay-style building with a tiered roof and carvings on its facade.">Bangunan bergaya Melayu dengan atap bertingkat dan ukiran di bagian depan.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/istana kantor.webp" alt="Bangunan Istana Kantor berwarna kuning" width="1200" height="800" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Istana Kantor" data-en="Istana Kantor Palace">Istana Kantor</h4>
-                        <p data-id="Bangunan kuning dua lantai dengan balkon melengkung dan jendela bulat."
-                           data-en="A two-storey yellow building with curved balconies and round windows.">Bangunan kuning dua lantai dengan balkon melengkung dan jendela bulat.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/engku putri.JPG" alt="Makam Engku Putri dengan tirai kuning keemasan" width="1600" height="1067" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Makam Engku Putri" data-en="Tomb of Engku Putri">Makam Engku Putri</h4>
-                        <p data-id="Ruang makam berhias tirai kuning keemasan dengan dinding putih dan jendela bulat."
-                           data-en="A tomb chamber adorned with golden-yellow curtains, white walls, and round windows.">Ruang makam berhias tirai kuning keemasan dengan dinding putih dan jendela bulat.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/Raja_Ali_Haji.jpg" alt="Potret hitam putih Raja Ali Haji" width="500" height="667" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4>Raja Ali Haji</h4>
-                        <p data-id="Potret hitam putih tokoh penting dalam perkembangan bahasa dan sastra Melayu."
-                           data-en="A black-and-white portrait of an important figure in the development of the Malay language and literature.">Potret hitam putih tokoh penting dalam perkembangan bahasa dan sastra Melayu.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/meriam.jpg" alt="Sepasang meriam besi tua di lahan berbukit" width="1024" height="768" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Meriam Kuno" data-en="Ancient Cannons">Meriam Kuno</h4>
-                        <p data-id="Sepasang meriam besi tua di lahan berbukit dengan pemandangan laut di kejauhan."
-                           data-en="A pair of old iron cannons on hilly ground with the sea in the distance.">Sepasang meriam besi tua di lahan berbukit dengan pemandangan laut di kejauhan.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/raja ali kelana.jpg" alt="Foto lama Raja Ali Kelana" width="556" height="422" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4>Raja Ali Kelana</h4>
-                        <p data-id="Foto lama hitam putih seorang tokoh berpakaian resmi dengan hiasan tali di bagian dada."
-                           data-en="An old black-and-white photo of a figure in formal dress with braided decoration on the chest.">Foto lama hitam putih seorang tokoh berpakaian resmi dengan hiasan tali di bagian dada.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="wisata">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/mas kawin 2.jpg" alt="Panorama Pulau Penyengat dari ketinggian" width="1080" height="1350" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Panorama dari Ketinggian" data-en="Panorama from Above">Panorama dari Ketinggian</h4>
-                        <p data-id="Pulau rimbun dengan deretan rumah di pesisir dan dermaga yang menjorok ke laut."
-                           data-en="A lush island with houses along the coast and a pier reaching out to sea.">Pulau rimbun dengan deretan rumah di pesisir dan dermaga yang menjorok ke laut.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="wisata">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/alat transportasi.jpeg" alt="Kendaraan roda tiga berwarna hijau, kuning, dan merah" width="4080" height="2304" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Kendaraan Roda Tiga" data-en="Three-Wheeled Vehicle">Kendaraan Roda Tiga</h4>
-                        <p data-id="Kendaraan hijau, kuning, dan merah yang menjadi salah satu alat transportasi di pulau."
-                           data-en="A green, yellow, and red vehicle that serves as one of the island's means of transport.">Kendaraan hijau, kuning, dan merah yang menjadi salah satu alat transportasi di pulau.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="wisata">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/mas kawin 1.jpg" alt="Pulau Penyengat dilihat dari udara" width="553" height="311" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Pulau Penyengat dari Udara" data-en="Penyengat Island from Above">Pulau Penyengat dari Udara</h4>
-                        <p data-id="Pulau kecil yang hijau dengan permukiman di tepi pantai dan laut biru di sekelilingnya."
-                           data-en="A small green island with coastal settlements and blue sea all around.">Pulau kecil yang hijau dengan permukiman di tepi pantai dan laut biru di sekelilingnya.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/gambar_masjid.jpg" alt="Masjid Raya Sultan Riau tampak depan" width="1024" height="576" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Masjid Raya Sultan Riau" data-en="Sultan Riau Grand Mosque">Masjid Raya Sultan Riau</h4>
-                        <p data-id="Tampak depan masjid kuning dengan menara dan tangga hijau, ikon wisata religi Penyengat."
-                           data-en="Front view of the yellow mosque with its minarets and green stairs, a religious landmark of Penyengat.">Tampak depan masjid kuning dengan menara dan tangga hijau, ikon wisata religi Penyengat.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="bangunan">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/situs.JPG" alt="Bangunan kuning berkubah hijau di antara pepohonan" width="320" height="213" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Situs Bersejarah" data-en="Historic Site">Situs Bersejarah</h4>
-                        <p data-id="Bangunan kuning berkubah hijau dengan jendela bulat di antara pepohonan."
-                           data-en="A yellow building with green domes and round windows among the trees.">Bangunan kuning berkubah hijau dengan jendela bulat di antara pepohonan.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="wisata">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/demaga-penyengat.png" alt="Dermaga Pulau Penyengat di tepi laut" width="843" height="500" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4 data-id="Dermaga Pulau Penyengat" data-en="Penyengat Island Pier">Dermaga Pulau Penyengat</h4>
-                        <p data-id="Dermaga berwarna cerah dengan atap berhias menara kecil, tempat pengunjung tiba di pulau."
-                           data-en="A brightly colored pier with small tower-shaped roof ornaments, where visitors arrive on the island.">Dermaga berwarna cerah dengan atap berhias menara kecil, tempat pengunjung tiba di pulau.</p>
-                    </figcaption>
-                </figure>
-
-                <figure class="galeri-item" data-category="budaya">
-                    <button type="button" class="galeri-foto">
-                        <img src="gambar/raja haji.jpg" alt="Potret Raja Haji Fisabilillah" width="469" height="589" loading="lazy" decoding="async">
-                    </button>
-                    <figcaption class="galeri-info">
-                        <h4>Raja Haji Fisabilillah</h4>
-                        <p data-id="Potret tokoh yang berperan dalam pertahanan kawasan Riau pada masa Perang Riau."
-                           data-en="A portrait of a figure who played a role in defending the Riau region during the Riau War.">Potret tokoh yang berperan dalam pertahanan kawasan Riau pada masa Perang Riau.</p>
-                    </figcaption>
-                </figure>
-
-            </div>
-            <!-- /galeri-grid -->
-
-        </section>
-        <!-- /galeri -->
-
-        <!-- LIGHTBOX GALERI (pratinjau foto besar) -->
-        <div class="galeri-lightbox" id="galeriLightbox"
-             role="dialog" aria-modal="true" aria-label="Pratinjau foto" aria-hidden="true">
-
-            <button type="button" class="galeri-lb-btn galeri-lb-play" id="galeriLbPlay"
-                    aria-label="Putar otomatis">&#9654;&#xFE0E;</button>
-
-            <button type="button" class="galeri-lb-btn galeri-lb-close" id="galeriLbClose"
-                    aria-label="Tutup">&times;</button>
-
-            <button type="button" class="galeri-lb-btn galeri-lb-nav galeri-lb-prev" id="galeriLbPrev"
-                    aria-label="Foto sebelumnya">&#8249;</button>
-
-            <figure class="galeri-lb-figure">
-                <img class="galeri-lb-img" id="galeriLbImg" alt="">
-                <figcaption class="galeri-lb-caption">
-                    <h4 id="galeriLbTitle"></h4>
-                    <p id="galeriLbDesc"></p>
-                    <span class="galeri-lb-count" id="galeriLbCount"></span>
-                </figcaption>
-            </figure>
-
-            <button type="button" class="galeri-lb-btn galeri-lb-nav galeri-lb-next" id="galeriLbNext"
-                    aria-label="Foto berikutnya">&#8250;</button>
+          <h3 class="destination-name">Masjid Raya Sultan Riau</h3>
         </div>
 
-        <!-- 8. PANDUAN WISATA -->
-        <section id="panduan" class="section guide-section">
 
-            <div class="guide-heading">
-                <p class="eyebrow"
-                   data-id="RENCANAKAN KUNJUNGAN"
-                   data-en="PLAN YOUR VISIT">RENCANAKAN KUNJUNGAN</p>
-                <h2 data-id="Panduan Wisata Pulau Penyengat"
-                    data-en="Penyengat Island Travel Guide">Panduan Wisata Pulau Penyengat</h2>
-                <p data-id="Informasi praktis untuk membantu Anda menikmati perjalanan dan mengenal warisan sejarah Pulau Penyengat."
-                   data-en="Practical information to help you enjoy your trip and discover the historical heritage of Penyengat Island.">
-                    Informasi praktis untuk membantu Anda menikmati perjalanan dan mengenal warisan sejarah Pulau Penyengat.
-                </p>
-            </div>
+        <div class="destination-card">
+          <div class="destination-image"></div>
 
-            <!-- CARA MENUJU PULAU -->
-            <article class="guide-access">
-                <div class="guide-access-image">
-                    <img src="gambar/demaga-penyengat.png" alt="Dermaga penyeberangan Pulau Penyengat">
-                </div>
-                <div class="guide-access-content">
-                    <p class="guide-kicker" data-id="01 / PERJALANAN" data-en="01 / THE JOURNEY">01 / PERJALANAN</p>
-                    <h3 data-id="Cara Menuju Pulau Penyengat" data-en="How to Get to Penyengat Island">Cara Menuju Pulau Penyengat</h3>
-                    <p data-id="Pulau Penyengat dapat dikunjungi dari kawasan Tanjungpinang melalui jalur laut. Pengunjung dapat menyeberang menggunakan kapal pompong dari dermaga penyeberangan."
-                       data-en="Penyengat Island can be reached from Tanjungpinang by sea. Visitors can cross to the island by pompong boat from the local pier.">
-                        Pulau Penyengat dapat dikunjungi dari kawasan Tanjungpinang melalui jalur laut. Pengunjung dapat menyeberang menggunakan kapal pompong dari dermaga penyeberangan.
-                    </p>
-                    <div class="guide-facts">
-                        <div class="guide-fact"><span class="guide-fact-icon">⌖</span><span data-id="Keberangkatan dari Tanjungpinang" data-en="Departure from Tanjungpinang">Keberangkatan dari Tanjungpinang</span></div>
-                        <div class="guide-fact"><span class="guide-fact-icon">⌁</span><span data-id="Transportasi laut" data-en="Sea transportation">Transportasi laut</span></div>
-                        <div class="guide-fact"><span class="guide-fact-icon">◷</span><span data-id="Kapal pompong" data-en="Pompong boat">Kapal pompong</span></div>
-                    </div>
-                    <p class="guide-note" data-id="Catatan: Pastikan kembali jadwal dan tarif penyeberangan kepada operator kapal sebelum berangkat."
-                       data-en="Note: Confirm the boat schedule and fare with the boat operator before departure.">
-                        Catatan: Pastikan kembali jadwal dan tarif penyeberangan kepada operator kapal sebelum berangkat.
-                    </p>
-                </div>
-            </article>
+          <div class="destination-info">
+            <h3>Istana Kantor</h3>
+            <p>Bangunan peninggalan sejarah yang berkaitan dengan pemerintahan masa Kesultanan Riau-Lingga.</p>
 
-            <!-- TRANSPORTASI DI PULAU -->
-            <div class="guide-block">
-                <div class="guide-block-heading">
-                    <p class="guide-kicker" data-id="02 / BERKELILING" data-en="02 / GETTING AROUND">02 / BERKELILING</p>
-                    <h3 data-id="Transportasi di Pulau" data-en="Getting Around the Island">Transportasi di Pulau</h3>
-                    <p data-id="Pilih cara yang nyaman untuk menjelajahi kawasan Pulau Penyengat."
-                       data-en="Choose a comfortable way to explore the area of Penyengat Island.">
-                        Pilih cara yang nyaman untuk menjelajahi kawasan Pulau Penyengat.
-                    </p>
-                </div>
-                <div class="guide-transport-grid">
-                    <article class="guide-transport-card">
-                        <div class="guide-transport-symbol">▣</div>
-                        <h4 data-id="Becak Motor (Bentor)" data-en="Motorized Rickshaw">Becak Motor (Bentor)</h4>
-                        <p data-id="Pilihan transportasi lokal untuk berkeliling pulau." data-en="A local transport option for getting around the island.">Pilihan transportasi lokal untuk berkeliling pulau.</p>
-                    </article>
-                    <article class="guide-transport-card">
-                        <div class="guide-transport-symbol">♧</div>
-                        <h4 data-id="Sepeda" data-en="Bicycle">Sepeda</h4>
-                        <p data-id="Alternatif untuk menikmati suasana pulau dengan lebih santai." data-en="An alternative way to enjoy the island at a relaxed pace.">Alternatif untuk menikmati suasana pulau dengan lebih santai.</p>
-                    </article>
-                    <article class="guide-transport-card">
-                        <div class="guide-transport-symbol">⌁</div>
-                        <h4 data-id="Berjalan Kaki" data-en="Walking">Berjalan Kaki</h4>
-                        <p data-id="Cocok untuk menikmati suasana dan mengamati lingkungan sekitar." data-en="Suitable for enjoying the atmosphere and observing the surroundings.">Cocok untuk menikmati suasana dan mengamati lingkungan sekitar.</p>
-                    </article>
-                </div>
-            </div>
+            <button
+              class="detail-button"
+              data-title="Istana Kantor"
+              data-description="Istana Kantor merupakan salah satu peninggalan sejarah di Pulau Penyengat yang berkaitan dengan pemerintahan Yang Dipertuan Muda."
+            >
+              Selengkapnya
+            </button>
+          </div>
 
-            <!-- RUTE WISATA -->
-            <div class="guide-route">
-                <div class="guide-route-intro">
-                    <p class="guide-kicker" data-id="03 / JELAJAHI" data-en="03 / EXPLORE">03 / JELAJAHI</p>
-                    <h3 data-id="Rekomendasi Rute Wisata" data-en="Suggested Sightseeing Route">Rekomendasi Rute Wisata</h3>
-                    <p data-id="Susun perjalanan dengan mengunjungi beberapa tempat bersejarah dan budaya yang menjadi bagian penting dari Pulau Penyengat."
-                       data-en="Plan your visit around several historical and cultural places that are an important part of Penyengat Island.">
-                        Susun perjalanan dengan mengunjungi beberapa tempat bersejarah dan budaya yang menjadi bagian penting dari Pulau Penyengat.
-                    </p>
-                </div>
-                <ol class="guide-route-list">
-                    <li><span>01</span><div><strong data-id="Masjid Raya Sultan Riau" data-en="Sultan Riau Grand Mosque">Masjid Raya Sultan Riau</strong><small data-id="Masjid bersejarah Pulau Penyengat" data-en="The island's historic mosque">Masjid bersejarah Pulau Penyengat</small></div></li>
-                    <li><span>02</span><div><strong data-id="Istana Kantor" data-en="Istana Kantor Palace">Istana Kantor</strong><small data-id="Salah satu peninggalan sejarah kerajaan" data-en="A remnant of the royal history">Salah satu peninggalan sejarah kerajaan</small></div></li>
-                    <li><span>03</span><div><strong data-id="Balai Adat" data-en="Traditional Malay Hall">Balai Adat</strong><small data-id="Bangunan yang berkaitan dengan adat Melayu" data-en="A building associated with Malay customs">Bangunan yang berkaitan dengan adat Melayu</small></div></li>
-                    <li><span>04</span><div><strong data-id="Kompleks Makam" data-en="Royal Tomb Complex">Kompleks Makam</strong><small data-id="Situs makam tokoh-tokoh bersejarah" data-en="A burial site of historical figures">Situs makam tokoh-tokoh bersejarah</small></div></li>
-                </ol>
-            </div>
+          <h3 class="destination-name">Istana Kantor</h3>
+        </div>
 
-            <!-- TIPS BERKUNJUNG -->
-            <div class="guide-tips">
-                <div class="guide-tips-heading">
-                    <p class="guide-kicker" data-id="04 / SEBELUM BERANGKAT" data-en="04 / BEFORE YOU GO">04 / SEBELUM BERANGKAT</p>
-                    <h3 data-id="Tips Berkunjung" data-en="Visitor Tips">Tips Berkunjung</h3>
-                    <p data-id="Beberapa hal sederhana agar kunjungan Anda lebih nyaman dan tetap menghargai lingkungan serta warisan budaya setempat."
-                       data-en="A few simple tips to make your visit more comfortable while respecting the local environment and cultural heritage.">
-                        Beberapa hal sederhana agar kunjungan Anda lebih nyaman dan tetap menghargai lingkungan serta warisan budaya setempat.
-                    </p>
-                </div>
-                <div class="guide-tip-grid">
-                    <div class="guide-tip"><span>☀</span><strong data-id="Pilih waktu berkunjung" data-en="Choose your visiting time">Pilih waktu berkunjung</strong><p data-id="Atur waktu perjalanan agar dapat menjelajahi pulau dengan nyaman." data-en="Plan your visit so you can explore the island comfortably.">Atur waktu perjalanan agar dapat menjelajahi pulau dengan nyaman.</p></div>
-                    <div class="guide-tip"><span>♧</span><strong data-id="Gunakan pakaian sopan" data-en="Dress respectfully">Gunakan pakaian sopan</strong><p data-id="Perhatikan kesopanan berpakaian, terutama saat mengunjungi tempat ibadah." data-en="Dress respectfully, especially when visiting places of worship.">Perhatikan kesopanan berpakaian, terutama saat mengunjungi tempat ibadah.</p></div>
-                    <div class="guide-tip"><span>◉</span><strong data-id="Bawa kebutuhan pribadi" data-en="Bring personal essentials">Bawa kebutuhan pribadi</strong><p data-id="Siapkan air minum dan perlengkapan yang diperlukan selama perjalanan." data-en="Bring drinking water and any essentials you may need during the trip.">Siapkan air minum dan perlengkapan yang diperlukan selama perjalanan.</p></div>
-                    <div class="guide-tip"><span>♡</span><strong data-id="Jaga kelestarian" data-en="Help preserve the island">Jaga kelestarian</strong><p data-id="Buang sampah pada tempatnya dan jaga situs bersejarah." data-en="Dispose of rubbish properly and take care of historical sites.">Buang sampah pada tempatnya dan jaga situs bersejarah.</p></div>
-                </div>
-            </div>
 
-        </section>
+        <div class="destination-card">
+          <div class="destination-image"></div>
 
-        <!-- 9. AJAKAN -->
-        <section class="visit-banner">
+          <div class="destination-info">
+            <h3>Balai Adat</h3>
+            <p>Tempat untuk mengenal arsitektur dan kebudayaan Melayu.</p>
 
-            <p class="eyebrow"
-               data-id="SAMPAI JUMPA DI PENYENGAT"
-               data-en="SEE YOU IN PENYENGAT">
-                SAMPAI JUMPA DI PENYENGAT
+            <button
+              class="detail-button"
+              data-title="Balai Adat"
+              data-description="Balai Adat menjadi salah satu tempat untuk mengenal bentuk arsitektur tradisional dan identitas budaya Melayu di Pulau Penyengat."
+            >
+              Selengkapnya
+            </button>
+          </div>
+
+          <h3 class="destination-name">Balai Adat</h3>
+        </div>
+
+
+        <div class="destination-card">
+          <div class="destination-image"></div>
+
+          <div class="destination-info">
+            <h3>Makam Engku Putri</h3>
+            <p>Kompleks makam tokoh penting dalam sejarah Kesultanan Riau-Lingga.</p>
+
+            <button
+              class="detail-button"
+              data-title="Makam Engku Putri"
+              data-description="Kompleks makam Engku Putri Raja Hamidah merupakan salah satu situs bersejarah yang berkaitan erat dengan perjalanan Kesultanan Riau-Lingga."
+            >
+              Selengkapnya
+            </button>
+          </div>
+
+          <h3 class="destination-name">Makam Engku Putri</h3>
+        </div>
+
+
+        <div class="destination-card">
+          <div class="destination-image"></div>
+
+          <div class="destination-info">
+            <h3>Makam Raja Ali Haji</h3>
+            <p>Tempat peristirahatan tokoh penting dalam perkembangan sastra Melayu.</p>
+
+            <button
+              class="detail-button"
+              data-title="Makam Raja Ali Haji"
+              data-description="Makam Raja Ali Haji merupakan salah satu situs bersejarah yang berkaitan dengan tokoh besar sastra dan bahasa Melayu."
+            >
+              Selengkapnya
+            </button>
+          </div>
+
+          <h3 class="destination-name">Makam Raja Ali Haji</h3>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT / PENGENALAN PULAU -->
+    <section class="section about" id="tentang">
+
+      <div class="photo-placeholder">
+        Foto suasana Pulau Penyengat
+      </div>
+
+      <div>
+
+        <p class="eyebrow">MENGENAL PENYENGAT</p>
+
+        <h2>Pulau Kecil dengan Warisan Besar</h2>
+
+        <p>
+          Pulau Penyengat merupakan kawasan bersejarah
+          di Kota Tanjungpinang, Kepulauan Riau.
+          Pulau ini memiliki hubungan erat dengan
+          Kesultanan Riau-Lingga serta perkembangan
+          bahasa dan kebudayaan Melayu.
+        </p>
+
+        <a href="#sejarah" class="text-link">Kenali sejarahnya →</a>
+
+      </div>
+
+    </section>
+
+
+    <!-- SEJARAH PULAU PENYENGAT -->
+    <section class="section" id="sejarah">
+
+      <div class="section-title">
+
+        <p class="eyebrow">JEJAK MASA LALU</p>
+
+        <h2>Sejarah Pulau Penyengat</h2>
+
+        <p>Beberapa peristiwa penting dalam perjalanan sejarah Pulau Penyengat.</p>
+
+      </div>
+
+      <div class="timeline">
+
+        <article class="timeline-item">
+          <span>1782–1784</span>
+          <h3>Masa Pertahanan Perang Riau</h3>
+          <p>Pulau Penyengat memiliki peran dalam pertahanan kawasan Riau pada masa Raja Haji Fisabilillah.</p>
+        </article>
+
+        <article class="timeline-item">
+          <span>1803</span>
+          <h3>Mas Kawin Sultan Mahmud Syah III</h3>
+          <p>Pulau Penyengat diserahkan sebagai mas kawin kepada Engku Putri Raja Hamidah.</p>
+        </article>
+
+        <article class="timeline-item">
+          <span>1824–1857</span>
+          <h3>Pusat Pemerintahan dan Keilmuan</h3>
+          <p>Pulau Penyengat berkembang sebagai pusat pemerintahan Yang Dipertuan Muda dan kegiatan keilmuan Melayu.</p>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- BUDAYA DAN TOKOH PENTING -->
+    <section class="section soft-background" id="budaya">
+
+      <div class="section-title">
+
+        <p class="eyebrow">IDENTITAS MELAYU</p>
+
+        <h2>Budaya dan Tokoh Penting</h2>
+
+        <p>Warisan budaya dan tokoh yang memiliki peran dalam sejarah Pulau Penyengat.</p>
+
+      </div>
+
+      <div class="card-container">
+
+        <article class="card">
+          <div class="photo-placeholder">Foto Raja Ali Haji</div>
+          <div class="card-content">
+            <h3>Raja Ali Haji</h3>
+            <p>Tokoh penting dalam perkembangan bahasa dan sastra Melayu.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo-placeholder">Foto Gurindam Dua Belas</div>
+          <div class="card-content">
+            <h3>Gurindam Dua Belas</h3>
+            <p>Karya sastra terkenal yang berisi nasihat dan nilai kehidupan.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photo-placeholder">Foto Tradisi Melayu</div>
+          <div class="card-content">
+            <h3>Tradisi Melayu</h3>
+            <p>Adat, kesenian, dan tradisi masyarakat Melayu.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- GALERI -->
+    <section class="section soft-background" id="galeri">
+
+      <div class="section-title">
+
+        <p class="eyebrow">DOKUMENTASI</p>
+
+        <h2>Galeri Pulau Penyengat</h2>
+
+        <p>Kumpulan foto suasana, bangunan, dan kegiatan di Pulau Penyengat.</p>
+
+      </div>
+
+      <div class="gallery">
+
+        <div class="gallery-item gallery-wide">
+          <img src="gambar/galeri1.jpg" alt="Galeri Pulau Penyengat">
+        </div>
+
+        <div class="gallery-item">
+          <img src="gambar/galeri2.jpg" alt="Galeri Pulau Penyengat">
+        </div>
+
+        <div class="gallery-item">
+          <img src="gambar/galeri3.jpg" alt="Galeri Pulau Penyengat">
+        </div>
+
+        <div class="gallery-item">
+          <img src="gambar/galeri4.jpg" alt="Galeri Pulau Penyengat">
+        </div>
+
+        <div class="gallery-item">
+          <img src="gambar/galeri5.jpg" alt="Galeri Pulau Penyengat">
+        </div>
+
+        <div class="gallery-item gallery-wide">
+          <img src="gambar/galeri6.jpg" alt="Galeri Pulau Penyengat">
+        </div>
+
+      </div>
+
+      <!-- POP-UP GALERI -->
+      <div class="gallery-modal" id="galleryModal">
+        <button class="gallery-close" id="galleryClose">&times;</button>
+        <img src="" alt="Foto Galeri" id="galleryModalImage">
+      </div>
+
+    </section>
+
+
+    <!-- GURINDAM 12 -->
+    <section class="section soft-background" id="gurindam">
+
+      <div class="section-title">
+        <p class="eyebrow">WARISAN SASTRA MELAYU</p>
+        <h2>Gurindam Dua Belas</h2>
+        <p>
+          Karya Raja Ali Haji yang terdiri dari dua belas pasal
+          dan berisi tuntunan nilai kehidupan.
+        </p>
+      </div>
+
+      <div class="gurindam-layout">
+
+        <!-- CARD PENGENALAN -->
+        <article class="gurindam-intro">
+
+          <div class="gurindam-intro-image">
+            <!-- Tambahkan gambar Gurindam 12 di sini nanti -->
+          </div>
+
+          <div class="gurindam-intro-content">
+            <p class="eyebrow">KARYA SASTRA MELAYU</p>
+
+            <h3>Gurindam Dua Belas</h3>
+
+            <p>
+              Gurindam Dua Belas merupakan karya sastra
+              Raja Ali Haji yang memuat nasihat tentang
+              agama, kehidupan, moral, dan perilaku manusia.
+              Karya ini terdiri dari dua belas pasal dan
+              menjadi salah satu warisan sastra Melayu
+              yang berasal dari Pulau Penyengat.
             </p>
+          </div>
 
-            <h2 data-id="Jelajahi Jejak Sejarah dan Budaya Melayu"
-                data-en="Explore the History and Culture of the Malay World">
-                Jelajahi Jejak Sejarah dan Budaya Melayu
-            </h2>
+        </article>
 
-            <a href="#destinasi"
-               class="button"
-               data-id="Jelajahi Destinasi"
-               data-en="Explore Destinations">
-                Jelajahi Destinasi
-            </a>
+        <!-- AREA CAROUSEL -->
+        <div class="gurindam-slider">
 
-        </section>
+          <button class="gurindam-arrow gurindam-prev" id="gurindamPrev" aria-label="Pasal sebelumnya">
+            &#10094;
+          </button>
 
-    </main>
+          <div class="gurindam-viewport">
 
-    <!-- FOOTER -->
-    <footer class="footer">
+            <div class="gurindam-track" id="gurindamTrack">
 
-        <h3 data-id="Pulau Penyengat"
-            data-en="Penyengat Island">
-            Pulau Penyengat
-        </h3>
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 01</span>
+                <h3>Pasal Pertama</h3>
+                <p>Masukkan teks Gurindam Pasal 1 di sini.</p>
+              </article>
 
-        <p data-id="Website informasi sejarah, budaya, dan pariwisata Pulau Penyengat."
-           data-en="An information website about the history, culture, and tourism of Penyengat Island.">
-            Website informasi sejarah, budaya,
-            dan pariwisata Pulau Penyengat.
-        </p>
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 02</span>
+                <h3>Pasal Kedua</h3>
+                <p>Masukkan teks Gurindam Pasal 2 di sini.</p>
+              </article>
 
-        <p class="copyright"
-           data-id="© 2026 Pulau Penyengat. Semua hak dilindungi."
-           data-en="© 2026 Penyengat Island. All rights reserved.">
-            © 2026 Pulau Penyengat. Semua hak dilindungi.
-        </p>
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 03</span>
+                <h3>Pasal Ketiga</h3>
+                <p>Masukkan teks Gurindam Pasal 3 di sini.</p>
+              </article>
 
-    </footer>
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 04</span>
+                <h3>Pasal Keempat</h3>
+                <p>Masukkan teks Gurindam Pasal 4 di sini.</p>
+              </article>
 
-    <script src="main.js"></script>
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 05</span>
+                <h3>Pasal Kelima</h3>
+                <p>Masukkan teks Gurindam Pasal 5 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 06</span>
+                <h3>Pasal Keenam</h3>
+                <p>Masukkan teks Gurindam Pasal 6 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 07</span>
+                <h3>Pasal Ketujuh</h3>
+                <p>Masukkan teks Gurindam Pasal 7 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 08</span>
+                <h3>Pasal Kedelapan</h3>
+                <p>Masukkan teks Gurindam Pasal 8 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 09</span>
+                <h3>Pasal Kesembilan</h3>
+                <p>Masukkan teks Gurindam Pasal 9 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 10</span>
+                <h3>Pasal Kesepuluh</h3>
+                <p>Masukkan teks Gurindam Pasal 10 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 11</span>
+                <h3>Pasal Kesebelas</h3>
+                <p>Masukkan teks Gurindam Pasal 11 di sini.</p>
+              </article>
+
+              <article class="gurindam-card">
+                <span class="gurindam-number">PASAL 12</span>
+                <h3>Pasal Kedua Belas</h3>
+                <p>Masukkan teks Gurindam Pasal 12 di sini.</p>
+              </article>
+
+            </div>
+          </div>
+
+          <button class="gurindam-arrow gurindam-next" id="gurindamNext" aria-label="Pasal berikutnya">
+            &#10095;
+          </button>
+
+          <div class="gurindam-pagination" id="gurindamPagination">
+            <span class="gurindam-current">01</span>
+            <span class="gurindam-separator">/</span>
+            <span>12</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- EVENT -->
+    <section class="section" id="event">
+
+      <div class="section-title">
+        <p class="eyebrow">AGENDA PULAU</p>
+        <h2>Event dan Kegiatan</h2>
+        <p>Temukan kegiatan budaya, perayaan, dan agenda menarik di Pulau Penyengat.</p>
+      </div>
+
+      <div class="card-container">
+
+        <article class="card">
+          <div class="card-content">
+            <h3>Agenda Budaya</h3>
+            <p>Informasi kegiatan budaya yang diselenggarakan di Pulau Penyengat.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-content">
+            <h3>Perayaan dan Festival</h3>
+            <p>Informasi festival atau perayaan yang diselenggarakan di Pulau Penyengat.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-content">
+            <h3>Agenda Mendatang</h3>
+            <p>Informasi tanggal, lokasi, dan kegiatan yang akan datang.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- BERITA DAN ARTIKEL -->
+    <section class="section soft-background" id="berita">
+
+      <div class="section-title">
+        <p class="eyebrow">KABAR TERKINI</p>
+        <h2>Berita dan Artikel</h2>
+        <p>Baca informasi, cerita, dan artikel seputar sejarah, budaya, serta pariwisata Pulau Penyengat.</p>
+      </div>
+
+      <div class="card-container">
+
+        <article class="card">
+          <div class="card-content">
+            <p class="eyebrow">SEJARAH</p>
+            <h3>Cerita Sejarah Pulau Penyengat</h3>
+            <p>Tambahkan ringkasan berita atau artikel sejarah di sini.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-content">
+            <p class="eyebrow">BUDAYA</p>
+            <h3>Warisan Budaya Melayu</h3>
+            <p>Tambahkan artikel tentang tradisi dan budaya Melayu.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-content">
+            <p class="eyebrow">WISATA</p>
+            <h3>Tips Menjelajahi Pulau Penyengat</h3>
+            <p>Tambahkan artikel wisata atau rekomendasi kunjungan.</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PANDUAN WISATA DAN PETA RUTE -->
+    <section class="section" id="panduan">
+
+      <div class="section-title">
+
+        <p class="eyebrow">RENCANAKAN KUNJUNGAN</p>
+
+        <h2>Panduan Wisata</h2>
+
+        <p>Informasi singkat untuk membantu pengunjung merencanakan perjalanan.</p>
+
+      </div>
+
+      <div class="guide-container">
+
+        <article class="simple-card">
+          <h3>Lokasi</h3>
+          <p>Pulau Penyengat, Kota Tanjungpinang, Kepulauan Riau.</p>
+        </article>
+
+        <article class="simple-card">
+          <h3>Akses</h3>
+          <p>Pengunjung dapat menuju Pulau Penyengat melalui transportasi laut dari Tanjungpinang.</p>
+        </article>
+
+        <article class="simple-card">
+          <h3>Tips Berkunjung</h3>
+          <p>Gunakan pakaian yang nyaman dan jaga kebersihan situs bersejarah.</p>
+        </article>
+
+      </div>
+
+      <!-- PETA RUTE WISATA -->
+      <div class="map-section">
+
+        <div class="section-title">
+          <h3>Peta Rute Wisata Pulau Penyengat</h3>
+          <p>
+            Jelajahi berbagai destinasi bersejarah Pulau Penyengat
+            melalui peta rute wisata berikut.
+          </p>
+        </div>
+
+        <div class="route-map">
+          <img src="gambar/peta.png" alt="Peta rute wisata Pulau Penyengat" class="route-map-image">
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <h3>Pulau Penyengat</h3>
+
+    <p>Website informasi sejarah, budaya, dan pariwisata Pulau Penyengat.</p>
+
+    <p class="copyright">© 2026 Pulau Penyengat. Semua hak dilindungi.</p>
+
+  </footer>
+
+
+  <!-- POP-UP DESTINASI -->
+  <div class="destination-modal" id="destinationModal">
+
+    <div class="modal-content">
+
+      <button class="modal-close" id="modalClose">&times;</button>
+
+      <h2 id="modalTitle">Nama Destinasi</h2>
+
+      <p id="modalDescription">Deskripsi destinasi akan muncul di sini.</p>
+
+    </div>
+
+  </div>
+
+
+  <script src="main.js"></script>
 
 </body>
-</html>
+
+</html> 
