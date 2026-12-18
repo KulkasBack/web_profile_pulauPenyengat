@@ -6,31 +6,53 @@ const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.querySelector(".nav-menu");
 
 if (menuToggle && navMenu) {
-
     menuToggle.addEventListener("click", function () {
         navMenu.classList.toggle("active");
     });
-
 }
 
 
-// Mengatur link navbar
+// Mencari dropdown Tentang
 
 const navLinks = document.querySelectorAll(".nav-menu a");
+
+const aboutDropdown = Array.from(
+    document.querySelectorAll(".nav-menu .nav-dropdown")
+).find(function (dropdown) {
+
+    const toggle = dropdown.querySelector(".dropdown-toggle");
+
+    if (!toggle) {
+        return false;
+    }
+
+    const label = toggle.textContent.toLowerCase();
+
+    return label.includes("tentang") || label.includes("about us");
+});
+
+
+// Memberi class khusus dropdown Tentang
+
+if (aboutDropdown) {
+    aboutDropdown.classList.add("about-dropdown");
+}
+
+
+// Mengatur klik navbar
 
 navLinks.forEach(function (link) {
 
     link.addEventListener("click", function (event) {
 
-        // Dropdown Tentang
         if (link.classList.contains("dropdown-toggle")) {
 
-            // Pada perangkat mobile, klik digunakan untuk membuka dropdown
-            if (window.innerWidth <= 768) {
+            const parentDropdown = link.closest(".nav-dropdown");
+
+            // Dropdown Tentang menggunakan klik
+            if (parentDropdown && parentDropdown === aboutDropdown) {
 
                 event.preventDefault();
-
-                const parentDropdown = link.closest(".nav-dropdown");
 
                 const isOpen = parentDropdown.classList.toggle("open");
 
@@ -39,18 +61,31 @@ navLinks.forEach(function (link) {
                     isOpen ? "true" : "false"
                 );
 
+                return;
+            }
+
+            // Dropdown lainnya tetap menggunakan perilaku sebelumnya
+            if (window.innerWidth <= 768 && parentDropdown) {
+
+                event.preventDefault();
+
+                const isOpen = parentDropdown.classList.toggle("open");
+
+                link.setAttribute(
+                    "aria-expanded",
+                    isOpen ? "true" : "false"
+                );
             }
 
             return;
-
         }
 
-        // Menutup menu mobile setelah link dipilih
+        // Menutup menu mobile
         if (navMenu) {
             navMenu.classList.remove("active");
         }
 
-        // Menutup dropdown
+        // Menutup dropdown yang terbuka
         document.querySelectorAll(".nav-dropdown.open").forEach(function (dropdown) {
 
             dropdown.classList.remove("open");
@@ -60,11 +95,29 @@ navLinks.forEach(function (link) {
             if (toggle) {
                 toggle.setAttribute("aria-expanded", "false");
             }
-
         });
-
     });
+});
 
+
+// Menutup dropdown Tentang jika area luar diklik
+
+document.addEventListener("click", function (event) {
+
+    if (
+        aboutDropdown &&
+        !aboutDropdown.contains(event.target) &&
+        aboutDropdown.classList.contains("open")
+    ) {
+
+        aboutDropdown.classList.remove("open");
+
+        const toggle = aboutDropdown.querySelector(".dropdown-toggle");
+
+        if (toggle) {
+            toggle.setAttribute("aria-expanded", "false");
+        }
+    }
 });
 
 
@@ -78,21 +131,15 @@ const currentFlag = document.getElementById("currentFlag");
 
 const languageOptions = document.querySelectorAll(".language-option");
 
-
-// Membuka dan menutup pilihan bahasa
-
 if (languageButton && languageMenu) {
 
     languageButton.addEventListener("click", function () {
-
         languageMenu.classList.toggle("show");
-
     });
-
 }
 
 
-// Menutup dropdown jika area luar diklik
+// Menutup dropdown bahasa jika area luar diklik
 
 document.addEventListener("click", function (event) {
 
@@ -102,11 +149,8 @@ document.addEventListener("click", function (event) {
         !languageButton.contains(event.target) &&
         !languageMenu.contains(event.target)
     ) {
-
         languageMenu.classList.remove("show");
-
     }
-
 });
 
 
@@ -116,8 +160,6 @@ document.addEventListener("click", function (event) {
 
 function changeLanguage(language) {
 
-    // Mengganti teks berdasarkan data-id dan data-en
-
     const elements = document.querySelectorAll("[data-id]");
 
     elements.forEach(function (element) {
@@ -125,11 +167,8 @@ function changeLanguage(language) {
         const text = element.getAttribute("data-" + language);
 
         if (text !== null) {
-
             element.textContent = text;
-
         }
-
     });
 
 
@@ -144,11 +183,8 @@ function changeLanguage(language) {
         );
 
         if (text !== null) {
-
             element.placeholder = text;
-
         }
-
     });
 
 
@@ -165,9 +201,7 @@ function changeLanguage(language) {
 
             currentFlag.src = "gambar/Flag_of_Indonesia.png";
             currentFlag.alt = "Indonesia";
-
         }
-
     }
 
 
@@ -179,11 +213,8 @@ function changeLanguage(language) {
     // Menutup dropdown bahasa
 
     if (languageMenu) {
-
         languageMenu.classList.remove("show");
-
     }
-
 }
 
 
@@ -196,9 +227,7 @@ languageOptions.forEach(function (option) {
         const language = this.getAttribute("data-language");
 
         changeLanguage(language);
-
     });
-
 });
 
 
@@ -231,13 +260,9 @@ if (searchButton && searchBox) {
             searchBox.classList.contains("show") &&
             searchInput
         ) {
-
             searchInput.focus();
-
         }
-
     });
-
 }
 
 
@@ -271,9 +296,7 @@ function searchWebsite() {
             });
 
             found = true;
-
         }
-
     });
 
 
@@ -284,26 +307,18 @@ function searchWebsite() {
         const language = localStorage.getItem("selectedLanguage");
 
         if (language === "en") {
-
             alert("Information not found.");
-
         } else {
-
             alert("Informasi tidak ditemukan.");
-
         }
-
     }
-
 }
 
 
 // Pencarian melalui tombol
 
 if (searchSubmit) {
-
     searchSubmit.addEventListener("click", searchWebsite);
-
 }
 
 
@@ -314,13 +329,9 @@ if (searchInput) {
     searchInput.addEventListener("keydown", function (event) {
 
         if (event.key === "Enter") {
-
             searchWebsite();
-
         }
-
     });
-
 }
 
 
@@ -341,15 +352,12 @@ if (heroImages.length > 1) {
         currentSlide++;
 
         if (currentSlide >= heroImages.length) {
-
             currentSlide = 0;
-
         }
 
         heroImages[currentSlide].classList.add("active");
 
     }, 5000);
-
 }
 
 
@@ -389,9 +397,7 @@ detailButtons.forEach(function (button) {
         if (destinationModal) {
             destinationModal.classList.add("show");
         }
-
     });
-
 });
 
 
@@ -400,11 +406,8 @@ detailButtons.forEach(function (button) {
 if (modalClose && destinationModal) {
 
     modalClose.addEventListener("click", function () {
-
         destinationModal.classList.remove("show");
-
     });
-
 }
 
 
@@ -415,13 +418,9 @@ if (destinationModal) {
     destinationModal.addEventListener("click", function (event) {
 
         if (event.target === destinationModal) {
-
             destinationModal.classList.remove("show");
-
         }
-
     });
-
 }
 
 
@@ -446,7 +445,6 @@ galleryItems.forEach(function (item) {
 
         const image = item.querySelector("img");
 
-        // Memastikan gambar tersedia
         if (!image || !galleryModalImage || !galleryModal) {
             return;
         }
@@ -456,9 +454,7 @@ galleryItems.forEach(function (item) {
         galleryModalImage.alt = image.alt;
 
         galleryModal.classList.add("show");
-
     });
-
 });
 
 
@@ -467,11 +463,8 @@ galleryItems.forEach(function (item) {
 if (galleryClose && galleryModal) {
 
     galleryClose.addEventListener("click", function () {
-
         galleryModal.classList.remove("show");
-
     });
-
 }
 
 
@@ -482,13 +475,9 @@ if (galleryModal) {
     galleryModal.addEventListener("click", function (event) {
 
         if (event.target === galleryModal) {
-
             galleryModal.classList.remove("show");
-
         }
-
     });
-
 }
 
 
@@ -516,8 +505,17 @@ document.addEventListener("keydown", function (event) {
             searchBox.classList.remove("show");
         }
 
-    }
+        if (aboutDropdown) {
 
+            aboutDropdown.classList.remove("open");
+
+            const toggle = aboutDropdown.querySelector(".dropdown-toggle");
+
+            if (toggle) {
+                toggle.setAttribute("aria-expanded", "false");
+            }
+        }
+    }
 });
 
 
@@ -546,19 +544,14 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
     function getVisibleGurindam() {
 
         if (window.innerWidth <= 480) {
-
             return 1;
-
         }
 
         if (window.innerWidth <= 768) {
-
             return 2;
-
         }
 
         return 3;
-
     }
 
 
@@ -581,9 +574,7 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
         // Membatasi posisi slider
 
         if (gurindamIndex > maxIndex) {
-
             gurindamIndex = maxIndex;
-
         }
 
 
@@ -624,13 +615,9 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
             );
 
             if (currentElement) {
-
                 currentElement.textContent = currentNumber;
-
             }
-
         }
-
     }
 
 
@@ -648,9 +635,7 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
             gurindamIndex++;
 
             updateGurindamSlider();
-
         }
-
     });
 
 
@@ -663,9 +648,7 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
             gurindamIndex--;
 
             updateGurindamSlider();
-
         }
-
     });
 
 
@@ -677,5 +660,4 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
     // Menjalankan slider pertama kali
 
     updateGurindamSlider();
-
 }

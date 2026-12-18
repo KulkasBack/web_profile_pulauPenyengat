@@ -101,7 +101,9 @@ button {
 }
 
 
-/* DROPDOWN NAVBAR */
+/* ========================================
+   DROPDOWN NAVBAR
+======================================== */
 
 .nav-dropdown {
     position: relative;
@@ -113,23 +115,29 @@ button {
     gap: 5px;
 }
 
+/* Arrow tetap mengarah ke bawah */
+
 .dropdown-arrow {
     font-size: 15px;
     line-height: 1;
-    transition: transform 0.3s ease;
+    transform: none;
+    transition: none;
 }
+
+/* Tampilan dropdown putih */
 
 .dropdown-menu {
     display: none;
     position: absolute;
     top: calc(100% + 12px);
     left: 0;
-    min-width: 165px;
-    padding: 10px 0;
+    min-width: 200px;
+    padding: 4px 16px;
     list-style: none;
-    background: rgba(23, 43, 77, 0.96);
-    border-radius: 8px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 2px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
     z-index: 120;
 }
 
@@ -139,20 +147,101 @@ button {
 
 .nav-menu .dropdown-menu a {
     display: block;
-    padding: 9px 16px;
-    color: white;
-    font-size: 12px;
+    padding: 10px 0;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 400;
     white-space: nowrap;
+    border-bottom: 1px solid #e8e8e8;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu li:last-child a {
+    border-bottom: none;
 }
 
 .nav-menu .dropdown-menu a:hover {
-    color: #d6b56d;
-    background: rgba(255, 255, 255, 0.08);
+    color: #222222;
+    background: #f5f5f5;
 }
 
-.nav-dropdown:hover > .dropdown-menu,
-.nav-dropdown:focus-within > .dropdown-menu,
-.nav-dropdown.open > .dropdown-menu {
+/* Dropdown biasa tetap menggunakan hover */
+
+.nav-dropdown:hover>.dropdown-menu,
+.nav-dropdown:focus-within>.dropdown-menu,
+.nav-dropdown.open>.dropdown-menu {
+    display: block;
+}
+
+/* KHUSUS DROPDOWN TENTANG */
+
+.nav-dropdown.about-dropdown {
+    position: relative;
+}
+
+/* Jarak dropdown Tentang dari navbar */
+
+.nav-dropdown.about-dropdown>.dropdown-menu {
+    top: calc(100% + 28px);
+}
+
+/* Hover tidak membuka dropdown Tentang */
+
+.nav-dropdown.about-dropdown:hover>.dropdown-menu,
+.nav-dropdown.about-dropdown:focus-within>.dropdown-menu {
+    display: none;
+}
+
+/* Dropdown Tentang hanya terbuka saat diklik */
+
+.nav-dropdown.about-dropdown.open>.dropdown-menu {
+    display: block;
+}
+
+/* DROPDOWN PUTIH */
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 28px);
+    left: 0;
+    min-width: 200px;
+    padding: 4px 16px;
+    list-style: none;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 2px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.16);
+    z-index: 120;
+}
+
+.dropdown-menu li {
+    width: 100%;
+}
+
+.nav-menu .dropdown-menu a {
+    display: block;
+    padding: 10px 0;
+    color: #444444;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    border-bottom: 1px solid #e8e8e8;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu li:last-child a {
+    border-bottom: none;
+}
+
+.nav-menu .dropdown-menu a:hover {
+    color: #222222;
+    background: #f5f5f5;
+}
+
+.nav-dropdown:hover>.dropdown-menu,
+.nav-dropdown:focus-within>.dropdown-menu,
+.nav-dropdown.open>.dropdown-menu {
     display: block;
 }
 
@@ -160,7 +249,6 @@ button {
 .nav-dropdown.open .dropdown-arrow {
     transform: rotate(180deg);
 }
-
 
 /* SEARCH */
 
@@ -1018,6 +1106,10 @@ button {
         justify-content: space-between;
     }
 
+    .nav-dropdown.about-dropdown>.dropdown-menu {
+        margin-top: 28px;
+    }
+
     .menu-toggle {
         display: block;
         order: 2;
@@ -1063,19 +1155,30 @@ button {
         justify-content: space-between;
     }
 
+    /* DROPDOWN PUTIH MOBILE */
+
     .dropdown-menu {
         position: static;
         min-width: 0;
         width: 100%;
         margin-top: 10px;
-        padding: 5px 0 5px 12px;
-        background: rgba(255, 255, 255, 0.08);
-        box-shadow: none;
+        padding: 4px 16px;
+        background: #ffffff;
+        border: 1px solid #eeeeee;
+        border-radius: 2px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .nav-menu .dropdown-menu a {
-        padding: 8px 12px;
+        padding: 9px 0;
+        color: #444444;
         font-size: 13px;
+        border-bottom: 1px solid #e8e8e8;
+    }
+
+    .nav-menu .dropdown-menu a:hover {
+        color: #222222;
+        background: #f5f5f5;
     }
 
     .section {
