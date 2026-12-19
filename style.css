@@ -1503,3 +1503,241 @@ button {
     height: auto;
     border-radius: 12px;
 }
+
+/* ========================================
+   16. TEMA WARNA BARU
+======================================== */
+
+:root {
+    --bg-canvas: #f8f7f4;
+    --bg-tinted: #f1eee6;
+    --bg-card: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.86);
+
+    --emerald-ink: #14362b;
+    --emerald-soft: #214e3f;
+
+    --text-body: #4a524e;
+    --text-muted: #727a75;
+
+    --gold-accent: #c59b27;
+    --gold-tint: #fbf4e2;
+
+    --border-hairline: rgba(20, 54, 43, 0.11);
+}
+
+/* LATAR UTAMA HALAMAN */
+
+body {
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
+}
+
+/* LATAR SECTION SELANG-SELING */
+
+.soft-background {
+    background-color: var(--bg-tinted);
+}
+
+/* CARD UMUM */
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-hairline);
+}
+
+/* CARD GURINDAM */
+
+.gurindam-intro,
+.gurindam-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-hairline);
+}
+
+/* FOOTER */
+
+.footer {
+    background-color: var(--emerald-ink);
+    color: #ffffff;
+}
+
+.footer h3 {
+    color: #ffffff;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+
+/* ========================================
+   EVENT DAN BERITA SLIDER
+======================================== */
+
+.event-news-section {
+    overflow: hidden;
+}
+
+.event-news-slider {
+    position: relative;
+    padding: 0 15px;
+}
+
+.event-news-viewport {
+    width: 100%;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;
+}
+
+.event-news-viewport.dragging {
+    cursor: grabbing;
+}
+
+.event-news-track {
+    display: flex;
+    gap: 25px;
+    transition: transform 0.4s ease;
+    will-change: transform;
+}
+
+/* CARD */
+
+.event-news-card {
+    flex: 0 0 calc((100% - 50px) / 3);
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(20, 54, 43, 0.11);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+}
+
+.event-news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* FOTO CARD */
+
+.event-news-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.3 / 1;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* KETERANGAN CARD */
+
+.event-news-content {
+    padding: 18px 5px 22px;
+}
+
+.event-news-category {
+    color: #a1bb4e;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.event-news-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #727a75;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.event-news-content h3 {
+    color: #202522;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+/* TOMBOL PANAH */
+
+.event-news-arrow {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: #14362b;
+    color: white;
+    font-size: 16px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.event-news-arrow:hover {
+    background: #c59b27;
+}
+
+.event-news-prev {
+    left: -5px;
+}
+
+.event-news-next {
+    right: -5px;
+}
+
+.event-news-arrow:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* PAGINATION */
+
+.event-news-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: #727a75;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.event-news-current {
+    color: #c59b27;
+    font-size: 18px;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    .event-news-card {
+        flex-basis: calc((100% - 25px) / 2);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .event-news-card {
+        flex-basis: 100%;
+    }
+
+    .event-news-track {
+        gap: 15px;
+    }
+
+    .event-news-content {
+        padding: 15px;
+    }
+}

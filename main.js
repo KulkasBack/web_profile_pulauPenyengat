@@ -915,3 +915,245 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
 
     updateGurindamSlider();
 }
+
+
+// ==========================================
+// 10. SLIDER EVENT DAN BERITA
+// ==========================================
+
+const eventViewport = document.querySelector(".event-news-viewport");
+const eventTrack = document.querySelector(".event-news-track");
+
+const eventPrev = document.querySelector(".event-news-prev");
+const eventNext = document.querySelector(".event-news-next");
+
+const eventCurrent = document.querySelector(".event-news-current");
+const eventTotal = document.querySelector(".event-news-total");
+
+
+if (eventViewport && eventTrack && eventPrev && eventNext) {
+
+    const eventCards = eventTrack.querySelectorAll(".event-news-card");
+
+    let eventIndex = 0;
+
+
+    // Menentukan jumlah card yang terlihat
+
+    function getVisibleEventCards() {
+
+        if (window.innerWidth <= 480) {
+            return 1;
+        }
+
+        if (window.innerWidth <= 768) {
+            return 2;
+        }
+
+        return 3;
+    }
+
+
+    // Menghitung posisi maksimal
+
+    function getMaxEventIndex() {
+
+        return Math.max(
+            0,
+            eventCards.length - getVisibleEventCards()
+        );
+    }
+
+
+    // Memperbarui tampilan slider
+
+    function updateEventSlider() {
+
+        if (eventCards.length === 0) {
+            return;
+        }
+
+        const cardWidth = eventCards[0].getBoundingClientRect().width;
+
+        const gap = parseFloat(
+            getComputedStyle(eventTrack).gap
+        ) || 0;
+
+        const maxIndex = getMaxEventIndex();
+
+        eventIndex = Math.max(
+            0,
+            Math.min(eventIndex, maxIndex)
+        );
+
+        const moveDistance = (cardWidth + gap) * eventIndex;
+
+        eventTrack.style.transform =
+            `translateX(-${moveDistance}px)`;
+
+
+        // Mengatur tombol panah
+
+        eventPrev.disabled = eventIndex === 0;
+
+        eventNext.disabled = eventIndex >= maxIndex;
+
+
+        // Memperbarui pagination
+
+        if (eventCurrent) {
+
+            eventCurrent.textContent = String(
+                eventIndex + 1
+            ).padStart(2, "0");
+        }
+
+        if (eventTotal) {
+
+            eventTotal.textContent = String(
+                eventCards.length
+            ).padStart(2, "0");
+        }
+    }
+
+
+    // Tombol panah kanan
+
+    eventNext.addEventListener("click", function () {
+
+        if (eventIndex < getMaxEventIndex()) {
+
+            eventIndex++;
+
+            updateEventSlider();
+        }
+    });
+
+
+    // Tombol panah kiri
+
+    eventPrev.addEventListener("click", function () {
+
+        if (eventIndex > 0) {
+
+            eventIndex--;
+
+            updateEventSlider();
+        }
+    });
+
+
+    // DRAG MENGGUNAKAN MOUSE
+
+    let isDragging = false;
+    let startX = 0;
+    let startPosition = 0;
+
+
+    // Memulai drag
+
+    eventViewport.addEventListener("mousedown", function (event) {
+
+        if (event.button !== 0) {
+            return;
+        }
+
+        isDragging = true;
+
+        startX = event.clientX;
+
+        const currentTransform = new DOMMatrix(
+            getComputedStyle(eventTrack).transform
+        );
+
+        startPosition = currentTransform.m41;
+
+        eventTrack.style.transition = "none";
+
+        eventViewport.classList.add("dragging");
+
+    });
+
+
+    // Menggerakkan slider
+
+    window.addEventListener("mousemove", function (event) {
+
+        if (!isDragging) {
+            return;
+        }
+
+        const distance = event.clientX - startX;
+
+        const cardWidth = eventCards[0].getBoundingClientRect().width;
+
+        const gap = parseFloat(
+            getComputedStyle(eventTrack).gap
+        ) || 0;
+
+        const maxPosition =
+            -getMaxEventIndex() * (cardWidth + gap);
+
+        let newPosition = startPosition + distance;
+
+        newPosition = Math.min(
+            0,
+            Math.max(maxPosition, newPosition)
+        );
+
+        eventTrack.style.transform =
+            `translateX(${newPosition}px)`;
+
+    });
+
+
+    // Mengakhiri drag
+
+    window.addEventListener("mouseup", function () {
+
+        if (!isDragging) {
+            return;
+        }
+
+        isDragging = false;
+
+        eventViewport.classList.remove("dragging");
+
+        eventTrack.style.transition = "transform 0.4s ease";
+
+        const currentTransform = new DOMMatrix(
+            getComputedStyle(eventTrack).transform
+        );
+
+        const cardWidth = eventCards[0].getBoundingClientRect().width;
+
+        const gap = parseFloat(
+            getComputedStyle(eventTrack).gap
+        ) || 0;
+
+        eventIndex = Math.round(
+            Math.abs(currentTransform.m41) / (cardWidth + gap)
+        );
+
+        updateEventSlider();
+
+    });
+
+
+    // Mencegah gambar terseret secara bawaan browser
+
+    eventViewport.addEventListener("dragstart", function (event) {
+        event.preventDefault();
+    });
+
+
+    // Memperbarui slider ketika ukuran layar berubah
+
+    window.addEventListener("resize", updateEventSlider);
+
+
+    // Menjalankan slider pertama kali
+
+    updateEventSlider();
+
+}
