@@ -361,11 +361,107 @@ if (heroImages.length > 1) {
 }
 
 
+// bagian dinda
 // ==========================================
 // 6. POP-UP DETAIL DESTINASI
 // ==========================================
 
-const detailButtons = document.querySelectorAll(".detail-button");
+// Data destinasi (ID / EN) dan foto pop-up.
+// Untuk menambah destinasi: tambahkan entri di sini dan data-destination yang sama di index.html.
+const destinationData = {
+
+    masjid: {
+        category: { id: "Wisata Religi", en: "Religious Tourism" },
+        title: { id: "Masjid Raya Sultan Riau", en: "Sultan Riau Grand Mosque" },
+        description: {
+            id: "Masjid Raya Sultan Riau merupakan salah satu bangunan bersejarah yang menjadi ikon Pulau Penyengat. Masjid ini dikenal dengan nilai sejarah dan arsitektur khasnya, serta menjadi tujuan utama wisata religi di pulau ini.",
+            en: "The Sultan Riau Grand Mosque is one of the historic buildings that has become an icon of Penyengat Island. It is known for its history and distinctive architecture, and is the main religious tourism destination on the island."
+        },
+        facts: [
+            { id: "Ikon Pulau Penyengat", en: "Icon of Penyengat Island" },
+            { id: "13 kubah", en: "13 domes" },
+            { id: "Wisata religi", en: "Religious tourism" }
+        ],
+        images: [
+            { src: "gambar/gambar_masjid.jpg", id: "Tampak depan Masjid Raya Sultan Riau", en: "Front view of the Sultan Riau Grand Mosque" },
+            { src: "gambar/masjid penyengat.jpg", id: "Masjid Raya Sultan Riau dilihat dari atas", en: "Aerial view of the Sultan Riau Grand Mosque" }
+        ]
+    },
+
+    istana: {
+        category: { id: "Situs Sejarah", en: "Historic Site" },
+        title: { id: "Istana Kantor", en: "Istana Kantor Palace" },
+        description: {
+            id: "Istana Kantor merupakan salah satu peninggalan sejarah di Pulau Penyengat yang berkaitan dengan pemerintahan Yang Dipertuan Muda pada masa Kesultanan Riau-Lingga.",
+            en: "Istana Kantor is one of the historic remains on Penyengat Island, associated with the administration of the Yang Dipertuan Muda during the Riau-Lingga Sultanate."
+        },
+        facts: [
+            { id: "Pemerintahan Yang Dipertuan Muda", en: "Yang Dipertuan Muda administration" },
+            { id: "Peninggalan Kesultanan Riau-Lingga", en: "Riau-Lingga Sultanate heritage" }
+        ],
+        images: [
+            { src: "gambar/istana-kantor.jpg", id: "Bangunan Istana Kantor", en: "The Istana Kantor building" }
+        ]
+    },
+
+    balai: {
+        category: { id: "Wisata Budaya", en: "Cultural Tourism" },
+        title: { id: "Balai Adat", en: "Traditional Malay Hall" },
+        description: {
+            id: "Balai Adat menjadi salah satu tempat untuk mengenal bentuk arsitektur tradisional dan identitas budaya Melayu di Pulau Penyengat.",
+            en: "The Traditional Malay Hall is a place to learn about traditional architecture and Malay cultural identity on Penyengat Island."
+        },
+        facts: [
+            { id: "Arsitektur Melayu", en: "Malay architecture" },
+            { id: "Identitas budaya Melayu", en: "Malay cultural identity" }
+        ],
+        images: [
+            { src: "gambar/balai adat.webp", id: "Bangunan Balai Adat dengan atap khas Melayu", en: "The Traditional Malay Hall with its Malay-style roof" }
+        ]
+    },
+
+    engku: {
+        category: { id: "Wisata Religi", en: "Religious Tourism" },
+        title: { id: "Makam Engku Putri", en: "Engku Putri Tomb" },
+        description: {
+            id: "Kompleks makam Engku Putri Raja Hamidah merupakan salah satu situs bersejarah yang berkaitan erat dengan perjalanan Kesultanan Riau-Lingga. Pulau Penyengat sendiri diserahkan kepadanya sebagai mas kawin pada tahun 1803.",
+            en: "The tomb complex of Engku Putri Raja Hamidah is a historic site closely tied to the journey of the Riau-Lingga Sultanate. Penyengat Island itself was given to her as a dowry in 1803."
+        },
+        facts: [
+            { id: "Engku Putri Raja Hamidah", en: "Engku Putri Raja Hamidah" },
+            { id: "Mas kawin pulau tahun 1803", en: "Island given as dowry in 1803" },
+            { id: "Wisata religi", en: "Religious tourism" }
+        ],
+        images: [
+            { src: "gambar/engku putri.JPG", id: "Bagian dalam makam Engku Putri", en: "Inside the Engku Putri tomb" },
+            { src: "gambar/komplek makam.jpg", id: "Gerbang kompleks makam", en: "Entrance of the tomb complex" }
+        ]
+    },
+
+    rah: {
+        category: { id: "Tokoh dan Sastra", en: "Figure and Literature" },
+        title: { id: "Makam Raja Ali Haji", en: "Raja Ali Haji Tomb" },
+        description: {
+            id: "Makam Raja Ali Haji merupakan salah satu situs bersejarah yang berkaitan dengan tokoh besar sastra dan bahasa Melayu, pengarang Gurindam Dua Belas.",
+            en: "The tomb of Raja Ali Haji is a historic site linked to a great figure of Malay literature and language, the author of Gurindam Dua Belas."
+        },
+        facts: [
+            { id: "Pengarang Gurindam Dua Belas", en: "Author of Gurindam Dua Belas" },
+            { id: "Sastra dan bahasa Melayu", en: "Malay literature and language" }
+        ],
+        images: [
+            { src: "gambar/Raja_Ali_Haji.jpg", id: "Potret Raja Ali Haji", en: "Portrait of Raja Ali Haji", pos: "center 20%" },
+            { src: "gambar/komplek makam.jpg", id: "Gerbang kompleks makam", en: "Entrance of the tomb complex" }
+        ]
+    }
+};
+
+const modalLabels = {
+    factsLabel: { id: "Fakta singkat", en: "Quick facts" },
+    close: { id: "Tutup", en: "Close" }
+};
+
+const destinationCards = document.querySelectorAll(".destination-card");
 
 const destinationModal = document.getElementById("destinationModal");
 
@@ -375,27 +471,147 @@ const modalDescription = document.getElementById("modalDescription");
 
 const modalClose = document.getElementById("modalClose");
 
+const modalMainImage = document.getElementById("modalMainImage");
+
+const modalThumbs = document.getElementById("modalThumbs");
+
+const modalCategory = document.getElementById("modalCategory");
+
+const modalFacts = document.getElementById("modalFacts");
+
+const modalFactsLabel = document.getElementById("modalFactsLabel");
+
+let lastFocusedElement = null;
+
+let activeDestination = null;
+
+
+// Bahasa yang sedang dipakai (sama dengan yang disimpan fitur ganti bahasa)
+
+function getCurrentLanguage() {
+    return localStorage.getItem("selectedLanguage") === "en" ? "en" : "id";
+}
+
+
+// Menampilkan foto utama di pop-up
+
+function showModalImage(image, language) {
+
+    modalMainImage.src = encodeURI(image.src);
+    modalMainImage.alt = image[language];
+    modalMainImage.style.objectPosition = image.pos || "center";
+}
+
+
+// Mengisi isi pop-up sesuai destinasi dan bahasa
+
+function renderDestinationModal(key, language) {
+
+    const data = destinationData[key];
+
+    if (!data) return;
+
+    modalCategory.textContent = data.category[language];
+    modalTitle.textContent = data.title[language];
+    modalDescription.textContent = data.description[language];
+    modalFactsLabel.textContent = modalLabels.factsLabel[language];
+    modalClose.setAttribute("aria-label", modalLabels.close[language]);
+
+    modalFacts.innerHTML = "";
+
+    data.facts.forEach(function (fact) {
+        const item = document.createElement("li");
+        item.textContent = fact[language];
+        modalFacts.appendChild(item);
+    });
+
+    showModalImage(data.images[0], language);
+
+    // Thumbnail galeri
+
+    modalThumbs.innerHTML = "";
+    modalThumbs.classList.toggle("single", data.images.length < 2);
+
+    data.images.forEach(function (image, index) {
+
+        const thumb = document.createElement("button");
+        thumb.type = "button";
+        thumb.className = "modal-thumb" + (index === 0 ? " active" : "");
+
+        const img = document.createElement("img");
+        img.src = encodeURI(image.src);
+        img.alt = image[language];
+        img.style.objectPosition = image.pos || "center";
+        thumb.appendChild(img);
+
+        thumb.addEventListener("click", function () {
+
+            showModalImage(image, getCurrentLanguage());
+
+            modalThumbs.querySelectorAll(".modal-thumb").forEach(function (t) {
+                t.classList.remove("active");
+            });
+
+            thumb.classList.add("active");
+        });
+
+        modalThumbs.appendChild(thumb);
+    });
+}
+
 
 // Membuka pop-up
 
-detailButtons.forEach(function (button) {
+function openDestinationModal(key) {
 
-    button.addEventListener("click", function () {
+    if (!destinationModal || !destinationData[key]) return;
 
-        const title = button.getAttribute("data-title");
+    lastFocusedElement = document.activeElement;
+    activeDestination = key;
 
-        const description = button.getAttribute("data-description");
+    renderDestinationModal(key, getCurrentLanguage());
 
-        if (modalTitle) {
-            modalTitle.textContent = title;
-        }
+    destinationModal.classList.add("show");
+    destinationModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
 
-        if (modalDescription) {
-            modalDescription.textContent = description;
-        }
+    if (modalClose) {
+        modalClose.focus();
+    }
+}
 
-        if (destinationModal) {
-            destinationModal.classList.add("show");
+
+// Menutup pop-up
+
+function closeDestinationModal() {
+
+    if (!destinationModal) return;
+
+    destinationModal.classList.remove("show");
+    destinationModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    activeDestination = null;
+
+    if (lastFocusedElement && lastFocusedElement.focus) {
+        lastFocusedElement.focus();
+    }
+}
+
+
+// Kartu dan tombol "Selengkapnya" membuka pop-up
+
+destinationCards.forEach(function (card) {
+
+    const key = card.getAttribute("data-destination");
+
+    card.addEventListener("click", function () {
+        openDestinationModal(key);
+    });
+
+    card.addEventListener("keydown", function (event) {
+        if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            openDestinationModal(key);
         }
     });
 });
@@ -403,11 +619,8 @@ detailButtons.forEach(function (button) {
 
 // Menutup pop-up melalui tombol X
 
-if (modalClose && destinationModal) {
-
-    modalClose.addEventListener("click", function () {
-        destinationModal.classList.remove("show");
-    });
+if (modalClose) {
+    modalClose.addEventListener("click", closeDestinationModal);
 }
 
 
@@ -418,10 +631,51 @@ if (destinationModal) {
     destinationModal.addEventListener("click", function (event) {
 
         if (event.target === destinationModal) {
-            destinationModal.classList.remove("show");
+            closeDestinationModal();
         }
     });
 }
+
+
+// Menutup pop-up dengan tombol Escape
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape" && activeDestination) {
+        closeDestinationModal();
+    }
+});
+
+
+// Alt text gambar mengikuti bahasa (kartu destinasi dan foto About)
+
+function updateImageAlt() {
+
+    const language = getCurrentLanguage();
+
+    document.querySelectorAll("[data-id-alt]").forEach(function (img) {
+
+        const alt = img.getAttribute("data-" + language + "-alt");
+
+        if (alt !== null) {
+            img.alt = alt;
+        }
+    });
+
+    // Jika pop-up sedang terbuka, isinya ikut berganti bahasa
+
+    if (activeDestination) {
+        renderDestinationModal(activeDestination, language);
+    }
+}
+
+updateImageAlt();
+
+document.querySelectorAll(".language-option").forEach(function (option) {
+    option.addEventListener("click", updateImageAlt);
+});
+
+// akhir bagian dinda
 
 
 // ==========================================

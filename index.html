@@ -120,16 +120,18 @@
     </section>
 
 
+    <!-- bagian dinda -->
     <!-- DESTINASI SEJARAH -->
     <section class="section destination-section" id="destinasi">
 
       <div class="section-title">
 
-        <p class="eyebrow">JELAJAHI PULAU</p>
+        <p class="eyebrow" data-id="JELAJAHI PULAU" data-en="EXPLORE THE ISLAND">JELAJAHI PULAU</p>
 
-        <h2>Jelajahi Destinasi Kami</h2>
+        <h2 data-id="Jelajahi Destinasi Kami" data-en="Explore Our Destinations">Jelajahi Destinasi Kami</h2>
 
-        <p>
+        <p data-id="Temukan tempat-tempat bersejarah yang menyimpan cerita dan keindahan Pulau Penyengat."
+          data-en="Discover historic places that hold the stories and beauty of Penyengat Island.">
           Temukan tempat-tempat bersejarah yang menyimpan
           cerita dan keindahan Pulau Penyengat.
         </p>
@@ -138,124 +140,120 @@
 
       <div class="destination-container">
 
-        <div class="destination-card">
-          <div class="destination-image"></div>
-
-          <div class="destination-info">
-            <h3>Masjid Raya Sultan Riau</h3>
-            <p>Masjid bersejarah yang menjadi salah satu ikon utama Pulau Penyengat.</p>
-
-            <button
-              class="detail-button"
-              data-title="Masjid Raya Sultan Riau"
-              data-description="Masjid Raya Sultan Riau merupakan salah satu bangunan bersejarah yang menjadi ikon Pulau Penyengat. Masjid ini dikenal dengan nilai sejarah dan arsitektur khasnya."
-            >
-              Selengkapnya
-            </button>
+        <article class="destination-card" data-destination="masjid" tabindex="0" role="button"
+          aria-haspopup="dialog" aria-label="Masjid Raya Sultan Riau">
+          <div class="destination-image">
+            <img src="gambar/gambar_masjid.jpg" style="object-position: center 55%;" loading="lazy"
+              alt="Foto Masjid Raya Sultan Riau" data-id-alt="Foto Masjid Raya Sultan Riau" data-en-alt="Photo of the Sultan Riau Grand Mosque">
           </div>
 
-          <h3 class="destination-name">Masjid Raya Sultan Riau</h3>
-        </div>
-
-
-        <div class="destination-card">
-          <div class="destination-image"></div>
-
           <div class="destination-info">
-            <h3>Istana Kantor</h3>
-            <p>Bangunan peninggalan sejarah yang berkaitan dengan pemerintahan masa Kesultanan Riau-Lingga.</p>
+            <h3 data-id="Masjid Raya Sultan Riau" data-en="Sultan Riau Grand Mosque">Masjid Raya Sultan Riau</h3>
+            <p data-id="Masjid bersejarah yang menjadi salah satu ikon utama Pulau Penyengat." data-en="A historic mosque and one of the main icons of Penyengat Island.">Masjid bersejarah yang menjadi salah satu ikon utama Pulau Penyengat.</p>
 
-            <button
-              class="detail-button"
-              data-title="Istana Kantor"
-              data-description="Istana Kantor merupakan salah satu peninggalan sejarah di Pulau Penyengat yang berkaitan dengan pemerintahan Yang Dipertuan Muda."
-            >
-              Selengkapnya
-            </button>
+            <button class="detail-button" type="button" data-destination="masjid"
+              data-id="Selengkapnya" data-en="Read more">Selengkapnya</button>
           </div>
 
-          <h3 class="destination-name">Istana Kantor</h3>
-        </div>
+          <h3 class="destination-name" data-id="Masjid Raya Sultan Riau" data-en="Sultan Riau Grand Mosque">Masjid Raya Sultan Riau</h3>
+        </article>
 
-
-        <div class="destination-card">
-          <div class="destination-image"></div>
-
-          <div class="destination-info">
-            <h3>Balai Adat</h3>
-            <p>Tempat untuk mengenal arsitektur dan kebudayaan Melayu.</p>
-
-            <button
-              class="detail-button"
-              data-title="Balai Adat"
-              data-description="Balai Adat menjadi salah satu tempat untuk mengenal bentuk arsitektur tradisional dan identitas budaya Melayu di Pulau Penyengat."
-            >
-              Selengkapnya
-            </button>
+        <article class="destination-card" data-destination="istana" tabindex="0" role="button"
+          aria-haspopup="dialog" aria-label="Istana Kantor">
+          <div class="destination-image">
+            <img src="gambar/istana-kantor.jpg" style="object-position: center;" loading="lazy"
+              alt="Foto Istana Kantor" data-id-alt="Foto Istana Kantor" data-en-alt="Photo of Istana Kantor">
           </div>
 
-          <h3 class="destination-name">Balai Adat</h3>
-        </div>
-
-
-        <div class="destination-card">
-          <div class="destination-image"></div>
-
           <div class="destination-info">
-            <h3>Makam Engku Putri</h3>
-            <p>Kompleks makam tokoh penting dalam sejarah Kesultanan Riau-Lingga.</p>
+            <h3 data-id="Istana Kantor" data-en="Istana Kantor Palace">Istana Kantor</h3>
+            <p data-id="Bangunan peninggalan sejarah yang berkaitan dengan pemerintahan masa Kesultanan Riau-Lingga." data-en="A historic building linked to the administration of the Riau-Lingga Sultanate.">Bangunan peninggalan sejarah yang berkaitan dengan pemerintahan masa Kesultanan Riau-Lingga.</p>
 
-            <button
-              class="detail-button"
-              data-title="Makam Engku Putri"
-              data-description="Kompleks makam Engku Putri Raja Hamidah merupakan salah satu situs bersejarah yang berkaitan erat dengan perjalanan Kesultanan Riau-Lingga."
-            >
-              Selengkapnya
-            </button>
+            <button class="detail-button" type="button" data-destination="istana"
+              data-id="Selengkapnya" data-en="Read more">Selengkapnya</button>
           </div>
 
-          <h3 class="destination-name">Makam Engku Putri</h3>
-        </div>
+          <h3 class="destination-name" data-id="Istana Kantor" data-en="Istana Kantor Palace">Istana Kantor</h3>
+        </article>
 
-
-        <div class="destination-card">
-          <div class="destination-image"></div>
-
-          <div class="destination-info">
-            <h3>Makam Raja Ali Haji</h3>
-            <p>Tempat peristirahatan tokoh penting dalam perkembangan sastra Melayu.</p>
-
-            <button
-              class="detail-button"
-              data-title="Makam Raja Ali Haji"
-              data-description="Makam Raja Ali Haji merupakan salah satu situs bersejarah yang berkaitan dengan tokoh besar sastra dan bahasa Melayu."
-            >
-              Selengkapnya
-            </button>
+        <article class="destination-card" data-destination="balai" tabindex="0" role="button"
+          aria-haspopup="dialog" aria-label="Balai Adat">
+          <div class="destination-image">
+            <img src="gambar/balai adat.webp" style="object-position: center;" loading="lazy"
+              alt="Foto Balai Adat" data-id-alt="Foto Balai Adat" data-en-alt="Photo of the Traditional Malay Hall">
           </div>
 
-          <h3 class="destination-name">Makam Raja Ali Haji</h3>
-        </div>
+          <div class="destination-info">
+            <h3 data-id="Balai Adat" data-en="Traditional Malay Hall">Balai Adat</h3>
+            <p data-id="Tempat untuk mengenal arsitektur dan kebudayaan Melayu." data-en="A place to discover Malay architecture and culture.">Tempat untuk mengenal arsitektur dan kebudayaan Melayu.</p>
+
+            <button class="detail-button" type="button" data-destination="balai"
+              data-id="Selengkapnya" data-en="Read more">Selengkapnya</button>
+          </div>
+
+          <h3 class="destination-name" data-id="Balai Adat" data-en="Traditional Malay Hall">Balai Adat</h3>
+        </article>
+
+        <article class="destination-card" data-destination="engku" tabindex="0" role="button"
+          aria-haspopup="dialog" aria-label="Makam Engku Putri">
+          <div class="destination-image">
+            <img src="gambar/engku putri.JPG" style="object-position: center;" loading="lazy"
+              alt="Foto makam Engku Putri" data-id-alt="Foto makam Engku Putri" data-en-alt="Photo of the Engku Putri tomb">
+          </div>
+
+          <div class="destination-info">
+            <h3 data-id="Makam Engku Putri" data-en="Engku Putri Tomb">Makam Engku Putri</h3>
+            <p data-id="Kompleks makam tokoh penting dalam sejarah Kesultanan Riau-Lingga." data-en="A tomb complex of an important figure in the history of the Riau-Lingga Sultanate.">Kompleks makam tokoh penting dalam sejarah Kesultanan Riau-Lingga.</p>
+
+            <button class="detail-button" type="button" data-destination="engku"
+              data-id="Selengkapnya" data-en="Read more">Selengkapnya</button>
+          </div>
+
+          <h3 class="destination-name" data-id="Makam Engku Putri" data-en="Engku Putri Tomb">Makam Engku Putri</h3>
+        </article>
+
+        <article class="destination-card" data-destination="rah" tabindex="0" role="button"
+          aria-haspopup="dialog" aria-label="Makam Raja Ali Haji">
+          <div class="destination-image">
+            <img src="gambar/Raja_Ali_Haji.jpg" style="object-position: center 20%;" loading="lazy"
+              alt="Potret Raja Ali Haji" data-id-alt="Potret Raja Ali Haji" data-en-alt="Portrait of Raja Ali Haji">
+          </div>
+
+          <div class="destination-info">
+            <h3 data-id="Makam Raja Ali Haji" data-en="Raja Ali Haji Tomb">Makam Raja Ali Haji</h3>
+            <p data-id="Tempat peristirahatan tokoh penting dalam perkembangan sastra Melayu." data-en="The resting place of an important figure in the development of Malay literature.">Tempat peristirahatan tokoh penting dalam perkembangan sastra Melayu.</p>
+
+            <button class="detail-button" type="button" data-destination="rah"
+              data-id="Selengkapnya" data-en="Read more">Selengkapnya</button>
+          </div>
+
+          <h3 class="destination-name" data-id="Makam Raja Ali Haji" data-en="Raja Ali Haji Tomb">Makam Raja Ali Haji</h3>
+        </article>
 
       </div>
 
     </section>
+    <!-- akhir bagian dinda - destinasi -->
 
 
     <!-- ABOUT / PENGENALAN PULAU -->
     <section class="section about" id="tentang">
 
-      <div class="photo-placeholder">
-        Foto suasana Pulau Penyengat
+      <div class="about-photo">
+        <img src="gambar/suasana pulau penyengat.jpg" loading="lazy"
+          alt="Suasana Pulau Penyengat dilihat dari atas, tampak Masjid Raya Sultan Riau di antara permukiman warga"
+          data-id-alt="Suasana Pulau Penyengat dilihat dari atas, tampak Masjid Raya Sultan Riau di antara permukiman warga"
+          data-en-alt="Aerial view of Penyengat Island with the Sultan Riau Grand Mosque among the island's settlements">
       </div>
 
       <div>
 
-        <p class="eyebrow">MENGENAL PENYENGAT</p>
+        <p class="eyebrow" data-id="MENGENAL PENYENGAT" data-en="DISCOVER PENYENGAT">MENGENAL PENYENGAT</p>
 
-        <h2>Pulau Kecil dengan Warisan Besar</h2>
+        <h2 data-id="Pulau Kecil dengan Warisan Besar" data-en="A Small Island with a Rich Heritage">Pulau Kecil dengan Warisan Besar</h2>
 
-        <p>
+        <p data-id="Pulau Penyengat merupakan kawasan bersejarah di Kota Tanjungpinang, Kepulauan Riau. Pulau ini memiliki hubungan erat dengan Kesultanan Riau-Lingga serta perkembangan bahasa dan kebudayaan Melayu."
+          data-en="Penyengat Island is a historic area in Tanjungpinang City, Riau Islands. The island has close ties to the Riau-Lingga Sultanate and to the development of the Malay language and culture.">
           Pulau Penyengat merupakan kawasan bersejarah
           di Kota Tanjungpinang, Kepulauan Riau.
           Pulau ini memiliki hubungan erat dengan
@@ -263,11 +261,12 @@
           bahasa dan kebudayaan Melayu.
         </p>
 
-        <a href="#sejarah" class="text-link">Kenali sejarahnya →</a>
+        <a href="#sejarah" class="text-link" data-id="Kenali sejarahnya →" data-en="Discover its history →">Kenali sejarahnya →</a>
 
       </div>
 
     </section>
+    <!-- akhir bagian dinda - about -->
 
 
 <!-- SEJARAH PULAU PENYENGAT -->
@@ -836,24 +835,42 @@
   </footer>
 
 
-  <!-- POP-UP DESTINASI -->
-  <div class="destination-modal" id="destinationModal">
+  <!-- bagian dinda - pop-up destinasi -->
+  <div class="destination-modal" id="destinationModal" role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle" aria-hidden="true">
 
     <div class="modal-content">
 
-      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup">&times;</button>
 
-      <h2 id="modalTitle">Nama Destinasi</h2>
+      <div class="modal-media">
+        <img id="modalMainImage" alt="">
+      </div>
 
-      <p id="modalDescription">Deskripsi destinasi akan muncul di sini.</p>
+      <div class="modal-thumbs" id="modalThumbs"></div>
+
+      <div class="modal-body">
+
+        <span class="modal-category" id="modalCategory"></span>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+        <p class="modal-facts-label" id="modalFactsLabel"></p>
+
+        <ul class="modal-facts" id="modalFacts"></ul>
+
+      </div>
 
     </div>
 
   </div>
+  <!-- akhir bagian dinda - pop-up destinasi -->
 
 
   <script src="main.js"></script>
 
 </body>
 
-</html> 
+</html>
