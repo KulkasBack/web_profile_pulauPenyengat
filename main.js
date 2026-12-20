@@ -677,6 +677,194 @@ document.querySelectorAll(".language-option").forEach(function (option) {
 
 // akhir bagian dinda
 
+/* ==========================================
+   6B. POP-UP PANDUAN WISATA
+========================================== */
+
+const guideMoreButtons = document.querySelectorAll(".guide-more");
+
+const guideModal = document.getElementById("guideModal");
+
+const guideModalClose = document.getElementById("guideModalClose");
+
+const guideModalTitle = document.getElementById("guideModalTitle");
+
+const guideModalCategory = document.getElementById("guideModalCategory");
+
+const guideModalPanels = document.querySelectorAll(".guide-modal-panel");
+
+let activeGuide = null;
+let activeGuideCard = null;
+let lastGuideFocus = null;
+let previousGuideBodyOverflow = "";
+
+
+// Memperbarui judul pop-up berdasarkan card.
+function updateGuideModalHeading() {
+
+    if (!activeGuideCard) {
+        return;
+    }
+
+    const cardTitle = activeGuideCard.querySelector("h3");
+
+    const cardLabel = activeGuideCard.querySelector(".guide-card-label");
+
+    if (cardTitle) {
+        guideModalTitle.textContent = cardTitle.textContent.trim();
+    }
+
+    if (cardLabel) {
+        guideModalCategory.textContent = cardLabel.textContent.trim();
+    }
+}
+
+
+// Membuka pop-up berdasarkan card yang dipilih.
+function openGuideModal(key, button) {
+
+    if (!guideModal) {
+        return;
+    }
+
+    const card = button.closest(".simple-card");
+
+    if (!card) {
+        return;
+    }
+
+    activeGuide = key;
+
+    activeGuideCard = card;
+
+    lastGuideFocus = button;
+
+    // Menampilkan isi sesuai card.
+    guideModalPanels.forEach(function (panel) {
+
+        panel.classList.toggle(
+            "active",
+            panel.getAttribute("data-guide-panel") === key
+        );
+
+    });
+
+    updateGuideModalHeading();
+
+    // Mengunci scroll halaman.
+    previousGuideBodyOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    guideModal.classList.add("show");
+
+    guideModal.setAttribute("aria-hidden", "false");
+
+    if (guideModalClose) {
+        guideModalClose.focus();
+    }
+}
+
+
+// Menutup pop-up.
+function closeGuideModal() {
+
+    if (!guideModal || !activeGuide) {
+        return;
+    }
+
+    guideModal.classList.remove("show");
+
+    guideModal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = previousGuideBodyOverflow;
+
+    activeGuide = null;
+
+    activeGuideCard = null;
+
+    // Mengembalikan fokus ke tombol sebelumnya.
+    if (lastGuideFocus) {
+        lastGuideFocus.focus();
+    }
+
+    lastGuideFocus = null;
+}
+
+
+// Mengaktifkan tombol Selengkapnya.
+guideMoreButtons.forEach(function (button) {
+
+    button.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+        const card = button.closest(".simple-card");
+
+        const key = card
+            ? card.getAttribute("data-guide")
+            : null;
+
+        if (key) {
+            openGuideModal(key, button);
+        }
+
+    });
+
+});
+
+
+// Tombol X.
+if (guideModalClose) {
+
+    guideModalClose.addEventListener(
+        "click",
+        closeGuideModal
+    );
+
+}
+
+
+// Menutup ketika area luar diklik.
+if (guideModal) {
+
+    guideModal.addEventListener("click", function (event) {
+
+        if (event.target === guideModal) {
+            closeGuideModal();
+        }
+
+    });
+
+}
+
+
+// Memperbarui judul ketika bahasa diubah.
+languageOptions.forEach(function (option) {
+
+    option.addEventListener("click", function () {
+
+        if (activeGuide) {
+            updateGuideModalHeading();
+        }
+
+    });
+
+});
+
+
+// Menutup dengan tombol Escape.
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape" && activeGuide) {
+        closeGuideModal();
+    }
+
+});
+
+
 
 // ==========================================
 // 7. POP-UP GALERI

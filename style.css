@@ -1741,3 +1741,612 @@ body {
         padding: 15px;
     }
 }
+
+
+/* ========================================
+   PERBAIKAN CARD PANDUAN WISATA
+   MENYESUAIKAN CARD EVENT & BERITA
+======================================== */
+
+.guide-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+/* CARD PANDUAN */
+
+.guide-section .simple-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 330px;
+    padding: 25px;
+
+    background: #ffffff;
+    border: 1px solid rgba(20, 54, 43, 0.11);
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+/* EFEK HOVER */
+
+.guide-section .simple-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+/* NOMOR DAN KATEGORI */
+
+.guide-section .guide-card-label {
+    display: block;
+    margin-bottom: 14px;
+
+    color: #a1bb4e;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* JUDUL CARD */
+
+.guide-section .simple-card h3 {
+    margin-bottom: 12px;
+
+    color: #202522;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* DESKRIPSI CARD */
+
+.guide-section .simple-card p {
+    margin-bottom: 20px;
+
+    color: #666666;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* TOMBOL SELENGKAPNYA */
+
+.guide-section .guide-more {
+    display: inline-block;
+    margin-top: auto;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 5px;
+
+    background: #14362b;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.guide-section .guide-more:hover {
+    background: #c59b27;
+    color: #ffffff;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    .guide-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .guide-section .simple-card {
+        min-height: 300px;
+        padding: 22px;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .guide-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .guide-section .simple-card {
+        min-height: 250px;
+        padding: 22px;
+    }
+
+}
+
+
+
+/* ========================================
+   POP-UP PANDUAN WISATA
+======================================== */
+
+.guide-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(20, 54, 43, 0.58);
+    backdrop-filter: blur(4px);
+}
+
+.guide-modal.show {
+    display: flex;
+}
+
+.guide-modal-content {
+    position: relative;
+    width: min(980px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid rgba(20, 54, 43, 0.12);
+    border-radius: 18px;
+    background: #fffdf8;
+    color: var(--text-body);
+    box-shadow: 0 24px 70px rgba(20, 54, 43, 0.28);
+    animation: guideModalAppear 0.28s ease;
+    font-family: inherit;
+}
+
+.guide-modal-content * {
+    box-sizing: border-box;
+}
+
+.guide-modal-heading {
+    position: relative;
+    padding: 25px 76px 20px 30px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.guide-modal-category,
+.guide-section-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #a88443;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    line-height: 1.5;
+}
+
+.guide-modal-heading h2 {
+    margin: 0;
+    color: var(--emerald-ink);
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.guide-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+    z-index: 2;
+    display: flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-hairline);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--emerald-ink);
+    font-family: inherit;
+    font-size: 25px;
+    line-height: 1;
+    transition: 0.2s;
+}
+
+.guide-modal-close:hover {
+    background: var(--emerald-ink);
+    color: white;
+}
+
+.guide-modal-close:focus-visible,
+.guide-more:focus-visible {
+    outline: 2px solid var(--gold-accent);
+    outline-offset: 3px;
+}
+
+.guide-modal-body {
+    padding: 24px 30px 30px;
+}
+
+.guide-modal-panel {
+    display: none;
+}
+
+.guide-modal-panel.active {
+    display: block;
+    animation: guidePanelAppear 0.25s ease;
+}
+
+/* GAMBAR DAN INFORMASI UTAMA */
+
+.guide-feature-row {
+    display: grid;
+    grid-template-columns: 0.95fr 1.15fr;
+    gap: 22px;
+    align-items: stretch;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.guide-feature-image {
+    min-height: 220px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bg-tinted);
+}
+
+.guide-feature-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+}
+
+.guide-feature-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 3px 2px;
+}
+
+.guide-feature-content h3,
+.guide-section-heading h3,
+.guide-route-intro h3 {
+    margin: 0 0 8px;
+    color: var(--emerald-ink);
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.guide-feature-content > p,
+.guide-section-heading > p,
+.guide-route-intro > p {
+    margin: 0;
+    color: var(--text-body);
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+/* LABEL INFORMASI */
+
+.guide-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.guide-chip-list > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 7px 10px;
+    border: 1px solid rgba(197, 155, 39, 0.2);
+    border-radius: 7px;
+    background: #f4ead8;
+    color: #68512c;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.guide-feature-content .guide-note {
+    margin-top: 13px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* CARD BAGIAN DALAM POP-UP */
+
+.guide-modal-section {
+    margin-top: 22px;
+    padding: 21px;
+    border: 1px solid var(--border-hairline);
+    border-radius: 13px;
+    background: #fffefa;
+}
+
+.guide-section-heading {
+    margin-bottom: 17px;
+}
+
+.guide-section-heading h3,
+.guide-route-intro h3 {
+    font-size: 21px;
+}
+
+/* TRANSPORTASI */
+
+.guide-transport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.guide-transport-card {
+    min-height: 132px;
+    padding: 15px;
+    border: 1px solid rgba(20, 54, 43, 0.1);
+    border-radius: 11px;
+    background: #fbf8f0;
+}
+
+.guide-transport-icon {
+    display: flex;
+    width: 35px;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: #f0e2c6;
+    color: #98743b;
+}
+
+.guide-transport-icon iconify-icon {
+    font-size: 17px;
+}
+
+/* RUTE WISATA */
+
+.guide-route-section {
+    display: grid;
+    grid-template-columns: 0.95fr 1.1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.guide-route-intro h3 {
+    margin-bottom: 9px;
+}
+
+.guide-route-list {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-route-list li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.guide-route-list li > span {
+    display: flex;
+    flex: 0 0 31px;
+    width: 31px;
+    height: 31px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #b99143;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.guide-route-list h4,
+.guide-transport-card h4,
+.guide-tip-card h4 {
+    margin: 0 0 5px;
+    color: #443a2b;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.guide-route-list h4 {
+    font-size: 12px;
+}
+
+.guide-route-list p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+/* TIPS BERKUNJUNG */
+
+.guide-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.guide-tip-card {
+    min-height: 125px;
+    padding: 14px 13px;
+    border-radius: 10px;
+    background: #f3e8d6;
+}
+
+.guide-tip-card > iconify-icon {
+    display: block;
+    margin-bottom: 11px;
+    color: #9b793f;
+    font-size: 17px;
+}
+
+.guide-transport-card p,
+.guide-tip-card p {
+    margin: 0;
+    color: #71695d;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* PETA */
+
+.guide-map-image-wrap {
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+    border-radius: 10px;
+    background: var(--bg-tinted);
+}
+
+.guide-map-image-wrap img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+/* ANIMASI */
+
+@keyframes guideModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes guidePanelAppear {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+
+    .guide-modal {
+        padding: 14px;
+    }
+
+    .guide-modal-content {
+        max-height: 92vh;
+        border-radius: 15px;
+    }
+
+    .guide-modal-heading {
+        padding: 22px 65px 17px 22px;
+    }
+
+    .guide-modal-heading h2 {
+        font-size: 22px;
+    }
+
+    .guide-modal-body {
+        padding: 19px 20px 23px;
+    }
+
+    .guide-feature-row,
+    .guide-route-section {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-feature-image,
+    .guide-feature-image img {
+        min-height: 190px;
+        max-height: 250px;
+    }
+
+    .guide-transport-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-transport-card {
+        min-height: 0;
+    }
+
+    .guide-tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+
+    .guide-modal {
+        padding: 9px;
+    }
+
+    .guide-modal-heading {
+        padding: 19px 58px 15px 17px;
+    }
+
+    .guide-modal-heading h2 {
+        font-size: 20px;
+    }
+
+    .guide-modal-close {
+        top: 13px;
+        right: 13px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .guide-modal-body {
+        padding: 15px;
+    }
+
+    .guide-modal-section {
+        padding: 15px;
+    }
+
+    .guide-feature-content h3,
+    .guide-section-heading h3,
+    .guide-route-intro h3 {
+        font-size: 19px;
+    }
+
+    .guide-tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .guide-tip-card {
+        min-height: 0;
+        padding: 12px 10px;
+    }
+}
