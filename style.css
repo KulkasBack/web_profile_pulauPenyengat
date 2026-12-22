@@ -849,6 +849,21 @@ main{
     font-size: 14px;
 }
 
+.photo-placeholder {
+    position: relative;
+    width: 100%;
+    height: 360px; /* <--- Ubah tinggi kotak dari 260px ke 360px */
+    padding: 0;
+    overflow: hidden;
+    background: #e5e7eb;
+    color: #555555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+}
+
 .photo-placeholder img {
     position: relative;
     z-index: 2;
@@ -856,7 +871,7 @@ main{
     height: 100%;
     display: block;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center top; /* <--- Ubah dari "center 20%" ke "center top" supaya peci/kepala tidak kepotong */
 }
 
 .photo-placeholder .slot-placeholder {
