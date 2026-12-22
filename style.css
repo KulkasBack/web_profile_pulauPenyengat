@@ -1048,6 +1048,16 @@ main{
     width: 100%;
     height: 230px;
     background-color: #e5e7eb;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.gurindam-intro-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 .gurindam-intro-content {
@@ -1102,6 +1112,9 @@ main{
     border: 1px solid #e1e1e1;
     border-radius: 18px;
     transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid #a1bb4e; 
 }
 
 .gurindam-card:hover {
@@ -1128,6 +1141,15 @@ main{
     color: #666;
     font-size: 14px;
     line-height: 1.8;
+}
+
+.gurindam-card-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(20, 54, 43, 0.08);
+  font-size: 12px;
+  font-weight: 600;
+  color: #14362b;
 }
 
 /* TOMBOL PANAH */
@@ -1202,6 +1224,7 @@ main{
     .gurindam-intro {
         display: grid;
         grid-template-columns: 0.8fr 1.2fr;
+        overflow: hidden;
     }
 
     .gurindam-intro-image {
