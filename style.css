@@ -1324,14 +1324,9 @@ main{
     gap: 20px;
 }
 
-.map-section {
-    margin-top: 50px;
+.section {
+    padding: 90px 8%;
 }
-
-.map-section .section-title {
-    margin-bottom: 20px;
-}
-
 
 /* ========================================
    13. FOOTER
