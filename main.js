@@ -230,6 +230,16 @@ if (searchButton && searchBox) {
         }
     });
 }
+// Menutup pencarian jika klik di luar
+document.addEventListener("click", function (event) {
+    if (
+        searchBox &&
+        !searchBox.contains(event.target) &&
+        !searchButton.contains(event.target)
+    ) {
+        searchBox.classList.remove("show");
+    }
+});
 
 // Mencari kata pada setiap section
 function searchWebsite() {
