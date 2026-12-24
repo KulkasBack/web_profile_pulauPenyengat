@@ -110,7 +110,7 @@ main {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 50px;
     list-style: none;
 }
 
@@ -236,14 +236,11 @@ main {
 }
 
 .search-box {
-    display: none;
     position: absolute;
-    right: 6%;
-    top: 85px;
-    background: white;
-    padding: 10px;
-    border-radius: 5px;
-    gap: 8px;
+    top: 50%;
+    right: 180px;
+    transform: translateY(-50%);
+    display: none;
 }
 
 .search-box.show {
