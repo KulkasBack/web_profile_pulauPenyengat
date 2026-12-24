@@ -372,7 +372,8 @@ const destinationData = {
         ],
         images: [
             { src: "gambar/engku putri.JPG", id: "Bagian dalam makam Engku Putri", en: "Inside the Engku Putri tomb" },
-            { src: "gambar/komplek makam.jpg", id: "Gerbang kompleks makam", en: "Entrance of the tomb complex" }
+            { src: "gambar/raja hamidah makam.jpg", id: "Nisan Engku Putri Raja Hamidah dari dekat", en: "Close view of the tombstone of Engku Putri Raja Hamidah" }
+    
         ]
     },
 
