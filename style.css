@@ -346,6 +346,8 @@ main {
     .menu-toggle {
         display: block;
         order: 2;
+        margin-left: auto;
+        
     }
 
     .nav-actions {
