@@ -388,8 +388,25 @@ const destinationData = {
             { id: "Sastra dan bahasa Melayu", en: "Malay literature and language" }
         ],
         images: [
-            { src: "gambar/Raja_Ali_Haji.jpg", id: "Potret Raja Ali Haji", en: "Portrait of Raja Ali Haji", pos: "center 20%" },
-            { src: "gambar/komplek makam.jpg", id: "Gerbang kompleks makam", en: "Entrance of the tomb complex" }
+            { src: "gambar/raja ali haji makam.jpg", id: "Makam Raja Ali Haji", en: "The Raja Ali Haji tomb" },
+            { src: "gambar/komplek makam.jpg", id: "Kompleks Makam Raja Ali Haji", en: "Raja Ali Haji tomb complex" }
+        ]
+    },
+
+    museum: {
+        category: { id: "Wisata Edukasi", en: "Educational Tourism" },
+        title: { id: "Museum & Monumen Bahasa", en: "Museum & Language Monument" },
+        description: {
+            id: "Museum dan Monumen Bahasa Nasional dikembangkan di kawasan Bukit Nibung sebagai penanda peran Pulau Penyengat dalam tumbuhnya akar Bahasa Indonesia. Tempat ini melengkapi rute wisata sejarah dan sastra Melayu di pulau.",
+            en: "The National Language Museum and Monument is being developed in the Bukit Nibung area as a landmark of Penyengat Island's role in the growth of the roots of the Indonesian language. It complements the island's route of Malay history and literature."
+        },
+        facts: [
+            { id: "Penanda akar Bahasa Indonesia", en: "Landmark of the roots of Indonesian" },
+            { id: "Kawasan Bukit Nibung", en: "Bukit Nibung area" },
+            { id: "Wisata edukasi bahasa dan sastra", en: "Language and literature educational tourism" }
+        ],
+        images: [
+            { src: "gambar/tugu-bahasa.jpeg", id: "Gambar rancangan Monumen Bahasa Nasional", en: "Design image of the National Language Monument", pos: "center 35%" }
         ]
     }
 };
