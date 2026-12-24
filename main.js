@@ -1,10 +1,30 @@
 // ==========================================
-// 1. MENU HAMBURGER DAN DROPDOWN TENTANG
+// DAFTAR ISI
+// 1. Navbar (menu HP dan dropdown)
+// 2. Dropdown bahasa
+// 3. Ganti bahasa
+// 4. Pencarian
+// 5. Slider gambar hero
+// 6. Pop-up destinasi
+// 7. Pop-up panduan wisata
+// 8. Pop-up budaya dan tokoh
+// 9. Pop-up galeri
+// 10. Tombol Escape
+// 11. Slider Gurindam 12
+// 12. Slider event dan berita
+// 13. Pop-up event dan berita
+// ==========================================
+
+
+// ==========================================
+// 1. NAVBAR (MENU HP DAN DROPDOWN)
 // ==========================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navMenu = document.querySelector(".nav-menu");
+const navLinks = document.querySelectorAll(".nav-menu a");
 
+// Membuka dan menutup menu di HP
 if (menuToggle && navMenu) {
     menuToggle.addEventListener("click", function () {
         navMenu.classList.toggle("active");
@@ -14,87 +34,79 @@ if (menuToggle && navMenu) {
 
 // Mencari dropdown Tentang
 
-const navLinks = document.querySelectorAll(".nav-menu a");
+let aboutDropdown = null;
 
-const aboutDropdown = Array.from(
-    document.querySelectorAll(".nav-menu .nav-dropdown")
-).find(function (dropdown) {
-
+document.querySelectorAll(".nav-menu .nav-dropdown").forEach(function (dropdown) {
     const toggle = dropdown.querySelector(".dropdown-toggle");
 
-    if (!toggle) {
-        return false;
+    if (!aboutDropdown && toggle) {
+        const label = toggle.textContent.toLowerCase();
+
+        if (label.includes("tentang") || label.includes("about us")) {
+            aboutDropdown = dropdown;
+        }
     }
-
-    const label = toggle.textContent.toLowerCase();
-
-    return label.includes("tentang") || label.includes("about us");
 });
 
-
-// Memberi class khusus dropdown Tentang
-
+// Memberi class khusus, supaya dropdown Tentang hanya terbuka saat diklik
 if (aboutDropdown) {
     aboutDropdown.classList.add("about-dropdown");
 }
 
 
-// Mengatur klik navbar
+// Fungsi membuka atau menutup dropdown
+
+function toggleDropdown(dropdown, link) {
+    dropdown.classList.toggle("open");
+
+    if (dropdown.classList.contains("open")) {
+        link.setAttribute("aria-expanded", "true");
+    } else {
+        link.setAttribute("aria-expanded", "false");
+    }
+}
+
+
+// Fungsi menutup dropdown
+
+function closeDropdown(dropdown) {
+    dropdown.classList.remove("open");
+
+    const toggle = dropdown.querySelector(".dropdown-toggle");
+
+    if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+    }
+}
+
+
+// Mengatur klik pada menu
 
 navLinks.forEach(function (link) {
-
     link.addEventListener("click", function (event) {
 
+        // Jika yang diklik adalah tombol dropdown
         if (link.classList.contains("dropdown-toggle")) {
-
             const parentDropdown = link.closest(".nav-dropdown");
 
-            // Dropdown Tentang menggunakan klik
-            if (parentDropdown && parentDropdown === aboutDropdown) {
-
+            // Dropdown Tentang (semua ukuran layar),
+            // atau dropdown lain di layar HP
+            if (parentDropdown && (parentDropdown === aboutDropdown || window.innerWidth <= 768)) {
                 event.preventDefault();
-
-                const isOpen = parentDropdown.classList.toggle("open");
-
-                link.setAttribute(
-                    "aria-expanded",
-                    isOpen ? "true" : "false"
-                );
-
-                return;
-            }
-
-            // Dropdown lainnya tetap menggunakan perilaku sebelumnya
-            if (window.innerWidth <= 768 && parentDropdown) {
-
-                event.preventDefault();
-
-                const isOpen = parentDropdown.classList.toggle("open");
-
-                link.setAttribute(
-                    "aria-expanded",
-                    isOpen ? "true" : "false"
-                );
+                toggleDropdown(parentDropdown, link);
             }
 
             return;
         }
 
-        // Menutup menu mobile
+        // Jika yang diklik link biasa: tutup menu HP
         if (navMenu) {
             navMenu.classList.remove("active");
         }
 
-        // Menutup dropdown yang terbuka
+        // Tutup semua dropdown yang terbuka
         document.querySelectorAll(".nav-dropdown.open").forEach(function (dropdown) {
-
-            dropdown.classList.remove("open");
-
-            const toggle = dropdown.querySelector(".dropdown-toggle");
-
-            if (toggle) {
-                toggle.setAttribute("aria-expanded", "false");
-            }
+            closeDropdown(dropdown);
         });
     });
 });
@@ -103,20 +115,8 @@ navLinks.forEach(function (link) {
 // Menutup dropdown Tentang jika area luar diklik
 
 document.addEventListener("click", function (event) {
-
-    if (
-        aboutDropdown &&
-        !aboutDropdown.contains(event.target) &&
-        aboutDropdown.classList.contains("open")
-    ) {
-
-        aboutDropdown.classList.remove("open");
-
-        const toggle = aboutDropdown.querySelector(".dropdown-toggle");
-
-        if (toggle) {
-            toggle.setAttribute("aria-expanded", "false");
-        }
+    if (aboutDropdown && !aboutDropdown.contains(event.target) && aboutDropdown.classList.contains("open")) {
+        closeDropdown(aboutDropdown);
     }
 });
 
@@ -128,42 +128,33 @@ document.addEventListener("click", function (event) {
 const languageButton = document.getElementById("languageButton");
 const languageMenu = document.getElementById("languageMenu");
 const currentFlag = document.getElementById("currentFlag");
-
 const languageOptions = document.querySelectorAll(".language-option");
 
 if (languageButton && languageMenu) {
-
     languageButton.addEventListener("click", function () {
         languageMenu.classList.toggle("show");
+        document.getElementById("searchBox").classList.remove("show"); // tutup pencarian
     });
 }
 
-
 // Menutup dropdown bahasa jika area luar diklik
-
 document.addEventListener("click", function (event) {
-
-    if (
-        languageButton &&
-        languageMenu &&
-        !languageButton.contains(event.target) &&
-        !languageMenu.contains(event.target)
-    ) {
+    if (languageButton && languageMenu && !languageButton.contains(event.target) && !languageMenu.contains(event.target)) {
         languageMenu.classList.remove("show");
     }
 });
 
 
 // ==========================================
-// 3. MENGGANTI BAHASA WEBSITE
+// 3. GANTI BAHASA
 // ==========================================
 
 function changeLanguage(language) {
 
+    // Mengganti teks
     const elements = document.querySelectorAll("[data-id]");
 
     elements.forEach(function (element) {
-
         const text = element.getAttribute("data-" + language);
 
         if (text !== null) {
@@ -171,75 +162,57 @@ function changeLanguage(language) {
         }
     });
 
-
     // Mengganti placeholder pencarian
-
     const placeholders = document.querySelectorAll("[data-id-placeholder]");
 
     placeholders.forEach(function (element) {
-
-        const text = element.getAttribute(
-            "data-" + language + "-placeholder"
-        );
+        const text = element.getAttribute("data-" + language + "-placeholder");
 
         if (text !== null) {
             element.placeholder = text;
         }
     });
 
-
     // Mengganti bendera
-
     if (currentFlag) {
-
         if (language === "en") {
-
             currentFlag.src = "gambar/Flag_of_UK.jpg";
             currentFlag.alt = "English";
-
         } else {
-
             currentFlag.src = "gambar/Flag_of_Indonesia.png";
             currentFlag.alt = "Indonesia";
         }
     }
 
-
-    // Menyimpan pilihan bahasa
-
+    // Menyimpan pilihan bahasa di browser
     localStorage.setItem("selectedLanguage", language);
 
-
     // Menutup dropdown bahasa
-
     if (languageMenu) {
         languageMenu.classList.remove("show");
     }
 }
 
-
-// Mengaktifkan tombol pilihan bahasa
-
+// Tombol pilihan bahasa
 languageOptions.forEach(function (option) {
-
     option.addEventListener("click", function () {
-
-        const language = this.getAttribute("data-language");
-
+        const language = option.getAttribute("data-language");
         changeLanguage(language);
     });
 });
 
+// Memakai bahasa yang tersimpan (jika belum ada, pakai Indonesia)
+let savedLanguage = localStorage.getItem("selectedLanguage");
 
-// Mengambil bahasa yang tersimpan
-
-const savedLanguage = localStorage.getItem("selectedLanguage") || "id";
+if (!savedLanguage) {
+    savedLanguage = "id";
+}
 
 changeLanguage(savedLanguage);
 
 
 // ==========================================
-// 4. FITUR SEARCH
+// 4. PENCARIAN
 // ==========================================
 
 const searchButton = document.getElementById("searchButton");
@@ -247,29 +220,19 @@ const searchBox = document.getElementById("searchBox");
 const searchInput = document.getElementById("searchInput");
 const searchSubmit = document.getElementById("searchSubmit");
 
-
 // Membuka kotak pencarian
-
 if (searchButton && searchBox) {
-
     searchButton.addEventListener("click", function () {
-
         searchBox.classList.toggle("show");
 
-        if (
-            searchBox.classList.contains("show") &&
-            searchInput
-        ) {
+        if (searchBox.classList.contains("show") && searchInput) {
             searchInput.focus();
         }
     });
 }
 
-
-// Fungsi pencarian
-
+// Mencari kata pada setiap section
 function searchWebsite() {
-
     if (!searchInput) {
         return;
     }
@@ -282,52 +245,30 @@ function searchWebsite() {
 
     const sections = document.querySelectorAll("main section");
 
-    let found = false;
-
-    sections.forEach(function (section) {
-
-        if (
-            !found &&
-            section.textContent.toLowerCase().includes(keyword)
-        ) {
-
-            section.scrollIntoView({
-                behavior: "smooth"
-            });
-
-            found = true;
+    // Berhenti di section pertama yang cocok
+    for (let i = 0; i < sections.length; i++) {
+        if (sections[i].textContent.toLowerCase().includes(keyword)) {
+            sections[i].scrollIntoView({ behavior: "smooth" });
+            return;
         }
-    });
+    }
 
-
-    // Jika informasi tidak ditemukan
-
-    if (!found) {
-
-        const language = localStorage.getItem("selectedLanguage");
-
-        if (language === "en") {
-            alert("Information not found.");
-        } else {
-            alert("Informasi tidak ditemukan.");
-        }
+    // Jika tidak ditemukan
+    if (localStorage.getItem("selectedLanguage") === "en") {
+        alert("Information not found.");
+    } else {
+        alert("Informasi tidak ditemukan.");
     }
 }
 
-
-// Pencarian melalui tombol
-
+// Pencarian dengan tombol Cari
 if (searchSubmit) {
     searchSubmit.addEventListener("click", searchWebsite);
 }
 
-
-// Pencarian melalui tombol Enter
-
+// Pencarian dengan tombol Enter
 if (searchInput) {
-
     searchInput.addEventListener("keydown", function (event) {
-
         if (event.key === "Enter") {
             searchWebsite();
         }
@@ -336,17 +277,16 @@ if (searchInput) {
 
 
 // ==========================================
-// 5. HERO IMAGE SLIDER
+// 5. SLIDER GAMBAR HERO
 // ==========================================
 
 const heroImages = document.querySelectorAll(".hero-image");
-
 let currentSlide = 0;
 
 if (heroImages.length > 1) {
 
+    // Ganti gambar setiap 5 detik
     setInterval(function () {
-
         heroImages[currentSlide].classList.remove("active");
 
         currentSlide++;
@@ -356,18 +296,16 @@ if (heroImages.length > 1) {
         }
 
         heroImages[currentSlide].classList.add("active");
-
     }, 5000);
 }
 
 
-// bagian dinda
 // ==========================================
-// 6. POP-UP DETAIL DESTINASI
+// 6. POP-UP DESTINASI (bagian dinda)
 // ==========================================
 
 // Data destinasi (ID / EN) dan foto pop-up.
-// Untuk menambah destinasi: tambahkan entri di sini dan data-destination yang sama di index.html.
+// Untuk menambah destinasi: tambahkan data di sini dan data-destination yang sama di index.html.
 const destinationData = {
 
     masjid: {
@@ -462,55 +400,57 @@ const modalLabels = {
 };
 
 const destinationCards = document.querySelectorAll(".destination-card");
-
 const destinationModal = document.getElementById("destinationModal");
-
 const modalTitle = document.getElementById("modalTitle");
-
 const modalDescription = document.getElementById("modalDescription");
-
 const modalClose = document.getElementById("modalClose");
-
 const modalMainImage = document.getElementById("modalMainImage");
-
 const modalThumbs = document.getElementById("modalThumbs");
-
 const modalCategory = document.getElementById("modalCategory");
-
 const modalFacts = document.getElementById("modalFacts");
-
 const modalFactsLabel = document.getElementById("modalFactsLabel");
 
 let lastFocusedElement = null;
-
 let activeDestination = null;
 
 
-// Bahasa yang sedang dipakai (sama dengan yang disimpan fitur ganti bahasa)
-
+// Mengambil bahasa yang sedang dipakai
 function getCurrentLanguage() {
-    return localStorage.getItem("selectedLanguage") === "en" ? "en" : "id";
+    if (localStorage.getItem("selectedLanguage") === "en") {
+        return "en";
+    }
+
+    return "id";
+}
+
+
+// Mengambil posisi foto (jika tidak diatur, di tengah)
+function getImagePosition(image) {
+    if (image.pos) {
+        return image.pos;
+    }
+
+    return "center";
 }
 
 
 // Menampilkan foto utama di pop-up
-
 function showModalImage(image, language) {
     modalMainImage.src = encodeURI(image.src);
     modalMainImage.alt = image[language];
     modalMainImage.style.objectFit = "cover";
-    modalMainImage.style.objectPosition = image.pos || "center";
+    modalMainImage.style.objectPosition = getImagePosition(image);
     modalMainImage.style.display = "block";
 }
 
 
-// Mengisi isi pop-up sesuai destinasi dan bahasa
-
+// Mengisi pop-up sesuai destinasi dan bahasa
 function renderDestinationModal(key, language) {
-
     const data = destinationData[key];
 
-    if (!data) return;
+    if (!data) {
+        return;
+    }
 
     modalCategory.textContent = data.category[language];
     modalTitle.textContent = data.title[language];
@@ -518,6 +458,7 @@ function renderDestinationModal(key, language) {
     modalFactsLabel.textContent = modalLabels.factsLabel[language];
     modalClose.setAttribute("aria-label", modalLabels.close[language]);
 
+    // Daftar fakta
     modalFacts.innerHTML = "";
 
     data.facts.forEach(function (fact) {
@@ -528,29 +469,35 @@ function renderDestinationModal(key, language) {
 
     showModalImage(data.images[0], language);
 
-    // Thumbnail galeri
-
+    // Foto kecil (disembunyikan jika fotonya hanya satu)
     modalThumbs.innerHTML = "";
-    modalThumbs.classList.toggle("single", data.images.length < 2);
+
+    if (data.images.length < 2) {
+        modalThumbs.classList.add("single");
+    } else {
+        modalThumbs.classList.remove("single");
+    }
 
     data.images.forEach(function (image, index) {
-
         const thumb = document.createElement("button");
         thumb.type = "button";
-        thumb.className = "modal-thumb" + (index === 0 ? " active" : "");
+        thumb.className = "modal-thumb";
+
+        if (index === 0) {
+            thumb.classList.add("active");
+        }
 
         const img = document.createElement("img");
         img.src = encodeURI(image.src);
         img.alt = image[language];
-        img.style.objectPosition = image.pos || "center";
+        img.style.objectPosition = getImagePosition(image);
         thumb.appendChild(img);
 
         thumb.addEventListener("click", function () {
-
             showModalImage(image, getCurrentLanguage());
 
-            modalThumbs.querySelectorAll(".modal-thumb").forEach(function (t) {
-                t.classList.remove("active");
+            modalThumbs.querySelectorAll(".modal-thumb").forEach(function (otherThumb) {
+                otherThumb.classList.remove("active");
             });
 
             thumb.classList.add("active");
@@ -561,17 +508,8 @@ function renderDestinationModal(key, language) {
 }
 
 
-// Membuka pop-up
-
-function openDestinationModal(key) {
-
-    if (!destinationModal || !destinationData[key]) return;
-
-    lastFocusedElement = document.activeElement;
-    activeDestination = key;
-
-    renderDestinationModal(key, getCurrentLanguage());
-
+// Menampilkan kotak pop-up
+function showDestinationModal() {
     destinationModal.classList.add("show");
     destinationModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -582,11 +520,25 @@ function openDestinationModal(key) {
 }
 
 
-// Menutup pop-up
+// Membuka pop-up destinasi
+function openDestinationModal(key) {
+    if (!destinationModal || !destinationData[key]) {
+        return;
+    }
 
+    lastFocusedElement = document.activeElement;
+    activeDestination = key;
+
+    renderDestinationModal(key, getCurrentLanguage());
+    showDestinationModal();
+}
+
+
+// Menutup pop-up destinasi
 function closeDestinationModal() {
-
-    if (!destinationModal) return;
+    if (!destinationModal) {
+        return;
+    }
 
     destinationModal.classList.remove("show");
     destinationModal.setAttribute("aria-hidden", "true");
@@ -599,10 +551,8 @@ function closeDestinationModal() {
 }
 
 
-// Kartu dan tombol "Selengkapnya" membuka pop-up
-
+// Kartu membuka pop-up (klik, Enter, atau Spasi)
 destinationCards.forEach(function (card) {
-
     const key = card.getAttribute("data-destination");
 
     card.addEventListener("click", function () {
@@ -617,45 +567,33 @@ destinationCards.forEach(function (card) {
     });
 });
 
-
-// Menutup pop-up melalui tombol X
-
+// Tombol X
 if (modalClose) {
     modalClose.addEventListener("click", closeDestinationModal);
 }
 
-
-// Menutup pop-up jika area luar diklik
-
+// Klik area luar pop-up
 if (destinationModal) {
-
     destinationModal.addEventListener("click", function (event) {
-
         if (event.target === destinationModal) {
             closeDestinationModal();
         }
     });
 }
 
-
-// Menutup pop-up dengan tombol Escape
-
+// Tombol Escape
 document.addEventListener("keydown", function (event) {
-
     if (event.key === "Escape" && activeDestination) {
         closeDestinationModal();
     }
 });
 
 
-// Alt text gambar mengikuti bahasa (kartu destinasi dan foto About)
-
+// Teks alt gambar mengikuti bahasa
 function updateImageAlt() {
-
     const language = getCurrentLanguage();
 
     document.querySelectorAll("[data-id-alt]").forEach(function (img) {
-
         const alt = img.getAttribute("data-" + language + "-alt");
 
         if (alt !== null) {
@@ -664,7 +602,6 @@ function updateImageAlt() {
     });
 
     // Jika pop-up sedang terbuka, isinya ikut berganti bahasa
-
     if (activeDestination) {
         renderDestinationModal(activeDestination, language);
     }
@@ -672,26 +609,20 @@ function updateImageAlt() {
 
 updateImageAlt();
 
-document.querySelectorAll(".language-option").forEach(function (option) {
+languageOptions.forEach(function (option) {
     option.addEventListener("click", updateImageAlt);
 });
 
-// akhir bagian dinda
 
-/* ==========================================
-   6B. POP-UP PANDUAN WISATA
-========================================== */
+// ==========================================
+// 7. POP-UP PANDUAN WISATA
+// ==========================================
 
 const guideMoreButtons = document.querySelectorAll(".guide-more");
-
 const guideModal = document.getElementById("guideModal");
-
 const guideModalClose = document.getElementById("guideModalClose");
-
 const guideModalTitle = document.getElementById("guideModalTitle");
-
 const guideModalCategory = document.getElementById("guideModalCategory");
-
 const guideModalPanels = document.querySelectorAll(".guide-modal-panel");
 
 let activeGuide = null;
@@ -700,15 +631,13 @@ let lastGuideFocus = null;
 let previousGuideBodyOverflow = "";
 
 
-// Memperbarui judul pop-up berdasarkan card.
+// Judul pop-up diambil dari card
 function updateGuideModalHeading() {
-
     if (!activeGuideCard) {
         return;
     }
 
     const cardTitle = activeGuideCard.querySelector("h3");
-
     const cardLabel = activeGuideCard.querySelector(".guide-card-label");
 
     if (cardTitle) {
@@ -721,9 +650,8 @@ function updateGuideModalHeading() {
 }
 
 
-// Membuka pop-up berdasarkan card yang dipilih.
+// Membuka pop-up panduan
 function openGuideModal(key, button) {
-
     if (!guideModal) {
         return;
     }
@@ -735,30 +663,25 @@ function openGuideModal(key, button) {
     }
 
     activeGuide = key;
-
     activeGuideCard = card;
-
     lastGuideFocus = button;
 
-    // Menampilkan isi sesuai card.
+    // Hanya isi yang sesuai card yang ditampilkan
     guideModalPanels.forEach(function (panel) {
-
-        panel.classList.toggle(
-            "active",
-            panel.getAttribute("data-guide-panel") === key
-        );
-
+        if (panel.getAttribute("data-guide-panel") === key) {
+            panel.classList.add("active");
+        } else {
+            panel.classList.remove("active");
+        }
     });
 
     updateGuideModalHeading();
 
-    // Mengunci scroll halaman.
+    // Mengunci scroll halaman
     previousGuideBodyOverflow = document.body.style.overflow;
-
     document.body.style.overflow = "hidden";
 
     guideModal.classList.add("show");
-
     guideModal.setAttribute("aria-hidden", "false");
 
     if (guideModalClose) {
@@ -767,24 +690,20 @@ function openGuideModal(key, button) {
 }
 
 
-// Menutup pop-up.
+// Menutup pop-up panduan
 function closeGuideModal() {
-
     if (!guideModal || !activeGuide) {
         return;
     }
 
     guideModal.classList.remove("show");
-
     guideModal.setAttribute("aria-hidden", "true");
-
     document.body.style.overflow = previousGuideBodyOverflow;
 
     activeGuide = null;
-
     activeGuideCard = null;
 
-    // Mengembalikan fokus ke tombol sebelumnya.
+    // Fokus kembali ke tombol sebelumnya
     if (lastGuideFocus) {
         lastGuideFocus.focus();
     }
@@ -793,112 +712,108 @@ function closeGuideModal() {
 }
 
 
-// Mengaktifkan tombol Selengkapnya.
+// Tombol Selengkapnya
 guideMoreButtons.forEach(function (button) {
-
     button.addEventListener("click", function (event) {
-
         event.preventDefault();
-
         event.stopPropagation();
 
         const card = button.closest(".simple-card");
 
-        const key = card
-            ? card.getAttribute("data-guide")
-            : null;
+        if (card) {
+            const key = card.getAttribute("data-guide");
 
-        if (key) {
-            openGuideModal(key, button);
+            if (key) {
+                openGuideModal(key, button);
+            }
         }
-
     });
-
 });
 
-
-// Tombol X.
+// Tombol X
 if (guideModalClose) {
-
-    guideModalClose.addEventListener(
-        "click",
-        closeGuideModal
-    );
-
+    guideModalClose.addEventListener("click", closeGuideModal);
 }
 
-
-// Menutup ketika area luar diklik.
+// Klik area luar pop-up
 if (guideModal) {
-
     guideModal.addEventListener("click", function (event) {
-
         if (event.target === guideModal) {
             closeGuideModal();
         }
-
     });
-
 }
 
-
-// Memperbarui judul ketika bahasa diubah.
+// Judul ikut berganti bahasa
 languageOptions.forEach(function (option) {
-
     option.addEventListener("click", function () {
-
         if (activeGuide) {
             updateGuideModalHeading();
         }
-
     });
-
 });
 
-
-// Menutup dengan tombol Escape.
+// Tombol Escape
 document.addEventListener("keydown", function (event) {
-
     if (event.key === "Escape" && activeGuide) {
         closeGuideModal();
     }
-
 });
 
 
 // ==========================================
-// 6C. POP-UP DETAIL BUDAYA DAN TOKOH PENTING
+// 8. POP-UP BUDAYA DAN TOKOH
+// (memakai kotak pop-up yang sama dengan destinasi)
 // ==========================================
 
 const budayaButtons = document.querySelectorAll("#budaya .detail-button");
 
 budayaButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-        if (!destinationModal) return;
+        if (!destinationModal) {
+            return;
+        }
 
-        const lang = getCurrentLanguage();
-        const title = lang === "en"
-            ? (button.getAttribute("data-title-en") || button.getAttribute("data-title"))
-            : button.getAttribute("data-title");
-        const description = lang === "en"
-            ? (button.getAttribute("data-description-en") || button.getAttribute("data-description"))
-            : button.getAttribute("data-description");
+        const language = getCurrentLanguage();
 
-        const card = button.closest(".card");
-        const cardImg = card ? card.querySelector("img") : null;
+        let category = "Budaya & Tokoh";
+        let title = button.getAttribute("data-title");
+        let description = button.getAttribute("data-description");
 
-        modalCategory.textContent = lang === "en" ? "Culture & Figure" : "Budaya & Tokoh";
-        modalTitle.textContent = title || "";
-        modalDescription.textContent = description || "";
+        // Jika bahasa Inggris, pakai teks Inggris (kalau ada)
+        if (language === "en") {
+            category = "Culture & Figure";
 
+            if (button.getAttribute("data-title-en")) {
+                title = button.getAttribute("data-title-en");
+            }
+
+            if (button.getAttribute("data-description-en")) {
+                description = button.getAttribute("data-description-en");
+            }
+        }
+
+        modalCategory.textContent = category;
+        modalTitle.textContent = title;
+        modalDescription.textContent = description;
+
+        // Pop-up ini tidak memakai fakta dan foto kecil
         modalFactsLabel.textContent = "";
         modalFacts.innerHTML = "";
         modalThumbs.innerHTML = "";
         modalThumbs.classList.add("single");
 
-        if (cardImg && cardImg.style.display !== "none") {
-            modalMainImage.src = cardImg.src;
-            modalMainImage.alt = cardImg.alt;
+        // Foto diambil dari card, jika berhasil dimuat
+        const card = button.closest(".card");
+        let cardImage = null;
+
+        if (card) {
+            cardImage = card.querySelector("img");
+        }
+
+        if (cardImage && cardImage.style.display !== "none") {
+            modalMainImage.src = cardImage.src;
+            modalMainImage.alt = cardImage.alt;
             modalMainImage.style.objectFit = "contain";
             modalMainImage.style.objectPosition = "center";
             modalMainImage.style.display = "block";
@@ -908,36 +823,23 @@ budayaButtons.forEach(function (button) {
 
         lastFocusedElement = button;
         activeDestination = "budaya";
-        destinationModal.classList.add("show");
-        destinationModal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-
-        if (modalClose) {
-            modalClose.focus();
-        }
+        showDestinationModal();
     });
 });
 
 
 // ==========================================
-// 7. POP-UP GALERI
+// 9. POP-UP GALERI
 // ==========================================
 
 const galleryItems = document.querySelectorAll(".gallery-item");
-
 const galleryModal = document.getElementById("galleryModal");
-
 const galleryModalImage = document.getElementById("galleryModalImage");
-
 const galleryClose = document.getElementById("galleryClose");
 
-
-// Ketika foto diklik
-
+// Foto diklik
 galleryItems.forEach(function (item) {
-
     item.addEventListener("click", function () {
-
         const image = item.querySelector("img");
 
         if (!image || !galleryModalImage || !galleryModal) {
@@ -945,30 +847,21 @@ galleryItems.forEach(function (item) {
         }
 
         galleryModalImage.src = image.src;
-
         galleryModalImage.alt = image.alt;
-
         galleryModal.classList.add("show");
     });
 });
 
-
-// Menutup pop-up melalui tombol X
-
+// Tombol X
 if (galleryClose && galleryModal) {
-
     galleryClose.addEventListener("click", function () {
         galleryModal.classList.remove("show");
     });
 }
 
-
-// Menutup pop-up ketika area luar foto diklik
-
+// Klik area luar foto
 if (galleryModal) {
-
     galleryModal.addEventListener("click", function (event) {
-
         if (event.target === galleryModal) {
             galleryModal.classList.remove("show");
         }
@@ -977,137 +870,111 @@ if (galleryModal) {
 
 
 // ==========================================
-// 8. MENUTUP MODAL DENGAN TOMBOL ESCAPE
+// 10. TOMBOL ESCAPE
 // ==========================================
 
 document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") {
+        return;
+    }
 
-    if (event.key === "Escape") {
+    if (destinationModal) {
+        destinationModal.classList.remove("show");
+    }
 
-        if (destinationModal) {
-            destinationModal.classList.remove("show");
-        }
+    if (galleryModal) {
+        galleryModal.classList.remove("show");
+    }
 
-        if (galleryModal) {
-            galleryModal.classList.remove("show");
-        }
+    if (languageMenu) {
+        languageMenu.classList.remove("show");
+    }
 
-        if (languageMenu) {
-            languageMenu.classList.remove("show");
-        }
+    if (searchBox) {
+        searchBox.classList.remove("show");
+    }
 
-        if (searchBox) {
-            searchBox.classList.remove("show");
-        }
-
-        if (aboutDropdown) {
-
-            aboutDropdown.classList.remove("open");
-
-            const toggle = aboutDropdown.querySelector(".dropdown-toggle");
-
-            if (toggle) {
-                toggle.setAttribute("aria-expanded", "false");
-            }
-        }
+    if (aboutDropdown) {
+        closeDropdown(aboutDropdown);
     }
 });
 
 
 // ==========================================
-// 9. SLIDER GURINDAM 12
+// FUNGSI BANTUAN UNTUK KEDUA SLIDER
+// ==========================================
+
+// Jumlah card yang tampil sesuai lebar layar
+function getVisibleCards() {
+    if (window.innerWidth <= 480) {
+        return 1;
+    }
+
+    if (window.innerWidth <= 768) {
+        return 2;
+    }
+
+    return 3;
+}
+
+// Jarak satu kali geser = lebar card + jarak antar card
+function getStepWidth(track, card) {
+    const cardWidth = card.getBoundingClientRect().width;
+    let gap = parseFloat(getComputedStyle(track).gap);
+
+    if (isNaN(gap)) {
+        gap = 0;
+    }
+
+    return cardWidth + gap;
+}
+
+
+// ==========================================
+// 11. SLIDER GURINDAM 12
 // ==========================================
 
 const gurindamTrack = document.getElementById("gurindamTrack");
-
 const gurindamPrev = document.getElementById("gurindamPrev");
-
 const gurindamNext = document.getElementById("gurindamNext");
-
 const gurindamPagination = document.getElementById("gurindamPagination");
-
 
 if (gurindamTrack && gurindamPrev && gurindamNext) {
 
     const gurindamCards = gurindamTrack.querySelectorAll(".gurindam-card");
-
     let gurindamIndex = 0;
 
-
-    // Menentukan jumlah card yang tampil
-
-    function getVisibleGurindam() {
-
-        if (window.innerWidth <= 480) {
-            return 1;
-        }
-
-        if (window.innerWidth <= 768) {
-            return 2;
-        }
-
-        return 3;
+    // Posisi geser paling akhir
+    function getMaxGurindamIndex() {
+        return Math.max(0, gurindamCards.length - getVisibleCards());
     }
 
-
-    // Memperbarui tampilan slider
-
     function updateGurindamSlider() {
-
         if (gurindamCards.length === 0) {
             return;
         }
 
-        const visibleCards = getVisibleGurindam();
-
-        const maxIndex = Math.max(
-            0,
-            gurindamCards.length - visibleCards
-        );
-
-
-        // Membatasi posisi slider
+        const maxIndex = getMaxGurindamIndex();
 
         if (gurindamIndex > maxIndex) {
             gurindamIndex = maxIndex;
         }
 
+        const moveDistance = getStepWidth(gurindamTrack, gurindamCards[0]) * gurindamIndex;
+        gurindamTrack.style.transform = "translateX(-" + moveDistance + "px)";
 
-        // Menghitung lebar card
-
-        const cardWidth = gurindamCards[0].getBoundingClientRect().width;
-
-        const gap = parseFloat(
-            getComputedStyle(gurindamTrack).gap
-        ) || 0;
-
-
-        // Menghitung jarak pergeseran
-
-        const moveDistance = (cardWidth + gap) * gurindamIndex;
-
-        gurindamTrack.style.transform =
-            `translateX(-${moveDistance}px)`;
-
-
-        // Mengatur tombol panah
-
+        // Tombol panah dimatikan di awal dan akhir
         gurindamPrev.disabled = gurindamIndex === 0;
-
         gurindamNext.disabled = gurindamIndex === maxIndex;
 
-
-        // Memperbarui nomor halaman slider
-
+        // Nomor halaman (01, 02, dan seterusnya)
         if (gurindamPagination) {
+            const currentElement = gurindamPagination.querySelector(".gurindam-current");
+            let currentNumber = gurindamIndex + 1;
 
-            const currentNumber = String(
-                gurindamIndex + 1
-            ).padStart(2, "0");
-
-            const currentElement = gurindamPagination.querySelector(
-                ".gurindam-current"
-            );
+            if (currentNumber < 10) {
+                currentNumber = "0" + currentNumber;
+            }
 
             if (currentElement) {
                 currentElement.textContent = currentNumber;
@@ -1115,243 +982,121 @@ if (gurindamTrack && gurindamPrev && gurindamNext) {
         }
     }
 
-
-    // Tombol berikutnya
-
     gurindamNext.addEventListener("click", function () {
-
-        const maxIndex = Math.max(
-            0,
-            gurindamCards.length - getVisibleGurindam()
-        );
-
-        if (gurindamIndex < maxIndex) {
-
+        if (gurindamIndex < getMaxGurindamIndex()) {
             gurindamIndex++;
-
             updateGurindamSlider();
         }
     });
-
-
-    // Tombol sebelumnya
 
     gurindamPrev.addEventListener("click", function () {
-
         if (gurindamIndex > 0) {
-
             gurindamIndex--;
-
             updateGurindamSlider();
         }
     });
 
-
-    // Memperbarui slider ketika ukuran layar berubah
-
     window.addEventListener("resize", updateGurindamSlider);
-
-
-    // Menjalankan slider pertama kali
 
     updateGurindamSlider();
 }
 
 
 // ==========================================
-// 10. SLIDER EVENT DAN BERITA
+// 12. SLIDER EVENT DAN BERITA
 // ==========================================
 
 const eventViewport = document.querySelector(".event-news-viewport");
 const eventTrack = document.querySelector(".event-news-track");
-
 const eventPrev = document.querySelector(".event-news-prev");
 const eventNext = document.querySelector(".event-news-next");
-
-const eventCurrent = document.querySelector(".event-news-current");
-const eventTotal = document.querySelector(".event-news-total");
-
 
 if (eventViewport && eventTrack && eventPrev && eventNext) {
 
     const eventCards = eventTrack.querySelectorAll(".event-news-card");
-
     let eventIndex = 0;
 
-
-    // Menentukan jumlah card yang terlihat
-
-    function getVisibleEventCards() {
-
-        if (window.innerWidth <= 480) {
-            return 1;
-        }
-
-        if (window.innerWidth <= 768) {
-            return 2;
-        }
-
-        return 3;
-    }
-
-
-    // Menghitung posisi maksimal
-
     function getMaxEventIndex() {
-
-        return Math.max(
-            0,
-            eventCards.length - getVisibleEventCards()
-        );
+        return Math.max(0, eventCards.length - getVisibleCards());
     }
 
-
-    // Memperbarui tampilan slider
+    // Posisi geser slider saat ini (dalam pixel)
+    function getCurrentPosition() {
+        const matrix = new DOMMatrix(getComputedStyle(eventTrack).transform);
+        return matrix.m41;
+    }
 
     function updateEventSlider() {
-
         if (eventCards.length === 0) {
             return;
         }
 
-        const cardWidth = eventCards[0].getBoundingClientRect().width;
-
-        const gap = parseFloat(
-            getComputedStyle(eventTrack).gap
-        ) || 0;
-
+        const stepWidth = getStepWidth(eventTrack, eventCards[0]);
         const maxIndex = getMaxEventIndex();
 
-        eventIndex = Math.max(
-            0,
-            Math.min(eventIndex, maxIndex)
-        );
+        // Posisi dijaga antara 0 dan posisi maksimal
+        eventIndex = Math.max(0, Math.min(eventIndex, maxIndex));
 
-        const moveDistance = (cardWidth + gap) * eventIndex;
-
-        eventTrack.style.transform =
-            `translateX(-${moveDistance}px)`;
-
-
-        // Mengatur tombol panah
+        const moveDistance = stepWidth * eventIndex;
+        eventTrack.style.transform = "translateX(-" + moveDistance + "px)";
 
         eventPrev.disabled = eventIndex === 0;
-
         eventNext.disabled = eventIndex >= maxIndex;
-
-
-        // Memperbarui pagination
-
-        if (eventCurrent) {
-
-            eventCurrent.textContent = String(
-                eventIndex + 1
-            ).padStart(2, "0");
-        }
-
-        if (eventTotal) {
-
-            eventTotal.textContent = String(
-                eventCards.length
-            ).padStart(2, "0");
-        }
     }
 
-
-    // Tombol panah kanan
-
     eventNext.addEventListener("click", function () {
-
         if (eventIndex < getMaxEventIndex()) {
-
             eventIndex++;
-
             updateEventSlider();
         }
     });
-
-
-    // Tombol panah kiri
 
     eventPrev.addEventListener("click", function () {
-
         if (eventIndex > 0) {
-
             eventIndex--;
-
             updateEventSlider();
         }
     });
 
 
-    // DRAG MENGGUNAKAN MOUSE
+    // Geser dengan mouse (drag)
 
     let isDragging = false;
     let startX = 0;
     let startPosition = 0;
 
-
-    // Memulai drag
-
+    // Tombol mouse ditekan
     eventViewport.addEventListener("mousedown", function (event) {
-
         if (event.button !== 0) {
             return;
         }
 
         isDragging = true;
-
         startX = event.clientX;
-
-        const currentTransform = new DOMMatrix(
-            getComputedStyle(eventTrack).transform
-        );
-
-        startPosition = currentTransform.m41;
+        startPosition = getCurrentPosition();
 
         eventTrack.style.transition = "none";
-
         eventViewport.classList.add("dragging");
-
     });
 
-
-    // Menggerakkan slider
-
+    // Mouse digerakkan
     window.addEventListener("mousemove", function (event) {
-
         if (!isDragging) {
             return;
         }
 
         const distance = event.clientX - startX;
+        const maxPosition = -getMaxEventIndex() * getStepWidth(eventTrack, eventCards[0]);
 
-        const cardWidth = eventCards[0].getBoundingClientRect().width;
-
-        const gap = parseFloat(
-            getComputedStyle(eventTrack).gap
-        ) || 0;
-
-        const maxPosition =
-            -getMaxEventIndex() * (cardWidth + gap);
-
+        // Posisi tidak boleh melewati batas awal dan akhir
         let newPosition = startPosition + distance;
+        newPosition = Math.min(0, Math.max(maxPosition, newPosition));
 
-        newPosition = Math.min(
-            0,
-            Math.max(maxPosition, newPosition)
-        );
-
-        eventTrack.style.transform =
-            `translateX(${newPosition}px)`;
-
+        eventTrack.style.transform = "translateX(" + newPosition + "px)";
     });
 
-
-    // Mengakhiri drag
-
+    // Tombol mouse dilepas: geser ke card terdekat
     window.addEventListener("mouseup", function () {
-
         if (!isDragging) {
             return;
         }
@@ -1359,42 +1104,143 @@ if (eventViewport && eventTrack && eventPrev && eventNext) {
         isDragging = false;
 
         eventViewport.classList.remove("dragging");
-
         eventTrack.style.transition = "transform 0.4s ease";
 
-        const currentTransform = new DOMMatrix(
-            getComputedStyle(eventTrack).transform
-        );
-
-        const cardWidth = eventCards[0].getBoundingClientRect().width;
-
-        const gap = parseFloat(
-            getComputedStyle(eventTrack).gap
-        ) || 0;
-
-        eventIndex = Math.round(
-            Math.abs(currentTransform.m41) / (cardWidth + gap)
-        );
+        const position = Math.abs(getCurrentPosition());
+        eventIndex = Math.round(position / getStepWidth(eventTrack, eventCards[0]));
 
         updateEventSlider();
-
     });
 
-
-    // Mencegah gambar terseret secara bawaan browser
-
+    // Mencegah gambar ikut terseret
     eventViewport.addEventListener("dragstart", function (event) {
         event.preventDefault();
     });
 
-
-    // Memperbarui slider ketika ukuran layar berubah
-
     window.addEventListener("resize", updateEventSlider);
 
-
-    // Menjalankan slider pertama kali
-
     updateEventSlider();
-
 }
+
+
+// ==========================================
+// 13. POP-UP EVENT DAN BERITA
+// ==========================================
+
+const eventCardsPopup = document.querySelectorAll(".event-news-card");
+const eventModal = document.getElementById("eventModal");
+const eventModalClose = document.getElementById("eventModalClose");
+const eventModalImage = document.getElementById("eventModalImage");
+const eventModalCategory = document.getElementById("eventModalCategory");
+const eventModalMeta = document.getElementById("eventModalMeta");
+const eventModalTitle = document.getElementById("eventModalTitle");
+const eventModalDescription = document.getElementById("eventModalDescription");
+
+let previousEventFocus = null;
+
+
+// Membuka pop-up
+function openEventModal(card) {
+    const image = card.querySelector("img");
+    const category = card.querySelector(".event-news-category");
+    const meta = card.querySelector(".event-news-meta");
+    const title = card.querySelector("h3");
+
+    if (!eventModal || !title) {
+        return;
+    }
+
+    // Mengambil informasi dari card
+    if (image) {
+        eventModalImage.src = image.src;
+        eventModalImage.alt = image.alt;
+    } else {
+        eventModalImage.src = "";
+        eventModalImage.alt = "";
+    }
+
+    if (category) {
+        eventModalCategory.textContent = category.textContent;
+    } else {
+        eventModalCategory.textContent = "";
+    }
+
+    if (meta) {
+        // Merapikan spasi berlebih
+        eventModalMeta.textContent = meta.textContent.replace(/\s+/g, " ").trim();
+    } else {
+        eventModalMeta.textContent = "";
+    }
+
+    eventModalTitle.textContent = title.textContent.trim();
+
+    let description = card.getAttribute("data-description");
+
+    if (!description) {
+        description = "Informasi lengkap mengenai berita atau kegiatan ini akan ditambahkan.";
+    }
+
+    eventModalDescription.textContent = description;
+
+    // Menampilkan pop-up
+    previousEventFocus = card;
+    document.body.style.overflow = "hidden";
+    eventModal.classList.add("show");
+    eventModal.setAttribute("aria-hidden", "false");
+    eventModalClose.focus();
+}
+
+
+// Menutup pop-up
+function closeEventModal() {
+    if (!eventModal || !eventModal.classList.contains("show")) {
+        return;
+    }
+
+    eventModal.classList.remove("show");
+    eventModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    if (previousEventFocus) {
+        previousEventFocus.focus();
+    }
+}
+
+
+// Semua card bisa diklik atau dibuka dengan keyboard
+eventCardsPopup.forEach(function (card) {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+
+    card.addEventListener("click", function () {
+        openEventModal(card);
+    });
+
+    card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openEventModal(card);
+        }
+    });
+});
+
+// Tombol X
+if (eventModalClose) {
+    eventModalClose.addEventListener("click", closeEventModal);
+}
+
+// Klik area luar pop-up
+if (eventModal) {
+    eventModal.addEventListener("click", function (event) {
+        if (event.target === eventModal) {
+            closeEventModal();
+        }
+    });
+}
+
+// Tombol Escape (closeEventModal hanya bekerja jika pop-up terbuka)
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeEventModal();
+    }
+});
