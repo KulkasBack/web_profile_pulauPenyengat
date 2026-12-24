@@ -496,10 +496,11 @@ function getCurrentLanguage() {
 // Menampilkan foto utama di pop-up
 
 function showModalImage(image, language) {
-
     modalMainImage.src = encodeURI(image.src);
     modalMainImage.alt = image[language];
+    modalMainImage.style.objectFit = "cover";
     modalMainImage.style.objectPosition = image.pos || "center";
+    modalMainImage.style.display = "block";
 }
 
 
@@ -864,6 +865,58 @@ document.addEventListener("keydown", function (event) {
 
 });
 
+
+// ==========================================
+// 6C. POP-UP DETAIL BUDAYA DAN TOKOH PENTING
+// ==========================================
+
+const budayaButtons = document.querySelectorAll("#budaya .detail-button");
+
+budayaButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+        if (!destinationModal) return;
+
+        const lang = getCurrentLanguage();
+        const title = lang === "en"
+            ? (button.getAttribute("data-title-en") || button.getAttribute("data-title"))
+            : button.getAttribute("data-title");
+        const description = lang === "en"
+            ? (button.getAttribute("data-description-en") || button.getAttribute("data-description"))
+            : button.getAttribute("data-description");
+
+        const card = button.closest(".card");
+        const cardImg = card ? card.querySelector("img") : null;
+
+        modalCategory.textContent = lang === "en" ? "Culture & Figure" : "Budaya & Tokoh";
+        modalTitle.textContent = title || "";
+        modalDescription.textContent = description || "";
+
+        modalFactsLabel.textContent = "";
+        modalFacts.innerHTML = "";
+        modalThumbs.innerHTML = "";
+        modalThumbs.classList.add("single");
+
+        if (cardImg && cardImg.style.display !== "none") {
+            modalMainImage.src = cardImg.src;
+            modalMainImage.alt = cardImg.alt;
+            modalMainImage.style.objectFit = "contain";
+            modalMainImage.style.objectPosition = "center";
+            modalMainImage.style.display = "block";
+        } else {
+            modalMainImage.style.display = "none";
+        }
+
+        lastFocusedElement = button;
+        activeDestination = "budaya";
+        destinationModal.classList.add("show");
+        destinationModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        if (modalClose) {
+            modalClose.focus();
+        }
+    });
+});
 
 
 // ==========================================
